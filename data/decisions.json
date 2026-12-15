@@ -1,0 +1,51 @@
+{
+  "_readme": "Decision log shown on the website. Only entries with status 'confirmed' are published. Dates must be the real date of the decision; git history makes every edit traceable.",
+  "entries": [
+    {
+      "date": "2026-02-01",
+      "status": "draft",
+      "type": "LAUNCH",
+      "title": "Portfolio launched: 10 positions across a defensive core, a growth core and satellites",
+      "detail": "Built bottom-up with a 12% discount rate (relaxed for the defensive core) and an ethical filter. Benchmark: S&P 500.",
+      "confirm": "Exact date of the first purchase (the track record will show it)."
+    },
+    {
+      "date": "2026-02-01",
+      "status": "draft",
+      "type": "REJECTED",
+      "title": "Kenvue dropped before buying: pending acquisition by Kimberly-Clark",
+      "detail": "A company about to be absorbed cannot be a long-term defensive pillar. Replaced in the defensive consumer slot.",
+      "confirm": "Date of the decision."
+    },
+    {
+      "date": "2026-05-26",
+      "status": "confirmed",
+      "type": "HOLD",
+      "title": "RKLB +46% after earnings: thesis confirmed, no action",
+      "detail": "Revenue +63% YoY and backlog growth confirmed the commercial-space thesis. Not selling into strength."
+    },
+    {
+      "date": "2026-05-26",
+      "status": "confirmed",
+      "type": "HOLD",
+      "title": "Figma Q1 2026: growth re-accelerating, position confirmed",
+      "detail": "Revenue growth accelerated for a second quarter and AI monetisation beat targets: AI as a catalyst, not a threat."
+    },
+    {
+      "date": "2026-11-15",
+      "status": "draft",
+      "type": "REBALANCE",
+      "title": "MSFT cut from 25% to 15% target weight; FIG, RKLB and VEEV raised",
+      "detail": "MSFT (beta 0.93) made the largest position behave like the index. Redistributing to higher-conviction growth names lifts the expected portfolio beta to about 1.35.",
+      "confirm": "Exact date and whether Ferrovial stays at 4% or leaves the portfolio."
+    },
+    {
+      "date": "2026-11-15",
+      "status": "draft",
+      "type": "ALLOCATION",
+      "title": "Higher monthly contributions to the stock-picking sleeve",
+      "detail": "Index core vs stock picking had drifted to about 85/15 against a 60/40 target. New contributions now favour the sleeve; no selling, no taxable event.",
+      "confirm": "Exact date."
+    }
+  ]
+}

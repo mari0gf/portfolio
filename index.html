@@ -534,6 +534,82 @@
 
   .highlight-label { color: #2EA043; font-weight: 600; }
 
+
+  /* ── TRACK RECORD ── */
+  .tr-status {
+    display: flex; flex-wrap: wrap; gap: 8px 24px;
+    font-size: 10px; color: var(--text-dim); letter-spacing: 0.06em;
+    margin-bottom: 16px;
+  }
+  .tr-status b { color: var(--text); font-weight: 500; }
+  .tr-badge {
+    font-size: 9px; padding: 2px 6px; letter-spacing: 0.1em;
+    border: 1px solid #2EA043; color: var(--green);
+  }
+  .tr-kpis {
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    gap: 1px; background: var(--border); border: 1px solid var(--border);
+    margin-bottom: 1px;
+  }
+  .tr-kpis .metric-val.pos { color: var(--green); }
+  .tr-kpis .metric-val.neg { color: var(--red); }
+  .tr-chart-panel {
+    background: var(--bg2); border: 1px solid var(--border); border-top: none;
+    padding: 16px 20px 8px; margin-bottom: 24px; position: relative;
+  }
+  .tr-chart-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .tr-legend { display: flex; gap: 18px; font-size: 10px; color: var(--text-dim); }
+  .tr-legend i { display: inline-block; width: 14px; height: 2px; vertical-align: middle; margin-right: 6px; }
+  .tr-range { display: flex; gap: 0; }
+  .tr-range button {
+    background: none; border: 1px solid var(--border); color: var(--text-dim);
+    font: inherit; font-size: 10px; padding: 3px 10px; cursor: pointer; margin-left: -1px;
+  }
+  .tr-range button.on { color: var(--green); border-color: #2EA043; position: relative; }
+  #tr-chart { width: 100%; height: 300px; display: block; }
+  #tr-chart text { font-family: 'IBM Plex Mono', monospace; font-size: 10px; fill: var(--text-muted); }
+  .tr-tip {
+    position: absolute; pointer-events: none; display: none;
+    background: var(--bg); border: 1px solid var(--border);
+    padding: 8px 10px; font-size: 10px; line-height: 1.7; white-space: nowrap;
+  }
+  .tr-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px; }
+  .tr-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+  .tr-table th {
+    font-size: 9px; letter-spacing: 0.1em; color: var(--text-muted); font-weight: 400;
+    text-align: right; padding: 0 0 8px; border-bottom: 1px solid var(--border);
+  }
+  .tr-table th:first-child, .tr-table td:first-child { text-align: left; }
+  .tr-table td { padding: 7px 0; text-align: right; border-bottom: 1px solid var(--border); color: var(--text-dim); }
+  .tr-table tr:last-child td { border-bottom: none; }
+  .tr-table .pos { color: var(--green); }
+  .tr-table .neg { color: var(--red); }
+  .tr-alloc-row { display: grid; grid-template-columns: 56px 1fr 52px; gap: 12px; align-items: center; padding: 6px 0; font-size: 11px; }
+  .tr-alloc-row .sym { color: var(--text); font-weight: 500; }
+  .tr-alloc-row .bar { height: 4px; background: var(--border); }
+  .tr-alloc-row .bar span { display: block; height: 100%; background: var(--green); }
+  .tr-alloc-row .w { text-align: right; color: var(--text-dim); }
+  .tr-log { border: 1px solid var(--border); background: var(--bg2); margin-bottom: 32px; }
+  .tr-log-item {
+    display: grid; grid-template-columns: 110px 96px 1fr; gap: 16px;
+    padding: 14px 20px; border-bottom: 1px solid var(--border);
+  }
+  .tr-log-item:last-child { border-bottom: none; }
+  .tr-log-date { font-size: 10px; color: var(--text-muted); letter-spacing: 0.08em; }
+  .tr-log-type { font-size: 9px; letter-spacing: 0.1em; color: var(--yellow); }
+  .tr-log-title { font-size: 12px; color: var(--text); font-family: 'IBM Plex Sans', sans-serif; margin-bottom: 4px; }
+  .tr-log-detail { font-size: 11px; color: var(--text-dim); font-family: 'IBM Plex Sans', sans-serif; line-height: 1.55; }
+  .tr-empty {
+    border: 1px dashed var(--border); padding: 28px; text-align: center;
+    font-size: 11px; color: var(--text-dim); margin-bottom: 32px;
+  }
+  .tr-note { font-size: 10px; color: var(--text-muted); margin: -16px 0 24px; line-height: 1.7; }
+  @media (max-width: 900px) {
+    .tr-kpis { grid-template-columns: repeat(2, 1fr); }
+    .tr-grid { grid-template-columns: 1fr; }
+    .tr-log-item { grid-template-columns: 1fr; gap: 4px; }
+  }
+
 </style>
 </head>
 <body>
@@ -548,8 +624,9 @@
     </div>
   </div>
   <nav>
-    <a href="#portfolio" class="active">PORTFOLIO</a>
-    <a href="#proyecciones">PROYECTIONS</a>
+    <a href="#track-record" class="active">TRACK RECORD</a>
+    <a href="#portfolio">PORTFOLIO</a>
+    <a href="#proyections">PROYECTIONS</a>
     <a href="#blog">DIARY</a>
   </nav>
   <div class="header-right">
@@ -578,14 +655,14 @@
   <!-- KPIs -->
   <div class="kpi-grid">
     <div class="kpi-card">
-      <div class="kpi-label">Total invested capital</div>
-      <div class="kpi-value">$116</div>
-      <div class="kpi-sub">Start · February 2026</div>
+      <div class="kpi-label">Return since inception</div>
+      <div class="kpi-value" id="kpi-twr">—</div>
+      <div class="kpi-sub" id="kpi-twr-sub">Time-weighted · EUR</div>
     </div>
     <div class="kpi-card">
-      <div class="kpi-label">Monthly contribution</div>
-      <div class="kpi-value">$20</div>
-      <div class="kpi-sub">vía DCA</div>
+      <div class="kpi-label">vs S&amp;P 500</div>
+      <div class="kpi-value" id="kpi-excess">—</div>
+      <div class="kpi-sub">Same period · EUR</div>
     </div>
     <div class="kpi-card">
       <div class="kpi-label">Potential 12m</div>
@@ -602,6 +679,16 @@
       <div class="kpi-value">10</div>
       <div class="kpi-sub">8 sectors · 3 blocks</div>
     </div>
+  </div>
+
+  <!-- Track record -->
+  <div id="track-record" class="section-header">
+    <span class="section-title">Track record · verified from broker data</span>
+    <div class="section-line"></div>
+  </div>
+
+  <div id="tr-root">
+    <div class="tr-empty">Track record loading…</div>
   </div>
 
   <!-- Portfolio -->
@@ -905,6 +992,7 @@
       <div class="metric-sub">NYSE/Nasdaq · BME · Taiwán ADR</div>
     </div>
   </div>
+  </div>
 
   <!-- Blog / Diario -->
   <div id="blog" class="section-header">
@@ -925,6 +1013,7 @@
       <div class="blog-excerpt">FIG reported a 46% increase in growth, accelerating for the second consecutive quarter, a 139% NDR, and AI monetization exceeding targets. This confirms the thesis that AI is Figma's catalyst, not its threat.</div>
       <span class="blog-tag blue">EARNINGS</span>
     </div>
+  </div>
 
 </main>
 
@@ -971,6 +1060,168 @@
       setTimeout(() => { bar.style.width = w; }, 300);
     });
   });
+
+  // ── TRACK RECORD (data/track_record.json is rebuilt every Saturday from Trading 212) ──
+  (function () {
+    const root = document.getElementById('tr-root');
+    const pct = (x, d = 1) => { if (x == null) return '—'; const v = +(x * 100).toFixed(d); return (v > 0 ? '+' : v < 0 ? '' : '') + (v === 0 ? (0).toFixed(d) : v.toFixed(d)) + '%'; };
+    const cls = x => (x == null ? '' : x >= 0 ? 'pos' : 'neg');
+    const fmtDate = s => new Date(s + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' }).toUpperCase();
+    const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+    Promise.all([
+      fetch('data/track_record.json', { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null),
+      fetch('data/decisions.json', { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null),
+    ]).then(([tr, dec]) => render(tr, dec));
+
+    function render(tr, dec) {
+      const log = ((dec && dec.entries) || []).filter(e => e.status === 'confirmed')
+        .sort((a, b) => b.date.localeCompare(a.date));
+      const logHtml = log.length ? `
+        <div class="section-header" style="margin-top:8px"><span class="section-title">Decision log</span><div class="section-line"></div></div>
+        <div class="tr-log">${log.map(e => `
+          <div class="tr-log-item">
+            <div class="tr-log-date">${fmtDate(e.date)}</div>
+            <div class="tr-log-type">${esc(e.type)}</div>
+            <div><div class="tr-log-title">${esc(e.title)}</div><div class="tr-log-detail">${esc(e.detail)}</div></div>
+          </div>`).join('')}
+        </div>` : '';
+
+      if (!tr) {
+        root.innerHTML = `<div class="tr-empty">The verified track record appears here after the first automated update from Trading 212.</div>${logHtml}`;
+        return;
+      }
+      const s = tr.summary;
+      document.getElementById('kpi-twr').textContent = pct(s.portfolio_return);
+      document.getElementById('kpi-twr').className = 'kpi-value ' + (s.portfolio_return >= 0 ? 'green' : '');
+      document.getElementById('kpi-twr-sub').textContent = 'Since ' + fmtDate(tr.inception) + ' · TWR';
+      document.getElementById('kpi-excess').textContent = pct(s.excess_return);
+      document.getElementById('kpi-excess').className = 'kpi-value ' + (s.excess_return >= 0 ? 'green' : '');
+
+      const live = tr.live_since;
+      root.innerHTML = `
+        <div class="tr-status">
+          <span><span class="tr-badge">AUTO-UPDATED WEEKLY</span></span>
+          <span>AS OF <b>${fmtDate(tr.as_of)}</b></span>
+          <span>INCEPTION <b>${fmtDate(tr.inception)}</b></span>
+          <span>BENCHMARK <b>${esc(tr.benchmark)}</b></span>
+          <span>${s.trades} TRADES · ${s.positions} POSITIONS</span>
+        </div>
+        <div class="tr-kpis">
+          <div class="metric-cell"><div class="metric-label">Portfolio · TWR</div><div class="metric-val ${cls(s.portfolio_return)}">${pct(s.portfolio_return)}</div><div class="metric-sub">${s.portfolio_annualised != null ? pct(s.portfolio_annualised) + ' annualised' : 'Since inception'}</div></div>
+          <div class="metric-cell"><div class="metric-label">S&amp;P 500 · same period</div><div class="metric-val ${cls(s.benchmark_return)}">${pct(s.benchmark_return)}</div><div class="metric-sub">${s.benchmark_annualised != null ? pct(s.benchmark_annualised) + ' annualised' : 'Total return, EUR'}</div></div>
+          <div class="metric-cell"><div class="metric-label">Excess return</div><div class="metric-val ${cls(s.excess_return)}">${pct(s.excess_return)}</div><div class="metric-sub">Portfolio minus benchmark</div></div>
+          <div class="metric-cell"><div class="metric-label">Max drawdown</div><div class="metric-val neg">${pct(s.max_drawdown)}</div><div class="metric-sub">S&amp;P 500: ${pct(s.benchmark_max_drawdown)}</div></div>
+          <div class="metric-cell"><div class="metric-label">Realised beta</div><div class="metric-val">${s.beta != null ? s.beta.toFixed(2) : '—'}</div><div class="metric-sub">${s.volatility != null ? 'Volatility ' + (s.volatility * 100).toFixed(1) + '% ann.' : 'Weekly returns'}</div></div>
+        </div>
+        <div class="tr-chart-panel">
+          <div class="tr-chart-head">
+            <div class="tr-legend"><span><i style="background:var(--green)"></i>PORTFOLIO</span><span><i style="background:var(--blue);opacity:.7"></i>S&amp;P 500</span><span style="color:var(--text-muted)">BASE 100</span></div>
+            <div class="tr-range"><button data-r="3">3M</button><button data-r="6">6M</button><button data-r="0" class="on">ALL</button></div>
+          </div>
+          <svg id="tr-chart"></svg>
+          <div class="tr-tip" id="tr-tip"></div>
+        </div>
+        <div class="tr-note">${esc(tr.method)}${live ? ' Data before ' + fmtDate(live) + ' is rebuilt from the full order history; from then on it is recorded live every week.' : ''}</div>
+        <div class="tr-grid">
+          <div class="panel">
+            <div class="panel-title">Monthly returns</div>
+            <table class="tr-table"><thead><tr><th>MONTH</th><th>PORTFOLIO</th><th>S&amp;P 500</th><th>DIFF.</th></tr></thead>
+            <tbody>${tr.monthly.slice().reverse().map(m => {
+              const d = m.portfolio - m.benchmark;
+              const lbl = new Date(m.month + '-01T00:00:00').toLocaleDateString('en-US', { month: 'short', year: 'numeric' }).toUpperCase();
+              return `<tr><td>${lbl}</td><td class="${cls(m.portfolio)}">${pct(m.portfolio)}</td><td class="${cls(m.benchmark)}">${pct(m.benchmark)}</td><td class="${cls(d)}">${pct(d)}</td></tr>`;
+            }).join('')}</tbody></table>
+          </div>
+          <div class="panel">
+            <div class="panel-title">Actual allocation · from broker</div>
+            ${tr.allocation.map(a => `
+              <div class="tr-alloc-row"><span class="sym">${esc(a.ticker)}</span><div class="bar"><span style="width:${(a.weight / tr.allocation[0].weight * 100).toFixed(1)}%"></span></div><span class="w">${(a.weight * 100).toFixed(1)}%</span></div>`).join('')}
+          </div>
+        </div>
+        ${logHtml}`;
+
+      let range = 0;
+      root.querySelectorAll('.tr-range button').forEach(b => b.addEventListener('click', () => {
+        root.querySelectorAll('.tr-range button').forEach(x => x.classList.remove('on'));
+        b.classList.add('on'); range = +b.dataset.r; draw();
+      }));
+      window.addEventListener('resize', draw);
+      draw();
+
+      function draw() {
+        const svg = document.getElementById('tr-chart');
+        const tip = document.getElementById('tr-tip');
+        let pts = tr.series;
+        if (range) {
+          const cut = new Date(tr.as_of + 'T00:00:00'); cut.setMonth(cut.getMonth() - range);
+          const sub = pts.filter(p => new Date(p.date + 'T00:00:00') >= cut);
+          if (sub.length > 1) {
+            const p0 = sub[0];
+            pts = sub.map(p => ({ date: p.date, portfolio: p.portfolio / p0.portfolio * 100, benchmark: p.benchmark / p0.benchmark * 100 }));
+          }
+        }
+        const W = svg.clientWidth, H = svg.clientHeight, L = 44, R = 12, T = 10, B = 24;
+        if (W < 120 || pts.length < 2) return;
+        const vals = pts.flatMap(p => [p.portfolio, p.benchmark]);
+        let lo = Math.min(100, ...vals), hi = Math.max(100, ...vals);
+        const pad = (hi - lo) * 0.08 || 2; lo -= pad; hi += pad;
+        const t0 = +new Date(pts[0].date), t1 = +new Date(pts[pts.length - 1].date);
+        const x = d => L + (W - L - R) * ((+new Date(d) - t0) / Math.max(1, t1 - t0));
+        const y = v => T + (H - T - B) * (1 - (v - lo) / (hi - lo));
+        const line = k => pts.map((p, i) => (i ? 'L' : 'M') + x(p.date).toFixed(1) + ' ' + y(p[k]).toFixed(1)).join(' ');
+        const step = niceStep((hi - lo) / 5);
+        let g = '';
+        for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) {
+          g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="${Math.abs(v - 100) < 1e-9 ? '#30363D' : '#161B22'}"/>`;
+          g += `<text x="${L - 8}" y="${y(v) + 3}" text-anchor="end">${v.toFixed(step < 1 ? 1 : 0)}</text>`;
+        }
+        const months = [];
+        const start = new Date(pts[0].date + 'T00:00:00'); start.setDate(1); start.setMonth(start.getMonth() + 1);
+        for (let m = new Date(start); +m <= t1; m.setMonth(m.getMonth() + 1)) months.push(new Date(m));
+        const every = Math.ceil(months.length / Math.max(1, Math.floor((W - L) / 70)));
+        months.forEach((m, i) => {
+          if (i % every) return;
+          const xx = L + (W - L - R) * ((+m - t0) / Math.max(1, t1 - t0));
+          g += `<text x="${xx}" y="${H - 6}" text-anchor="middle">${m.toLocaleDateString('en-US', { month: 'short' }).toUpperCase()}${m.getMonth() === 0 ? " '" + String(m.getFullYear()).slice(2) : ''}</text>`;
+        });
+        let liveMark = '';
+        if (live && +new Date(live) > t0 && +new Date(live) < t1) {
+          const lx = x(live);
+          liveMark = `<rect x="${L}" y="${T}" width="${lx - L}" height="${H - T - B}" fill="#ffffff" opacity="0.015"/>
+            <line x1="${lx}" x2="${lx}" y1="${T}" y2="${H - B}" stroke="#30363D" stroke-dasharray="3 3"/>
+            <text x="${lx - 6}" y="${T + 12}" text-anchor="end">REBUILT FROM ORDER HISTORY</text>
+            <text x="${lx + 6}" y="${T + 12}" style="fill:var(--green)">LIVE</text>`;
+        }
+        const last = pts[pts.length - 1];
+        svg.innerHTML = `${g}${liveMark}
+          <path d="${line('benchmark')}" fill="none" stroke="#58A6FF" stroke-opacity=".7" stroke-width="1.5"/>
+          <path d="${line('portfolio')}" fill="none" stroke="#3FB950" stroke-width="2"/>
+          <circle cx="${x(last.date)}" cy="${y(last.portfolio)}" r="3" fill="#3FB950"/>
+          <line id="tr-x" y1="${T}" y2="${H - B}" stroke="#484F58" visibility="hidden"/>
+          <rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="transparent" id="tr-hit"/>`;
+        const hit = svg.querySelector('#tr-hit'), xl = svg.querySelector('#tr-x');
+        hit.onmousemove = ev => {
+          const r = svg.getBoundingClientRect(), mx = ev.clientX - r.left;
+          let best = pts[0];
+          for (const p of pts) if (Math.abs(x(p.date) - mx) < Math.abs(x(best.date) - mx)) best = p;
+          const bx = x(best.date);
+          xl.setAttribute('x1', bx); xl.setAttribute('x2', bx); xl.setAttribute('visibility', 'visible');
+          tip.style.display = 'block';
+          tip.innerHTML = `<div style="color:var(--text-muted)">${fmtDate(best.date)}</div>
+            <div style="color:var(--green)">PORTFOLIO ${(best.portfolio - 100 >= 0 ? '+' : '') + (best.portfolio - 100).toFixed(1)}%</div>
+            <div style="color:var(--blue)">S&amp;P 500 ${(best.benchmark - 100 >= 0 ? '+' : '') + (best.benchmark - 100).toFixed(1)}%</div>`;
+          const tx = bx + 36 + tip.offsetWidth > W ? bx + 20 - tip.offsetWidth - 16 : bx + 36;
+          tip.style.left = tx + 'px'; tip.style.top = '52px';
+        };
+        hit.onmouseleave = () => { tip.style.display = 'none'; xl.setAttribute('visibility', 'hidden'); };
+      }
+      function niceStep(raw) {
+        const p = Math.pow(10, Math.floor(Math.log10(raw))), n = raw / p;
+        return (n < 1.5 ? 1 : n < 3 ? 2 : n < 7 ? 5 : 10) * p;
+      }
+    }
+  })();
 </script>
 </body>
 </html>
