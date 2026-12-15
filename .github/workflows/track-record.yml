@@ -4,6 +4,9 @@ on:
   schedule:
     - cron: "0 6 * * 6"   # every Saturday 06:00 UTC, after the US Friday close
   workflow_dispatch: {}
+  push:                   # first test run before merging: edit the config on this branch
+    branches: [track-record]
+    paths: [data/track_record_config.json]
 
 permissions:
   contents: write
