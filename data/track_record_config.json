@@ -1,0 +1,10 @@
+{
+  "benchmark": {
+    "yahoo": "SXR8.DE",
+    "name": "S&P 500 (iShares Core S&P 500 UCITS ETF Acc, EUR)"
+  },
+  "exclude_etfs": true,
+  "exclude_tickers": [],
+  "yahoo_map": {},
+  "live_since": null
+}
