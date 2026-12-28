@@ -1,6 +1,7 @@
 """Offline tests: fake API data and fake prices, no network."""
+import json
 import sys
-from datetime import date
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 import pandas as pd
@@ -22,7 +23,7 @@ def order(day, ticker, side, qty, eur, name="Acme Corp", cur="USD", ftype="TRADE
     return {"order": {"status": "FILLED", "ticker": ticker, "side": side,
                       "instrument": {"ticker": ticker, "name": name, "currency": cur}},
             "fill": {"type": ftype, "quantity": qty, "filledAt": f"{day}T15:00:00Z",
-                     "walletImpact": {"netValue": -eur if side == "BUY" else eur}}}
+                     "walletImpact": {"currency": "EUR", "netValue": -eur if side == "BUY" else eur}}}
 
 
 def make(px_map, split_map=None):
@@ -40,9 +41,10 @@ def test_contributions_do_not_change_twr():
     orders = [order(DAYS[0].date(), "AAA_US_EQ", "BUY", 1, px[DAYS[0]]),
               order(mid.date(), "AAA_US_EQ", "BUY", 3, 3 * px[mid])]
     prices, splits = make({"AAA": px, "EURUSD=X": fx, "BENCH": linear(50, 55)})
-    out = tr.build({"orders": orders, "dividends": [], "positions": []}, CFG, prices, splits,
+    out = tr.build({"orders": orders, "dividends": []}, CFG, prices, splits,
                    today=DAYS[-1].date()).payload
-    assert out["summary"]["portfolio_return"] == pytest.approx(0.20, abs=1e-4)
+    # Buys count from the start of the day, so a purchase dilutes that single day's move.
+    assert out["summary"]["portfolio_return"] == pytest.approx(0.20, abs=2e-3)
     assert out["summary"]["benchmark_return"] == pytest.approx(0.10, abs=1e-4)
     assert out["allocation"][0]["weight"] == pytest.approx(1.0)
 
@@ -62,7 +64,6 @@ def test_eur_conversion_and_split():
                     "positions": [{"ticker": "BBB_US_EQ", "quantity": 2}]}, CFG, prices, sp,
                    today=DAYS[-1].date()).payload
     assert out["summary"]["portfolio_return"] == pytest.approx(1 / 1.1 - 1, abs=1e-4)
-    assert not any("mismatch" in w for w in out["warnings"])
 
 
 def test_etf_excluded_and_dividends_count():
@@ -74,7 +75,7 @@ def test_etf_excluded_and_dividends_count():
     divs = [{"ticker": "CCC_US_EQ", "paidOn": f"{DAYS[30].date()}T00:00:00Z", "amountInEuro": 2.0,
              "instrument": {"name": "Acme Corp"}}]
     prices, splits = make({"CCC": px, "EURUSD=X": fx, "BENCH": linear(10, 10)})
-    out = tr.build({"orders": orders, "dividends": divs, "positions": []}, CFG, prices, splits,
+    out = tr.build({"orders": orders, "dividends": divs}, CFG, prices, splits,
                    today=DAYS[-1].date()).payload
     assert out["summary"]["positions"] == 1
     assert out["summary"]["portfolio_return"] == pytest.approx(0.02, abs=1e-6)
@@ -96,7 +97,73 @@ def test_several_trades_same_day():
               order(DAYS[50].date(), "AAA_US_EQ", "BUY", 1, px[DAYS[50]]),
               order(DAYS[50].date(), "BBB_US_EQ", "BUY", 1, px[DAYS[50]])]
     prices, splits = make({"AAA": px, "BBB": px, "EURUSD=X": fx, "BENCH": linear(10, 10)})
-    out = tr.build({"orders": orders, "dividends": [], "positions": []}, CFG, prices, splits,
+    out = tr.build({"orders": orders, "dividends": []}, CFG, prices, splits,
                    today=DAYS[-1].date()).payload
-    assert out["summary"]["portfolio_return"] == pytest.approx(0.10, abs=1e-4)
+    assert out["summary"]["portfolio_return"] == pytest.approx(0.10, abs=1e-3)
     assert out["series"] == sorted(out["series"], key=lambda p: p["date"])
+
+
+def run(orders, px_map, **dump):
+    prices, splits = make({"EURUSD=X": pd.Series(1.0, index=DAYS), "BENCH": linear(50, 55), **px_map})
+    return tr.build({"orders": orders, "dividends": [], **dump}, CFG, prices, splits,
+                    today=DAYS[-1].date()).payload
+
+
+def test_large_contribution_does_not_magnify_intraday_move():
+    # 100 EUR invested, then 900 EUR bought 1% above that day's close.
+    px = pd.Series(100.0, index=DAYS)
+    out = run([order(DAYS[0].date(), "AAA_US_EQ", "BUY", 1, 100.0),
+               order(DAYS[10].date(), "AAA_US_EQ", "BUY", 9, 909.0)], {"AAA": px})
+    assert out["summary"]["portfolio_return"] == pytest.approx(1000 / 1009 - 1, abs=1e-5)
+
+
+def test_contributions_by_position_add_up_to_the_return():
+    a, b = linear(100, 150), linear(100, 80)
+    out = run([order(DAYS[0].date(), "AAA_US_EQ", "BUY", 1, 100.0),
+               order(DAYS[0].date(), "BBB_US_EQ", "BUY", 2, 200.0),
+               order(DAYS[30].date(), "AAA_US_EQ", "BUY", 1, a.iloc[30]),
+               order(DAYS[60].date(), "BBB_US_EQ", "SELL", 2, 2 * b.iloc[60])], {"AAA": a, "BBB": b})
+    parts = {c["ticker"]: c for c in out["contribution"]}
+    assert sum(c["contribution"] for c in parts.values()) == pytest.approx(
+        out["summary"]["portfolio_return"], abs=2e-5)
+    assert parts["AAA"]["contribution"] > 0 > parts["BBB"]["contribution"]
+    assert not parts["BBB"]["held"] and out["summary"]["positions"] == 1
+
+
+def test_etf_recognised_without_etf_in_its_name():
+    buy = order(DAYS[0].date(), "CCC_US_EQ", "BUY", 1, 100.0)
+    px = {"CCC": pd.Series(100.0, index=DAYS)}
+    by_name = order(DAYS[0].date(), "SXR8d_EQ", "BUY", 1, 500.0, name="iShares Core S&P 500 (Acc)", cur="EUR")
+    assert run([buy, by_name], px)["summary"]["positions"] == 1
+    by_type = order(DAYS[0].date(), "ZZZd_EQ", "BUY", 1, 500.0, name="Some fund", cur="EUR")
+    assert run([buy, by_type], px, etfs=["ZZZd_EQ"])["summary"]["positions"] == 1
+
+
+def test_refuses_to_publish_when_holdings_or_prices_do_not_match():
+    px = {"AAA": pd.Series(100.0, index=DAYS)}
+    buy = [order(DAYS[0].date(), "AAA_US_EQ", "BUY", 1, 100.0)]
+    with pytest.raises(SystemExit, match="do not match"):
+        run(buy, px, positions=[{"instrument": {"ticker": "AAA_US_EQ", "name": "Acme"}, "quantity": 2}])
+    with pytest.raises(SystemExit, match="Yahoo ticker"):
+        run([order(DAYS[0].date(), "AAA_US_EQ", "BUY", 1, 10.0)], px)
+
+
+def test_payload_never_contains_amounts_or_share_counts():
+    out = run([order(DAYS[0].date(), "AAA_US_EQ", "BUY", 7.7777, 777.77)],
+              {"AAA": pd.Series(100.0, index=DAYS)})
+    text = json.dumps(out)
+    assert "777" not in text and "quantity" not in text
+
+
+def test_uses_yesterday_until_the_us_market_closes():
+    utc = timezone.utc
+    assert tr.last_complete_day(datetime(2026, 12, 28, 17, 0, tzinfo=utc)) == date(2026, 12, 27)
+    assert tr.last_complete_day(datetime(2026, 12, 28, 22, 37, tzinfo=utc)) == date(2026, 12, 28)
+
+
+def test_sharpe_and_volatility():
+    px = pd.Series([100 * 1.01 ** (i // 2 + i % 2) * 0.995 ** (i // 2) for i in range(len(DAYS))], index=DAYS)
+    out = run([order(DAYS[0].date(), "AAA_US_EQ", "BUY", 1, 100.0)], {"AAA": px})["summary"]
+    r = px.pct_change().dropna()
+    assert out["volatility"] == pytest.approx(r.std() * 252 ** 0.5, abs=1e-3)
+    assert out["sharpe"] == pytest.approx(r.mean() * 252 / (r.std() * 252 ** 0.5), abs=0.01)

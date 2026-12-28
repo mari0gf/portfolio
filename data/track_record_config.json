@@ -1,10 +1,12 @@
 {
   "benchmark": {
-    "yahoo": "SXR8.DE",
-    "name": "S&P 500 (iShares Core S&P 500 UCITS ETF Acc, EUR)"
+    "yahoo": "EUNL.DE",
+    "name": "MSCI World (iShares Core MSCI World UCITS ETF Acc, EUR)"
   },
+  "risk_free_annual": 0.02,
   "exclude_etfs": true,
   "exclude_tickers": [],
   "yahoo_map": {},
+  "check_tickers": ["MSFT", "TSM", "V", "VEEV", "FIG", "RACE", "RKLB", "ADBE", "ELF", "FER.MC"],
   "live_since": null
 }

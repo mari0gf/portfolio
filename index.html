@@ -547,7 +547,7 @@
     border: 1px solid #2EA043; color: var(--green);
   }
   .tr-kpis {
-    display: grid; grid-template-columns: repeat(5, 1fr);
+    display: grid; grid-template-columns: repeat(4, 1fr);
     gap: 1px; background: var(--border); border: 1px solid var(--border);
     margin-bottom: 1px;
   }
@@ -589,6 +589,18 @@
   .tr-alloc-row .bar { height: 4px; background: var(--border); }
   .tr-alloc-row .bar span { display: block; height: 100%; background: var(--green); }
   .tr-alloc-row .w { text-align: right; color: var(--text-dim); }
+  .tr-contrib { margin-bottom: 24px; }
+  .tr-contrib-row { display: grid; grid-template-columns: 84px 1fr 72px; gap: 12px; align-items: center; padding: 6px 0; font-size: 11px; }
+  .tr-contrib-row .sym { color: var(--text); font-weight: 500; }
+  .tr-contrib-row small { font-size: 9px; color: var(--text-muted); }
+  .tr-contrib-row .track { position: relative; height: 8px; background: linear-gradient(var(--border), var(--border)) 50% 0 / 1px 100% no-repeat; }
+  .tr-contrib-row .track span { position: absolute; top: 2px; height: 4px; }
+  .tr-contrib-row .track .pos { background: var(--green); }
+  .tr-contrib-row .track .neg { background: var(--red); }
+  .tr-contrib-row .w { text-align: right; }
+  .tr-contrib-row .w.pos { color: var(--green); }
+  .tr-contrib-row .w.neg { color: var(--red); }
+  .position-card[hidden] { display: none; }
   .tr-log { border: 1px solid var(--border); background: var(--bg2); margin-bottom: 32px; }
   .tr-log-item {
     display: grid; grid-template-columns: 110px 96px 1fr; gap: 16px;
@@ -608,6 +620,24 @@
     .tr-kpis { grid-template-columns: repeat(2, 1fr); }
     .tr-grid { grid-template-columns: 1fr; }
     .tr-log-item { grid-template-columns: 1fr; gap: 4px; }
+  }
+
+  /* ── PHONES ── */
+  @media (max-width: 700px) {
+    header { height: auto; padding: 10px 16px 0; flex-wrap: wrap; }
+    .header-right { display: none; }
+    nav { width: 100%; overflow-x: auto; }
+    nav a { height: 38px; padding: 0 12px; white-space: nowrap; }
+    .ticker-bar { padding: 6px 16px; overflow-x: auto; }
+    main { padding: 20px 16px; }
+    .kpi-grid, .metrics-row { grid-template-columns: repeat(2, 1fr); }
+    .kpi-card:first-child { grid-column: 1 / -1; }
+    .portfolio-grid, .proj-section, .blog-grid { grid-template-columns: minmax(0, 1fr); }
+    .scenario-row, .scenario-header { gap: 0 12px; }
+    .tr-chart-panel { padding: 14px 10px 8px; }
+    .tr-chart-head { flex-wrap: wrap; gap: 10px; }
+    footer { flex-direction: column; align-items: flex-start; gap: 12px; padding: 20px 16px; }
+    .footer-right { text-align: left; }
   }
 
 </style>
@@ -660,23 +690,23 @@
       <div class="kpi-sub" id="kpi-twr-sub">Time-weighted · EUR</div>
     </div>
     <div class="kpi-card">
-      <div class="kpi-label">vs S&amp;P 500</div>
+      <div class="kpi-label">vs MSCI World</div>
       <div class="kpi-value" id="kpi-excess">—</div>
       <div class="kpi-sub">Same period · EUR</div>
     </div>
     <div class="kpi-card">
       <div class="kpi-label">Potential 12m</div>
       <div class="kpi-value green">+38.8%</div>
-      <div class="kpi-sub">Analysts' consensus</div>
+      <div class="kpi-sub">Analysts' consensus · May 2026</div>
     </div>
     <div class="kpi-card">
-      <div class="kpi-label">Beta portfolio</div>
+      <div class="kpi-label">Estimated beta</div>
       <div class="kpi-value yellow">1.23</div>
-      <div class="kpi-sub">Slightly offensive</div>
+      <div class="kpi-sub">Target weights · May 2026</div>
     </div>
     <div class="kpi-card">
       <div class="kpi-label">Positions</div>
-      <div class="kpi-value">10</div>
+      <div class="kpi-value" id="kpi-positions">10</div>
       <div class="kpi-sub">8 sectors · 3 blocks</div>
     </div>
   </div>
@@ -942,7 +972,7 @@
 
   <div class="proj-section">
     <div class="panel">
-      <div class="panel-title">DCA possible scenarios</div>
+      <div class="panel-title">Possible scenarios · cumulative growth, before contributions</div>
       <div class="scenario-header">
         <span>Escenario</span>
         <span>1 year</span>
@@ -951,21 +981,21 @@
       </div>
       <div class="scenario-row">
         <span class="scenario-label">Bearish · ~5% CAGR</span>
-        <span class="scenario-val bear">€290</span>
-        <span class="scenario-val bear">€870</span>
-        <span class="scenario-val bear">€1.560</span>
+        <span class="scenario-val bear">+5%</span>
+        <span class="scenario-val bear">+16%</span>
+        <span class="scenario-val bear">+28%</span>
       </div>
       <div class="scenario-row">
         <span class="scenario-label">Baseline · ~15% CAGR</span>
-        <span class="scenario-val base">€360</span>
-        <span class="scenario-val base">€1.280</span>
-        <span class="scenario-val base">€2.600</span>
+        <span class="scenario-val base">+15%</span>
+        <span class="scenario-val base">+52%</span>
+        <span class="scenario-val base">+101%</span>
       </div>
       <div class="scenario-row">
         <span class="scenario-label">Bullish · ~25% CAGR</span>
-        <span class="scenario-val bull">€400</span>
-        <span class="scenario-val bull">€1.750</span>
-        <span class="scenario-val bull">€4.200</span>
+        <span class="scenario-val bull">+25%</span>
+        <span class="scenario-val bull">+95%</span>
+        <span class="scenario-val bull">+205%</span>
       </div>
     </div>
 
@@ -1021,7 +1051,7 @@
 <footer>
   <div class="footer-left">
     MARIO PORTFOLIO · ASTURIAS · ESPAÑA<br>
-    Update: Mayo 2026 · Broker: Trading 212 · Contribution vía DCA
+    Update: <span id="footer-update">Mayo 2026</span> · Broker: Trading 212 · Contribution vía DCA
   </div>
   <div class="footer-right">
     This site is for informational and personal purposes.<br>
@@ -1061,18 +1091,41 @@
     });
   });
 
-  // ── TRACK RECORD (data/track_record.json is rebuilt every Saturday from Trading 212) ──
+  // ── TRACK RECORD (data/track_record.json is rebuilt every weekday from Trading 212) ──
   (function () {
     const root = document.getElementById('tr-root');
-    const pct = (x, d = 1) => { if (x == null) return '—'; const v = +(x * 100).toFixed(d); return (v > 0 ? '+' : v < 0 ? '' : '') + (v === 0 ? (0).toFixed(d) : v.toFixed(d)) + '%'; };
+    const pct = (x, d = 1) => { if (x == null) return '—'; const v = +(x * 100).toFixed(d); return (v > 0 ? '+' : '') + (v === 0 ? (0).toFixed(d) : v.toFixed(d)) + '%'; };
     const cls = x => (x == null ? '' : x >= 0 ? 'pos' : 'neg');
     const fmtDate = s => new Date(s + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' }).toUpperCase();
     const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-    Promise.all([
-      fetch('data/track_record.json', { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null),
-      fetch('data/decisions.json', { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null),
-    ]).then(([tr, dec]) => render(tr, dec));
+    // GitHub Pages does not rebuild when an automated workflow commits, so on the live site
+    // the data is read straight from the repository; the bundled copy is the fallback.
+    const RAW = 'https://raw.githubusercontent.com/mari0gf/portfolio/main/data/';
+    const get = url => fetch(url, { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null);
+    const load = async name =>
+      (location.hostname.endsWith('github.io') && await get(RAW + name)) || get('data/' + name);
+
+    Promise.all([load('track_record.json'), load('decisions.json')]).then(([tr, dec]) => render(tr, dec));
+
+    // Replace the hand-written prices and weights elsewhere on the page with the real ones.
+    function syncPage(tr) {
+      const held = new Map(tr.allocation.map(a => [a.ticker, a]));
+      const top = tr.allocation[0].weight;
+      document.getElementById('kpi-positions').textContent = held.size;
+      document.getElementById('footer-update').textContent = fmtDate(tr.as_of);
+      document.querySelector('.ticker-bar').innerHTML = tr.allocation.map(a => `
+        <div class="ticker-item"><span class="ticker-sym">${esc(a.ticker)}</span><span class="ticker-price">${a.price.toFixed(2)}</span><span class="ticker-chg ${a.change >= 0 ? 'pos' : 'neg'}">${pct(a.change, 2)}</span></div>`).join('');
+      document.querySelectorAll('.position-card').forEach(card => {
+        const a = held.get(card.querySelector('.pos-ticker').textContent.trim());
+        card.hidden = !a;   // no longer in the portfolio
+        if (!a) return;
+        card.querySelector('.pos-weight').textContent = (a.weight * 100).toFixed(1) + '%';
+        const bar = card.querySelector('.weight-bar-fill');
+        // After the load animation, which restores the width written in the HTML.
+        setTimeout(() => { bar.style.width = (a.weight / top * 100).toFixed(1) + '%'; }, 700);
+      });
+    }
 
     function render(tr, dec) {
       const log = ((dec && dec.entries) || []).filter(e => e.status === 'confirmed')
@@ -1099,9 +1152,11 @@
       document.getElementById('kpi-excess').className = 'kpi-value ' + (s.excess_return >= 0 ? 'green' : '');
 
       const live = tr.live_since;
+      const early = s.days < 365 ? ' *' : '';
+      const maxC = Math.max(1e-9, ...tr.contribution.map(c => Math.abs(c.contribution)));
       root.innerHTML = `
         <div class="tr-status">
-          <span><span class="tr-badge">AUTO-UPDATED WEEKLY</span></span>
+          <span><span class="tr-badge">AUTO-UPDATED DAILY</span></span>
           <span>AS OF <b>${fmtDate(tr.as_of)}</b></span>
           <span>INCEPTION <b>${fmtDate(tr.inception)}</b></span>
           <span>BENCHMARK <b>${esc(tr.benchmark)}</b></span>
@@ -1109,24 +1164,27 @@
         </div>
         <div class="tr-kpis">
           <div class="metric-cell"><div class="metric-label">Portfolio · TWR</div><div class="metric-val ${cls(s.portfolio_return)}">${pct(s.portfolio_return)}</div><div class="metric-sub">${s.portfolio_annualised != null ? pct(s.portfolio_annualised) + ' annualised' : 'Since inception'}</div></div>
-          <div class="metric-cell"><div class="metric-label">S&amp;P 500 · same period</div><div class="metric-val ${cls(s.benchmark_return)}">${pct(s.benchmark_return)}</div><div class="metric-sub">${s.benchmark_annualised != null ? pct(s.benchmark_annualised) + ' annualised' : 'Total return, EUR'}</div></div>
+          <div class="metric-cell"><div class="metric-label">MSCI World · same period</div><div class="metric-val ${cls(s.benchmark_return)}">${pct(s.benchmark_return)}</div><div class="metric-sub">${s.benchmark_annualised != null ? pct(s.benchmark_annualised) + ' annualised' : 'Net dividends, EUR'}</div></div>
           <div class="metric-cell"><div class="metric-label">Excess return</div><div class="metric-val ${cls(s.excess_return)}">${pct(s.excess_return)}</div><div class="metric-sub">Portfolio minus benchmark</div></div>
-          <div class="metric-cell"><div class="metric-label">Max drawdown</div><div class="metric-val neg">${pct(s.max_drawdown)}</div><div class="metric-sub">S&amp;P 500: ${pct(s.benchmark_max_drawdown)}</div></div>
-          <div class="metric-cell"><div class="metric-label">Realised beta</div><div class="metric-val">${s.beta != null ? s.beta.toFixed(2) : '—'}</div><div class="metric-sub">${s.volatility != null ? 'Volatility ' + (s.volatility * 100).toFixed(1) + '% ann.' : 'Weekly returns'}</div></div>
+          <div class="metric-cell"><div class="metric-label">Max drawdown</div><div class="metric-val neg">${pct(s.max_drawdown)}</div><div class="metric-sub">MSCI World: ${pct(s.benchmark_max_drawdown)}</div></div>
+          <div class="metric-cell"><div class="metric-label">Volatility · annual</div><div class="metric-val">${s.volatility != null ? (s.volatility * 100).toFixed(1) + '%' : '—'}</div><div class="metric-sub">${s.benchmark_volatility != null ? 'MSCI World: ' + (s.benchmark_volatility * 100).toFixed(1) + '%' : 'Needs 60 trading days'}</div></div>
+          <div class="metric-cell"><div class="metric-label">Sharpe ratio${early}</div><div class="metric-val">${s.sharpe != null ? s.sharpe.toFixed(2) : '—'}</div><div class="metric-sub">${s.sharpe != null ? 'MSCI World: ' + s.benchmark_sharpe.toFixed(2) + ' · rf ' + (s.risk_free * 100).toFixed(0) + '%' : 'Needs 60 trading days'}</div></div>
+          <div class="metric-cell"><div class="metric-label">Realised beta${early}</div><div class="metric-val">${s.beta != null ? s.beta.toFixed(2) : '—'}</div><div class="metric-sub">vs MSCI World, weekly</div></div>
+          <div class="metric-cell"><div class="metric-label">Months ahead</div><div class="metric-val">${s.months_ahead} / ${s.months}</div><div class="metric-sub">Months beating the index</div></div>
         </div>
         <div class="tr-chart-panel">
           <div class="tr-chart-head">
-            <div class="tr-legend"><span><i style="background:var(--green)"></i>PORTFOLIO</span><span><i style="background:var(--blue);opacity:.7"></i>S&amp;P 500</span><span style="color:var(--text-muted)">BASE 100</span></div>
+            <div class="tr-legend"><span><i style="background:var(--green)"></i>PORTFOLIO</span><span><i style="background:var(--blue);opacity:.7"></i>MSCI WORLD</span><span style="color:var(--text-muted)">BASE 100</span></div>
             <div class="tr-range"><button data-r="3">3M</button><button data-r="6">6M</button><button data-r="0" class="on">ALL</button></div>
           </div>
           <svg id="tr-chart"></svg>
           <div class="tr-tip" id="tr-tip"></div>
         </div>
-        <div class="tr-note">${esc(tr.method)}${live ? ' Data before ' + fmtDate(live) + ' is rebuilt from the full order history; from then on it is recorded live every week.' : ''}</div>
+        <div class="tr-note">${esc(tr.method)}${live ? ' Data before ' + fmtDate(live) + ' is rebuilt from the full order history; from then on it is recorded every trading day.' : ''}${early ? '<br>* Less than one year of history: Sharpe and beta are still statistically weak, and returns are not annualised.' : ''}</div>
         <div class="tr-grid">
           <div class="panel">
             <div class="panel-title">Monthly returns</div>
-            <table class="tr-table"><thead><tr><th>MONTH</th><th>PORTFOLIO</th><th>S&amp;P 500</th><th>DIFF.</th></tr></thead>
+            <table class="tr-table"><thead><tr><th>MONTH</th><th>PORTFOLIO</th><th>MSCI W.</th><th>DIFF.</th></tr></thead>
             <tbody>${tr.monthly.slice().reverse().map(m => {
               const d = m.portfolio - m.benchmark;
               const lbl = new Date(m.month + '-01T00:00:00').toLocaleDateString('en-US', { month: 'short', year: 'numeric' }).toUpperCase();
@@ -1139,7 +1197,15 @@
               <div class="tr-alloc-row"><span class="sym">${esc(a.ticker)}</span><div class="bar"><span style="width:${(a.weight / tr.allocation[0].weight * 100).toFixed(1)}%"></span></div><span class="w">${(a.weight * 100).toFixed(1)}%</span></div>`).join('')}
           </div>
         </div>
+        <div class="panel tr-contrib">
+          <div class="panel-title">Contribution by position · percentage points of the total return</div>
+          ${tr.contribution.map(c => `
+            <div class="tr-contrib-row"><span class="sym">${esc(c.ticker)}${c.held ? '' : ' <small>SOLD</small>'}</span>
+              <div class="track"><span class="${cls(c.contribution)}" style="${c.contribution >= 0 ? 'left' : 'right'}:50%;width:${(Math.abs(c.contribution) / maxC * 50).toFixed(1)}%"></span></div>
+              <span class="w ${cls(c.contribution)}">${pct(c.contribution).replace('%', '')} pp</span></div>`).join('')}
+        </div>
         ${logHtml}`;
+      syncPage(tr);
 
       let range = 0;
       root.querySelectorAll('.tr-range button').forEach(b => b.addEventListener('click', () => {
@@ -1210,7 +1276,7 @@
           tip.style.display = 'block';
           tip.innerHTML = `<div style="color:var(--text-muted)">${fmtDate(best.date)}</div>
             <div style="color:var(--green)">PORTFOLIO ${(best.portfolio - 100 >= 0 ? '+' : '') + (best.portfolio - 100).toFixed(1)}%</div>
-            <div style="color:var(--blue)">S&amp;P 500 ${(best.benchmark - 100 >= 0 ? '+' : '') + (best.benchmark - 100).toFixed(1)}%</div>`;
+            <div style="color:var(--blue)">MSCI WORLD ${(best.benchmark - 100 >= 0 ? '+' : '') + (best.benchmark - 100).toFixed(1)}%</div>`;
           const tx = bx + 36 + tip.offsetWidth > W ? bx + 20 - tip.offsetWidth - 16 : bx + 36;
           tip.style.left = tx + 'px'; tip.style.top = '52px';
         };
