@@ -374,6 +374,15 @@ def build(
     if unmapped:   # name them all at once, instead of failing one run at a time
         raise SystemExit("Add these to yahoo_map in data/track_record_config.json: " + ", ".join(unmapped))
 
+    missing = []
+    for tk in tickers:
+        try:
+            prices(to_yahoo(tk, overrides), start.date())
+        except RuntimeError:
+            missing.append(f"{tk} ({meta[tk][0]})")
+    if missing:   # Trading 212 can keep a company's old symbol
+        raise SystemExit("No Yahoo prices; add the current symbol to yahoo_map: " + ", ".join(missing))
+
     # FX: Yahoo "EURUSD=X" = USD per 1 EUR, so EUR value = local / rate.
     currencies = sorted({meta[t][1] for t in tickers} - {"EUR"})
     fx: Dict[str, pd.Series] = {}
