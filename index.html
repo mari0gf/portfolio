@@ -286,7 +286,7 @@
       <div class="rise"><dt>12-month potential</dt><dd class="big">+38.8%</dd><dd><small>Weighted analysts’ consensus, May 2026</small></dd></div>
       <div class="rise" style="--d:1"><dt>Estimated beta</dt><dd class="big">1.35</dd><dd><small>Target weights, August 2026. If the S&amp;P 500 falls 10%, about −13.5%</small></dd></div>
       <div class="rise" style="--d:2"><dt>Discount rate</dt><dd class="big">12%</dd><dd><small>7–8% in the defensive core</small></dd></div>
-      <div class="rise" style="--d:3"><dt>Markets</dt><dd class="big">3</dd><dd><small>NYSE and Nasdaq, BME, Taiwan ADR</small></dd></div>
+      <div class="rise" style="--d:3"><dt>Markets</dt><dd class="big">2</dd><dd><small>NYSE and Nasdaq, since Ferrovial was sold</small></dd></div>
     </dl>
   </section>
 </main>
@@ -384,7 +384,8 @@
     const view = months => {
       let pts = tr.series;
       if (months) { const cut = new Date(tr.as_of + 'T00:00:00'); cut.setMonth(cut.getMonth() - months); const s = pts.filter(p => new Date(p.date + 'T00:00:00') >= cut); if (s.length > 1) pts = s; }
-      const rebased = k => pts.map(p => p[k] / pts[0][k] - 1);
+      // The whole history starts at 100, before the first day's move.
+      const rebased = k => pts.map(p => p[k] / (pts === tr.series ? 100 : pts[0][k]) - 1);
       const P = rebased('portfolio'), B = rebased('benchmark');
       const sample = a => Array.from({ length: N }, (_, i) => { const x = i / (N - 1) * (a.length - 1), j = Math.floor(x); return lerp(a[j], a[Math.min(a.length - 1, j + 1)], x - j); });
       const all = [...P, ...B, 0], lo = Math.min(...all), hi = Math.max(...all), pad = (hi - lo || .02) * .1;
