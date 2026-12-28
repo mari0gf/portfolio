@@ -3,6 +3,11 @@
     "yahoo": "EUNL.DE",
     "name": "MSCI World (iShares Core MSCI World UCITS ETF Acc, EUR)"
   },
+  "context": {
+    "yahoo": "SXRV.DE",
+    "name": "Nasdaq 100 (iShares Nasdaq 100 UCITS ETF Acc, EUR)",
+    "short": "Nasdaq 100"
+  },
   "risk_free_annual": 0.02,
   "exclude_etfs": true,
   "exclude_tickers": [],
@@ -18,8 +23,7 @@
     "RACE",
     "RKLB",
     "ADBE",
-    "ELF",
-    "FER.MC"
+    "ELF"
   ],
   "live_since": null
 }

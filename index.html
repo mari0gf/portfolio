@@ -71,6 +71,8 @@
   }
   .tip span { display: grid; grid-template-columns: 8px 1fr auto; gap: 8px; align-items: center; }
   .tip i { width: 8px; height: 8px; border-radius: 50%; }
+  .lines { display: none; padding: 8px var(--gutter) 0; flex-wrap: wrap; gap: 4px 20px; font-size: 13px; color: #a1a1a6; }
+  .lines i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; } .lines b { font-weight: 500; color: #f5f5f7; }
   .hero-foot { padding: 12px var(--gutter) 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; color: #a1a1a6; font-size: 13px; }
   .seg { position: relative; display: flex; background: #1d1d1f; border-radius: 999px; padding: 3px; }
   .seg button { position: relative; z-index: 1; border: 0; background: none; color: #f5f5f7; font: inherit; font-weight: 500; min-width: 84px; height: 36px; border-radius: 999px; cursor: pointer; }
@@ -169,9 +171,11 @@
     .nav { gap: 16px; padding: 0 20px; } .nav div { gap: 18px; } .nav .brand span { display: none; }
     .hero-top { grid-template-columns: 1fr; padding-top: 36px; } .figure { text-align: left; margin-top: 8px; }
     .figure b { font-size: 84px; } .plot { min-height: 260px; }
+    .lines { display: flex; } .hero.empty .lines { display: none; }
     .seg { width: 100%; } .seg button, .seg i { flex: 1; min-width: 0; } .seg i { flex: none; width: calc((100% - 6px) / 3); }
     main { border-radius: 24px 24px 0 0; }
     .stats { grid-template-columns: 1fr 1fr; }
+    table { font-size: 13px; } th { font-size: 12px; vertical-align: bottom; } td { white-space: nowrap; }
     .months { height: 240px; gap: 2px; } .months em { font-size: 12px; }
     .contrib li { grid-template-columns: 116px 1fr 56px; gap: 12px; }
     .share { height: 60px; } .share button { font-size: 12px; }
@@ -209,6 +213,7 @@
       </div>
     </div>
     <div class="plot" id="plot" hidden><svg role="img" aria-label="Return of the portfolio and the MSCI World since the start"></svg><div class="tip num" id="tip"></div></div>
+    <div class="lines num" id="lines"></div>
     <div class="hero-foot">
       <span id="as-of">The track record appears here after the first automatic update from Trading 212.</span>
       <div class="seg" id="seg" role="group" aria-label="Period" hidden>
@@ -285,8 +290,8 @@
     <dl class="stats num">
       <div class="rise"><dt>12-month potential</dt><dd class="big">+38.8%</dd><dd><small>Weighted analysts’ consensus, May 2026</small></dd></div>
       <div class="rise" style="--d:1"><dt>Estimated beta</dt><dd class="big">1.35</dd><dd><small>Target weights, August 2026. If the S&amp;P 500 falls 10%, about −13.5%</small></dd></div>
-      <div class="rise" style="--d:2"><dt>Discount rate</dt><dd class="big">12%</dd><dd><small>7–8% in the defensive core</small></dd></div>
-      <div class="rise" style="--d:3"><dt>Markets</dt><dd class="big">2</dd><dd><small>NYSE and Nasdaq, since Ferrovial was sold</small></dd></div>
+      <div class="rise" style="--d:2"><dt>Discount rate</dt><dd class="big">12%</dd><dd><small>7–8% for defensive companies</small></dd></div>
+      <div class="rise" style="--d:3"><dt>Markets</dt><dd class="big">2</dd><dd><small>NYSE and Nasdaq</small></dd></div>
     </dl>
   </section>
 </main>
@@ -303,7 +308,6 @@
     { t: 'MSFT', name: 'Microsoft', where: 'Nasdaq', block: 'growth', w: .25, goal: '+50%', beta: '0.93', tags: 'Software, cloud, AI', why: "Core software, bought near its yearly low after a 29% fall with no damage to the business. Azure AI growing +37% YoY and Copilot with 200M paid seats. The market has punished it for the massive CapEx in AI. Fundamentals don't justify it.", risk: "Massive AI investment with an uncertain return", exit: "A key executive leaves" },
     { t: 'V', name: 'Visa', where: 'NYSE', block: 'growth', w: .15, goal: '+12%', beta: '0.87', tags: 'Fintech, dividend', why: 'Global financial toll. Charges for each transaction without assuming credit risk. A virtually indestructible moat given the network effect of 4.4 billion cards. Low-volatility anchor of the core.', risk: "Antitrust regulation", exit: "A serious regulatory change, or a key executive leaves" },
     { t: 'TSM', name: 'Taiwan Semiconductor', where: 'NYSE', block: 'growth', w: .15, goal: '+27%', beta: '1.12', tags: 'Semiconductors, Asia, AI hardware', why: 'The physical link in the AI value chain. It manufactures chips for Nvidia, Apple, and Broadcom. Growth +19% YoY at a P/E ratio of 19x, cheap for its quality. Geopolitical risk in Taiwan is actively monitored.', risk: "A conflict over Taiwan", exit: "Military escalation beyond the usual pattern" },
-    { t: 'FER', name: 'Ferrovial', where: 'BME and NYSE', block: 'core', w: .08, goal: '+7%', beta: '0.92', tags: 'Infrastructure, Europe, dividend', why: 'Long-term international infrastructure. Toll highways, airports, and concessions in the US, Canada, and the UK. Predictable cash flows and euro diversification. Purchased on the BME stock exchange to mitigate currency risk.' },
     { t: 'RACE', name: 'Ferrari', where: 'NYSE', block: 'growth', w: .08, goal: '+29%', beta: '0.55', tags: 'Luxury, cyclical consumption, Europe', why: 'Luxury with software margins. 39% EBITDA, years-long waiting list, unique pricing power. Deliberate exclusivity is the most powerful moat in the consumer sector. Beta of 0.55, more defensive than it looks.', risk: "Tariffs, China and the electric strategy" },
     { t: 'ADBE', name: 'Adobe', where: 'Nasdaq', block: 'satellite', w: .08, goal: '+33%', beta: '1.26', tags: 'Turnaround, SaaS, AI', why: 'Classic turnaround. The market punishes it due to AI fears; its results refute this. Gross margin 89%, record FCF of $2.96 billion. The Firefly integration turns risk into a catalyst. 41% drop from highs with no operational deterioration.', risk: "AI really eating into its revenue", exit: "The first quarter in which revenue actually falls" },
     { t: 'FIG', name: 'Figma', where: 'NYSE', block: 'satellite', w: .06, goal: '+78%', beta: '~1.80', tags: 'SaaS, post-IPO, AI', why: "Post-IPO SaaS. The collaborative design platform that's becoming the operating system for product development. Q1 2026: +46% revenue, NDR 139%. AI is its catalyst, not its threat. AI credit monetization exceeded internal targets.", risk: "AI competition and volatility", exit: "Losing large customers to AI rivals" },
@@ -386,10 +390,10 @@
       if (months) { const cut = new Date(tr.as_of + 'T00:00:00'); cut.setMonth(cut.getMonth() - months); const s = pts.filter(p => new Date(p.date + 'T00:00:00') >= cut); if (s.length > 1) pts = s; }
       // The whole history starts at 100, before the first day's move.
       const rebased = k => pts.map(p => p[k] / (pts === tr.series ? 100 : pts[0][k]) - 1);
-      const P = rebased('portfolio'), B = rebased('benchmark');
+      const P = rebased('portfolio'), B = rebased('benchmark'), C = tr.context ? rebased('context') : null;
       const sample = a => Array.from({ length: N }, (_, i) => { const x = i / (N - 1) * (a.length - 1), j = Math.floor(x); return lerp(a[j], a[Math.min(a.length - 1, j + 1)], x - j); });
-      const all = [...P, ...B, 0], lo = Math.min(...all), hi = Math.max(...all), pad = (hi - lo || .02) * .1;
-      return { pts, P, B, p: sample(P), b: sample(B), lo: lo - pad, hi: hi + pad };
+      const all = [...P, ...B, ...(C || []), 0], lo = Math.min(...all), hi = Math.max(...all), pad = (hi - lo || .02) * .1;
+      return { pts, P, B, C, p: sample(P), b: sample(B), c: C && sample(C), lo: lo - pad, hi: hi + pad };
     };
     let now = view(0), grow = 0, W = 0, H = 0, busy = true, stop = () => {};
     const T = 12, FOOT = 32;
@@ -399,7 +403,7 @@
 
     svg.innerHTML = `<defs><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2997ff" stop-opacity=".28"/><stop offset="1" stop-color="#2997ff" stop-opacity="0"/></linearGradient>
       <clipPath id="wipe"><rect x="0" y="0" height="100%"/></clipPath></defs>
-      <g id="grid"></g><g clip-path="url(#wipe)"><path id="area" fill="url(#fade)"/><path id="lb" fill="none" stroke="#98989d" stroke-width="2" stroke-linejoin="round"/><path id="lp" fill="none" stroke="#2997ff" stroke-width="3" stroke-linejoin="round"/></g>
+      <g id="grid"></g><g clip-path="url(#wipe)"><path id="area" fill="url(#fade)"/><path id="lc" fill="none" stroke="#c98a3c" stroke-width="1.5" stroke-linejoin="round"/><path id="lb" fill="none" stroke="#98989d" stroke-width="2" stroke-linejoin="round"/><path id="lp" fill="none" stroke="#2997ff" stroke-width="3" stroke-linejoin="round"/></g>
       <g id="ends"></g><g id="cross" opacity="0"><line stroke="#f5f5f7" stroke-opacity=".35"/><circle r="5" fill="#98989d" stroke="#000" stroke-width="2"/><circle r="6" fill="#2997ff" stroke="#000" stroke-width="2"/></g>`;
     const q = s => svg.querySelector(s), wipe = q('#wipe rect');
 
@@ -407,7 +411,7 @@
       if (!W) return;
       const path = a => 'M' + a.map((v, i) => X(i / (N - 1)).toFixed(1) + ' ' + Y(v).toFixed(1)).join('L');
       const base = Y(0);
-      q('#lp').setAttribute('d', path(now.p)); q('#lb').setAttribute('d', path(now.b));
+      q('#lp').setAttribute('d', path(now.p)); q('#lb').setAttribute('d', path(now.b)); if (now.c) q('#lc').setAttribute('d', path(now.c));
       q('#area').setAttribute('d', `${path(now.p)}L${X(1)} ${H - FOOT}L${X(0)} ${H - FOOT}Z`);
       wipe.setAttribute('width', X(grow) + (grow === 1 ? 8 : 0));
       let g = `<line x1="${X(0)}" x2="${X(1)}" y1="${base}" y2="${base}" stroke="#f5f5f7" stroke-opacity=".22"/>`;
@@ -418,11 +422,14 @@
       q('#grid').innerHTML = g;
       // The moving tip of both lines, then their names once they arrive.
       const at = a => a[Math.min(N - 1, Math.round(grow * (N - 1)))];
-      let yp = Y(at(now.p)), yb = Y(at(now.b)), lp = yp, lb = yb;
-      if (Math.abs(lp - lb) < 40) { const mid = (lp + lb) / 2, s = lp <= lb ? -1 : 1; lp = mid + s * 20; lb = mid - s * 20; }
-      const name = (y, a, text, c) => `<text x="${X(1) + 16}" y="${y - 2}" fill="${c}">${text}</text><text x="${X(1) + 16}" y="${y + 15}" fill="#f5f5f7">${pct(a.at(-1))}</text>`;
-      q('#ends').innerHTML = `<circle cx="${X(grow)}" cy="${yb}" r="4" fill="#98989d"/><circle cx="${X(grow)}" cy="${yp}" r="6" fill="#2997ff"/>` +
-        (W > 800 ? `<g opacity="${Math.max(0, grow * 6 - 5)}">${name(lp, now.P, 'Portfolio', '#64b5ff')}${name(lb, now.B, 'MSCI World', '#a1a1a6')}</g>` : '');
+      const ends = [[now.p, now.P, 'Portfolio', '#2997ff', 6], [now.b, now.B, 'MSCI World', '#98989d', 4], ...(now.c ? [[now.c, now.C, tr.context.short, '#c98a3c', 4]] : [])]
+        .map(([a, real, name, colour, r]) => ({ y: Y(at(a)), real, name, colour, r })).sort((a, b) => a.y - b.y);
+      // Spread the labels so that they never overlap, and keep them inside the chart.
+      ends.forEach((e, i) => { e.ly = i ? Math.max(e.y, ends[i - 1].ly + 38) : e.y; });
+      const over = ends.at(-1).ly + 18 - (H - FOOT); if (over > 0) ends.forEach(e => { e.ly -= over; });
+      q('#ends').innerHTML = ends.map(e => `<circle cx="${X(grow)}" cy="${e.y}" r="${e.r}" fill="${e.colour}"/>`).join('') +
+        (W > 800 ? `<g opacity="${Math.max(0, grow * 6 - 5)}">${ends.map(e => `<rect x="${X(1) + 14}" y="${e.ly - 11}" width="3" height="28" rx="1.5" fill="${e.colour}"/><text x="${X(1) + 24}" y="${e.ly}" fill="#a1a1a6">${esc(e.name)}</text><text x="${X(1) + 24}" y="${e.ly + 17}" fill="#f5f5f7">${pct(e.real.at(-1))}</text>`).join('')}</g>` : '');
+      $('lines').innerHTML = [['Portfolio', '#2997ff', now.P], ['MSCI World', '#98989d', now.B], ...(now.C ? [[tr.context.short, '#c98a3c', now.C]] : [])].map(([n, c, a]) => `<span><i style="background:${c}"></i>${esc(n)} <b>${pct(a.at(-1))}</b></span>`).join('');
     }
     const size = new ResizeObserver(() => { W = svg.clientWidth; H = svg.clientHeight; draw(); heroTop(); });
     size.observe($('plot'));
@@ -444,7 +451,7 @@
       const from = now, to = view(+b.dataset.m);
       stop = tween(700, t => {
         const k = easeOut(t), mix = (a, c) => a.map((v, i) => lerp(v, c[i], k));
-        now = { ...to, moving: t < 1, p: mix(from.p, to.p), b: mix(from.b, to.b), lo: lerp(from.lo, to.lo, k), hi: lerp(from.hi, to.hi, k) };
+        now = { ...to, moving: t < 1, p: mix(from.p, to.p), b: mix(from.b, to.b), c: to.c && mix(from.c, to.c), lo: lerp(from.lo, to.lo, k), hi: lerp(from.hi, to.hi, k) };
         draw();
       }, () => { now = to; busy = false; total(last); draw(); });
     };
@@ -459,7 +466,7 @@
       line.setAttribute('x1', x); line.setAttribute('x2', x); line.setAttribute('y1', T); line.setAttribute('y2', H - FOOT);
       cp.setAttribute('cx', x); cp.setAttribute('cy', Y(now.P[i])); cb.setAttribute('cx', x); cb.setAttribute('cy', Y(now.B[i]));
       cross.setAttribute('opacity', 1);
-      tip.innerHTML = `${day(now.pts[i].date)}<span><i style="background:#2997ff"></i>Portfolio<b>${pct(now.P[i])}</b></span><span><i style="background:#98989d"></i>MSCI World<b>${pct(now.B[i])}</b></span>`;
+      tip.innerHTML = `${day(now.pts[i].date)}<span><i style="background:#2997ff"></i>Portfolio<b>${pct(now.P[i])}</b></span><span><i style="background:#98989d"></i>MSCI World<b>${pct(now.B[i])}</b></span>${now.C ? `<span><i style="background:#c98a3c"></i>${esc(tr.context.short)}<b>${pct(now.C[i])}</b></span>` : ''}`;
       const w = tip.offsetWidth;
       tip.style.transform = `translate(${x + 20 + w > W ? x - w - 20 : x + 20}px, ${T}px)`; tip.style.opacity = 1;
     };
@@ -480,16 +487,16 @@
     $('story').innerHTML = text.split(' ').map(w => `<span>${esc(w)}</span>`).join(' ');
 
     const two = x => (x == null ? '–' : sign(x).replace('+', '') + Math.abs(x).toFixed(2)), vol = x => (x == null ? '–' : plain(x));
-    const star = early ? '*' : '';
+    const star = early ? '*' : '', cx = tr.context, also = v => (cx ? `<br>${esc(cx.short)} ${v}` : '');
     $('stats').className = 'stats num';
     $('stats').innerHTML = [
-      ['Deepest fall', pct(s.max_drawdown), `MSCI World ${pct(s.benchmark_max_drawdown)}`],
-      ['Volatility', vol(s.volatility), s.volatility == null ? 'Needs 60 trading days' : `A year. MSCI World ${vol(s.benchmark_volatility)}`],
-      ['Sharpe ratio' + star, two(s.sharpe), s.sharpe == null ? 'Needs 60 trading days' : `Return per unit of risk. MSCI World ${two(s.benchmark_sharpe)}`],
-      ['Beta' + star, two(s.beta), s.beta == null ? 'Needs 12 weeks' : `If the index moves 1%, the portfolio moves about ${Math.abs(s.beta).toFixed(1)}%`],
+      ['Deepest fall', pct(s.max_drawdown), `MSCI World ${pct(s.benchmark_max_drawdown)}${also(pct(cx?.max_drawdown))}`],
+      ['Yearly volatility', vol(s.volatility), s.volatility == null ? 'Needs 60 trading days' : `MSCI World ${vol(s.benchmark_volatility)}${also(vol(cx?.volatility))}`],
+      ['Sharpe ratio' + star, two(s.sharpe), s.sharpe == null ? 'Needs 60 trading days' : `MSCI World ${two(s.benchmark_sharpe)}${also(two(cx?.sharpe))}`],
+      ['Beta' + star, two(s.beta), s.beta == null ? 'Needs 12 weeks' : `If the MSCI World moves 1%, the portfolio moves about ${Math.abs(s.beta).toFixed(1)}%`],
       ...(s.portfolio_annualised == null ? [] : [['Yearly return', pct(s.portfolio_annualised), `MSCI World ${pct(s.benchmark_annualised)}`]]),
     ].map(([k, v, d], i) => `<div class="rise" style="--d:${i}"><dt>${k}</dt><dd class="big">${v}</dd><dd><small>${d}</small></dd></div>`).join('');
-    $('method').innerHTML = `${early ? '* With less than a year of history, these figures are statistically weak and returns are not annualised.<br>' : ''}${esc(tr.method)} Benchmark: ${esc(tr.benchmark)}. Risk-free rate ${(s.risk_free * 100).toFixed(0)}%. ${s.trades} trades.${tr.live_since ? ` Data before ${day(tr.live_since)} was rebuilt from the full order history; since then it is recorded every trading day.` : ''}`;
+    $('method').innerHTML = `${early ? '* With less than a year of history, these figures are statistically weak and returns are not annualised.<br>' : ''}${esc(tr.method)} Sharpe is return per unit of risk. Benchmark: ${esc(tr.benchmark)}.${cx ? ` For context, as the portfolio leans towards technology: ${esc(cx.name)}.` : ''} Risk-free rate ${(s.risk_free * 100).toFixed(0)}%. ${s.trades} trades.${tr.live_since ? ` Data before ${day(tr.live_since)} was rebuilt from the full order history; since then it is recorded every trading day.` : ''}`;
 
     const M = tr.monthly, vals = M.flatMap(m => [m.portfolio, m.benchmark]), hi = Math.max(.001, ...vals), lo = Math.min(0, ...vals), span = hi - lo;
     const best = M.reduce((a, m) => (m.portfolio > a.portfolio ? m : a)), worst = M.reduce((a, m) => (m.portfolio < a.portfolio ? m : a));
@@ -498,7 +505,7 @@
     const zero = hi / span * 88;   // the last 12% of the height is for the month names
     const bar = (v, c) => `<i class="${c}${v < 0 ? ' neg' : ''}" style="top:${v < 0 ? zero : zero - v / span * 88}%;height:${Math.abs(v) / span * 88}%"></i>`;
     $('months').innerHTML = M.map((m, i) => `<div style="--i:${i}"><u style="top:${zero}%"></u>${bar(m.portfolio, 'p')}${bar(m.benchmark, 'b')}<em>${mon(m, { month: innerWidth < 700 && M.length > 8 ? 'narrow' : 'short' })}</em><span class="num">Portfolio ${pct(m.portfolio)}<br>MSCI World ${pct(m.benchmark)}</span></div>`).join('');
-    $('months-table').innerHTML = `<thead><tr><th>Month</th><th>Portfolio</th><th>MSCI World</th><th>Difference</th></tr></thead><tbody>${[...M].reverse().map(m => `<tr><td>${mon(m, { month: 'short', year: 'numeric' })}</td><td>${pct(m.portfolio)}</td><td>${pct(m.benchmark)}</td><td class="${tone(m.portfolio - m.benchmark)}">${pct(m.portfolio - m.benchmark)}</td></tr>`).join('')}</tbody>`;
+    $('months-table').innerHTML = `<thead><tr><th>Month</th><th>Portfolio</th><th>MSCI World</th><th>Gap</th>${cx ? `<th>${esc(cx.short)}</th>` : ''}</tr></thead><tbody>${[...M].reverse().map(m => `<tr><td>${mon(m, { month: 'short', year: 'numeric' })}</td><td>${pct(m.portfolio)}</td><td>${pct(m.benchmark)}</td><td class="${tone(m.portfolio - m.benchmark)}">${pct(m.portfolio - m.benchmark)}</td>${cx ? `<td>${pct(m.context)}</td>` : ''}</tr>`).join('')}</tbody>`;
 
     const C = tr.contribution, cHi = Math.max(0, ...C.map(c => c.contribution)), cLo = Math.min(0, ...C.map(c => c.contribution)), cs = cHi - cLo || 1, origin = -cLo / cs * 100;
     $('contrib').innerHTML = C.map((c, i) => { const w = Math.abs(c.contribution) / cs * 100, neg = c.contribution < 0;

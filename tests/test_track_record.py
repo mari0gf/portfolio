@@ -179,3 +179,15 @@ def test_dividend_paid_in_shares_adds_them_at_no_cost():
     out = run(aaa, px, positions=[])
     assert out["summary"]["portfolio_return"] == pytest.approx(0.10, abs=1e-5)
     assert out["summary"]["trades"] == 2 and out["summary"]["positions"] == 0
+
+
+def test_context_index_is_shown_but_never_compared():
+    buy = [order(DAYS[0].date(), "AAA_US_EQ", "BUY", 1, 100.0)]
+    px = {"AAA": linear(100, 120), "NDX": linear(10, 13), "EURUSD=X": pd.Series(1.0, index=DAYS),
+          "BENCH": linear(50, 55)}
+    prices, splits = make(px)
+    cfg = {**CFG, "context": {"yahoo": "NDX", "name": "Nasdaq", "short": "Nasdaq"}}
+    out = tr.build({"orders": buy, "dividends": []}, cfg, prices, splits, today=DAYS[-1].date()).payload
+    assert out["context"]["return"] == pytest.approx(0.30, abs=1e-4)
+    assert out["series"][-1]["context"] == pytest.approx(130, abs=0.01)
+    assert out["summary"]["excess_return"] == pytest.approx(0.10, abs=1e-4)
