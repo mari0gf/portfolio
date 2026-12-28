@@ -1,976 +1,549 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MARIO / PORTFOLIO</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mario Portfolio</title>
+<meta name="description" content="A long-term, ethical and global stock portfolio, measured every trading day against the MSCI World.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #080C10;
-    --bg2: #0D1117;
-    --bg3: #161B22;
-    --border: #21262D;
-    --green: #3FB950;
-    --green-dim: #1A3B22;
-    --red: #F85149;
-    --yellow: #D29922;
-    --blue: #58A6FF;
-    --purple: #BC8CFF;
-    --text: #E6EDF3;
-    --text-dim: #7D8590;
-    --text-muted: #484F58;
-    --accent: #3FB950;
+    --ink: #1d1d1f; --ink-2: #6e6e73; --line: #1d1d1f1f;
+    --paper: #fff; --mist: #f5f5f7; --night: #000;
+    --blue: #0071e3; --blue-night: #2997ff; --grey-night: #98989d;
+    --up: #1a7f37; --down: #c9252d;
+    --core: #008060; --growth: #7c3aad; --satellite: #c2410c;
+    --ease: cubic-bezier(.22, 1, .36, 1);
+    --gutter: max(24px, calc((100vw - 1120px) / 2));
   }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
+  * { box-sizing: border-box; margin: 0; min-width: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; -webkit-text-size-adjust: 100%; }
   body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 13px;
-    line-height: 1.6;
-    overflow-x: hidden;
+    background: var(--night); color: var(--ink); overflow-x: clip;
+    font: 400 17px/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
   }
+  h1, h2, h3 { font-weight: 600; text-wrap: balance; }
+  h2 { font-size: clamp(32px, 5vw, 56px); line-height: 1.07; letter-spacing: -.03em; }
+  .lead { color: var(--ink-2); font-size: clamp(18px, 2vw, 21px); line-height: 1.4; max-width: 620px; margin-top: 16px; text-wrap: pretty; }
+  .num { font-variant-numeric: tabular-nums; }
+  .up { color: var(--up); } .down { color: var(--down); }
+  .note { color: var(--ink-2); font-size: 13px; line-height: 1.55; max-width: 760px; }
+  a:focus-visible, button:focus-visible, summary:focus-visible, .rail:focus-visible { outline: 3px solid var(--blue-night); outline-offset: 3px; }
+  [hidden] { display: none !important; }
 
-  /* Scanline effect */
-  body::before {
-    content: '';
-    position: fixed;
-    top: 0; left: 0; right: 0; bottom: 0;
-    background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px);
-    pointer-events: none;
-    z-index: 1000;
+  /* Navigation */
+  .nav {
+    position: fixed; inset: 0 0 auto; z-index: 10; height: 48px; padding: 0 var(--gutter);
+    display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    color: #f5f5f7; background: #161617b8; backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px);
+    transition: color .4s, background-color .4s;
   }
+  .nav.light { color: var(--ink); background: #ffffffc7; }
+  .nav a { color: inherit; text-decoration: none; font-size: 13px; white-space: nowrap; }
+  .nav .brand { font-size: 15px; font-weight: 600; letter-spacing: -.01em; }
+  .nav div { display: flex; gap: 28px; }
+  .nav div a { padding: 14px 0; opacity: .8; transition: opacity .2s; }
+  .nav div a:hover, .nav div a[aria-current] { opacity: 1; }
 
-  /* Header */
-  header {
-    border-bottom: 1px solid var(--border);
-    padding: 0 32px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    height: 52px;
-    position: sticky;
-    top: 0;
-    background: var(--bg);
-    z-index: 100;
+  /* Hero: stays in place while the page slides over it */
+  .hero {
+    position: sticky; top: var(--hero-top, 0px); min-height: 100svh; padding-top: 48px;
+    background: var(--night); color: #f5f5f7; display: flex; flex-direction: column; overflow: hidden;
   }
-
-  .logo {
-    display: flex;
-    align-items: center;
-    gap: 12px;
+  .hero.empty { min-height: 0; } .hero.empty .hero-foot { padding-bottom: 88px; font-size: 15px; }
+  .hero-in { flex: 1; display: flex; flex-direction: column; transform-origin: 50% 40%; will-change: transform, opacity; }
+  .hero-top { padding: clamp(28px, 6svh, 72px) var(--gutter) 0; display: grid; grid-template-columns: 1.15fr 1fr; gap: 24px 64px; align-items: end; }
+  h1 { font-size: clamp(38px, min(5vw, 8.4svh), 68px); line-height: 1.04; letter-spacing: -.035em; }
+  .hero .lead { color: #a1a1a6; max-width: 480px; }
+  .figure { text-align: right; }
+  .figure b { display: block; font-weight: 600; font-size: clamp(72px, min(9.4vw, 17svh), 136px); line-height: .95; letter-spacing: -.055em; }
+  .figure p { color: #a1a1a6; margin-top: 12px; }
+  .figure strong { color: #f5f5f7; font-weight: 500; }
+  .plot { position: relative; flex: 1; min-height: 220px; margin-top: 16px; touch-action: pan-y; }
+  .plot svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .plot text { font: 500 13px/1 -apple-system, BlinkMacSystemFont, Inter, sans-serif; font-variant-numeric: tabular-nums; }
+  .tip {
+    position: absolute; top: 0; left: 0; padding: 10px 14px; border-radius: 12px; pointer-events: none; opacity: 0;
+    background: #2c2c2ee6; font-size: 13px; line-height: 1.6; white-space: nowrap; transition: opacity .2s;
   }
+  .tip span { display: grid; grid-template-columns: 8px 1fr auto; gap: 8px; align-items: center; }
+  .tip i { width: 8px; height: 8px; border-radius: 50%; }
+  .hero-foot { padding: 12px var(--gutter) 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; color: #a1a1a6; font-size: 13px; }
+  .seg { position: relative; display: flex; background: #1d1d1f; border-radius: 999px; padding: 3px; }
+  .seg button { position: relative; z-index: 1; border: 0; background: none; color: #f5f5f7; font: inherit; font-weight: 500; min-width: 84px; height: 36px; border-radius: 999px; cursor: pointer; }
+  .seg i { position: absolute; top: 3px; left: 3px; width: 84px; height: 36px; border-radius: 999px; background: #48484a; transition: transform .5s var(--ease); }
 
-  .logo-mark {
-    width: 28px; height: 28px;
-    background: var(--green);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 11px; font-weight: 600; color: #000;
+  /* Sections */
+  main { position: relative; z-index: 1; background: var(--paper); border-radius: 32px 32px 0 0; overflow: clip; }
+  section { padding: clamp(80px, 11vw, 144px) var(--gutter); }
+  .mist { background: var(--mist); }
+  .story { font-size: clamp(30px, 4.6vw, 56px); font-weight: 600; line-height: 1.14; letter-spacing: -.03em; max-width: 1000px; }
+  .story span { opacity: var(--o, 1); }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px 32px; margin: clamp(56px, 8vw, 104px) 0 40px; }
+  .stats dt { font-size: 15px; font-weight: 500; }
+  .stats dd { margin: 0; }
+  .stats .big { font-size: clamp(40px, 4.6vw, 60px); font-weight: 600; letter-spacing: -.045em; line-height: 1.15; }
+  .stats small { display: block; color: var(--ink-2); font-size: 14px; line-height: 1.4; }
+
+  /* Months */
+  .months { height: 300px; margin-top: 56px; display: flex; gap: 4px; }
+  .months > div { flex: 1; position: relative; border-radius: 12px; transition: background-color .2s; }
+  .months > div:hover { background: #1d1d1f0a; }
+  .months i { position: absolute; width: min(18px, 36%); border-radius: 4px 4px 0 0; transform: scaleY(0); transform-origin: 50% 100%; transition: transform 1s var(--ease); transition-delay: calc(var(--i) * 45ms); }
+  .months i.neg { border-radius: 0 0 4px 4px; transform-origin: 50% 0; }
+  .months .p { right: calc(50% + 1px); background: var(--blue); } .months .b { left: calc(50% + 1px); background: #a1a1a6; }
+  .seen .months i, .months.seen i { transform: none; }
+  .months u { position: absolute; left: -4px; right: 0; height: 1px; background: #1d1d1f33; }
+  .months em { position: absolute; bottom: 0; width: 100%; text-align: center; font-style: normal; font-size: 13px; color: var(--ink-2); }
+  .months span { position: absolute; z-index: 2; bottom: calc(100% + 4px); left: 50%; translate: -50% 0; padding: 8px 12px; border-radius: 10px; background: var(--ink); color: #fff; font-size: 13px; line-height: 1.5; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .2s; }
+  .months > div:hover span { opacity: 1; }
+  .months > div:first-child span { left: 0; translate: 0; } .months > div:last-child span { left: auto; right: 0; translate: 0; }
+  .key { display: flex; gap: 20px; margin-top: 24px; font-size: 14px; color: var(--ink-2); }
+  .key i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 8px; }
+  details { margin-top: 24px; } summary { cursor: pointer; color: #0066cc; font-size: 15px; width: fit-content; }
+  table { border-collapse: collapse; width: 100%; max-width: 640px; margin-top: 16px; font-size: 15px; }
+  th { font-weight: 500; color: var(--ink-2); font-size: 13px; } th, td { padding: 10px 0; text-align: right; border-bottom: 1px solid var(--line); }
+  th:first-child, td:first-child { text-align: left; }
+
+  /* Contribution */
+  .contrib { margin-top: 56px; list-style: none; padding: 0; }
+  .contrib li { display: grid; grid-template-columns: 160px 1fr 88px; gap: 16px; align-items: center; height: 44px; }
+  .contrib b { font-weight: 500; } .contrib small { color: var(--ink-2); font-size: 13px; margin-left: 6px; }
+  .contrib div { position: relative; height: 14px; }
+  .contrib i { position: absolute; inset-block: 0; border-radius: 0 4px 4px 0; background: var(--blue); transform: scaleX(0); transform-origin: 0 50%; transition: transform 1.1s var(--ease); transition-delay: calc(var(--i) * 50ms); }
+  .contrib i.neg { border-radius: 4px 0 0 4px; background: #a1a1a6; transform-origin: 100% 50%; }
+  .contrib.seen i { transform: none; }
+  .contrib span { text-align: right; }
+
+  /* Holdings */
+  .share { display: flex; gap: 2px; margin-top: 56px; height: 72px; border-radius: 18px; overflow: hidden; }
+  .share button { flex: var(--w) 1 0; border: 0; padding: 0; color: #fff; font: 500 14px/1 inherit; font-family: inherit; font-size: 14px; cursor: pointer; overflow: hidden; transition: filter .2s; }
+  .share button:hover { filter: brightness(1.14); }
+  .key.blocks { flex-wrap: wrap; }
+  .rail {
+    display: flex; gap: 20px; margin: 48px calc(var(--gutter) * -1) 0; padding: 8px var(--gutter) 32px; overflow-x: auto;
+    scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: none;
   }
+  .rail::-webkit-scrollbar { display: none; }
+  .card { flex: 0 0 min(372px, 84vw); scroll-snap-align: start; background: #fff; border-radius: 28px; padding: 28px; display: flex; flex-direction: column; }
+  .card .block { font-size: 14px; font-weight: 500; }
+  .card h3 { font-size: 28px; line-height: 1.15; letter-spacing: -.025em; margin-top: 6px; }
+  .card .where { color: var(--ink-2); font-size: 14px; margin-top: 4px; }
+  .card .w { font-size: 64px; font-weight: 600; letter-spacing: -.05em; line-height: 1; margin: 28px 0 4px; }
+  .card .w small { font-size: 30px; letter-spacing: -.02em; }
+  .card .thesis { font-size: 15px; line-height: 1.5; margin: 20px 0 24px; }
+  .card .test { font-size: 14px; line-height: 1.45; color: var(--ink-2); margin-bottom: 16px; } .card .test b { display: block; font-weight: 500; color: var(--ink); }
+  .card dl { margin-top: auto; border-top: 1px solid var(--line); padding-top: 16px; display: grid; grid-template-columns: auto auto auto; justify-content: space-between; font-size: 14px; }
+  .card dt { color: var(--ink-2); font-size: 13px; } .card dd { margin: 0; font-weight: 500; }
+  .card .tags { color: var(--ink-2); font-size: 13px; margin-top: 16px; }
+  .arrows { display: flex; justify-content: flex-end; gap: 12px; }
+  .arrows button { width: 44px; height: 44px; border-radius: 50%; border: 0; background: #1d1d1f14; color: var(--ink); cursor: pointer; transition: background-color .2s, opacity .3s, transform .2s; }
+  .arrows button:hover { background: #1d1d1f24; } .arrows button:active { transform: scale(.94); } .arrows button:disabled { opacity: .35; cursor: default; }
 
-  .logo-text { font-size: 12px; font-weight: 500; letter-spacing: 0.1em; color: var(--text); }
-  .logo-sub { font-size: 10px; color: var(--text-dim); letter-spacing: 0.08em; }
+  /* Decisions and diary */
+  .log { list-style: none; padding: 0; margin-top: 56px; border-top: 1px solid var(--line); }
+  .log li { display: grid; grid-template-columns: 200px 1fr; gap: 8px 32px; padding: 32px 0; border-bottom: 1px solid var(--line); }
+  .log time { color: var(--ink-2); font-size: 15px; } .log h3 { font-size: 24px; line-height: 1.2; letter-spacing: -.02em; }
+  .log p { color: var(--ink-2); margin-top: 8px; max-width: 640px; }
+  .diary { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 56px; }
+  .diary article { background: #fff; border-radius: 28px; padding: 36px; }
+  .diary time { font-size: 14px; color: var(--ink-2); } .diary h3 { font-size: 28px; line-height: 1.15; letter-spacing: -.025em; margin: 12px 0; } .diary p { color: var(--ink-2); }
 
-  nav { display: flex; gap: 0; }
-  nav a {
-    padding: 0 16px;
-    height: 52px;
-    display: flex; align-items: center;
-    text-decoration: none;
-    color: var(--text-dim);
-    font-size: 11px;
-    letter-spacing: 0.08em;
-    transition: color 0.2s;
-    border-bottom: 2px solid transparent;
+  /* Projections */
+  .cases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px 48px; margin-top: 56px; }
+  .cases h3 { font-size: 21px; letter-spacing: -.015em; } .cases h3 + p { color: var(--ink-2); font-size: 15px; }
+  .cases dl { margin-top: 20px; } .cases dl div { display: flex; justify-content: space-between; align-items: baseline; padding: 14px 0; border-top: 1px solid var(--line); }
+  .cases dt { color: var(--ink-2); font-size: 15px; } .cases dd { margin: 0; font-weight: 600; letter-spacing: -.02em; font-size: 24px; } .cases dl div:last-child dd { font-size: 44px; letter-spacing: -.04em; line-height: 1.1; }
+
+  footer { position: relative; z-index: 1; background: var(--mist); color: var(--ink-2); font-size: 13px; line-height: 1.6; padding: 28px var(--gutter) 40px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 16px 48px; flex-wrap: wrap; }
+  footer p { max-width: 560px; }
+
+  /* Entrances: only once the script is running, so nothing stays hidden without it */
+  .js .rise { opacity: 0; transform: translateY(28px); transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: calc(var(--d, 0) * 80ms); }
+  .js .rise.seen { opacity: 1; transform: none; }
+
+  @media (max-width: 800px) {
+    .nav { gap: 16px; padding: 0 20px; } .nav div { gap: 18px; } .nav .brand span { display: none; }
+    .hero-top { grid-template-columns: 1fr; padding-top: 36px; } .figure { text-align: left; margin-top: 8px; }
+    .figure b { font-size: 84px; } .plot { min-height: 260px; }
+    .seg { width: 100%; } .seg button, .seg i { flex: 1; min-width: 0; } .seg i { flex: none; width: calc((100% - 6px) / 3); }
+    main { border-radius: 24px 24px 0 0; }
+    .stats { grid-template-columns: 1fr 1fr; }
+    .months { height: 240px; gap: 2px; } .months em { font-size: 12px; }
+    .contrib li { grid-template-columns: 116px 1fr 56px; gap: 12px; }
+    .share { height: 60px; } .share button { font-size: 12px; }
+    .log li, .diary, .cases { grid-template-columns: 1fr; } .cases { gap: 48px; } .diary article { padding: 28px; }
   }
-  nav a:hover { color: var(--text); }
-  nav a.active { color: var(--green); border-bottom-color: var(--green); }
-
-  .header-right {
-    display: flex; align-items: center; gap: 16px;
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, .js .rise { transition: none !important; }
+    .js .rise { opacity: 1; transform: none; }
   }
-
-  .live-dot {
-    width: 6px; height: 6px;
-    border-radius: 50%;
-    background: var(--green);
-    animation: pulse 2s infinite;
-  }
-  @keyframes pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.3; }
-  }
-
-  .timestamp { font-size: 10px; color: var(--text-dim); }
-
-  /* Ticker bar */
-  .ticker-bar {
-    background: var(--bg2);
-    border-bottom: 1px solid var(--border);
-    padding: 6px 32px;
-    display: flex;
-    gap: 32px;
-    overflow: hidden;
-    font-size: 11px;
-  }
-
-  .ticker-item { display: flex; gap: 8px; align-items: center; white-space: nowrap; }
-  .ticker-sym { color: var(--text-dim); }
-  .ticker-price { color: var(--text); font-weight: 500; }
-  .ticker-chg.pos { color: var(--green); }
-  .ticker-chg.neg { color: var(--red); }
-
-  /* Main layout */
-  main { padding: 24px 32px; max-width: 1400px; margin: 0 auto; }
-
-  /* Section headers */
-  .section-header {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 20px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid var(--border);
-  }
-  .section-title {
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.12em;
-    color: var(--text-dim);
-    text-transform: uppercase;
-  }
-  .section-line { flex: 1; height: 1px; background: var(--border); }
-
-  /* KPI cards */
-  .kpi-grid {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 1px;
-    background: var(--border);
-    border: 1px solid var(--border);
-    margin-bottom: 32px;
-  }
-
-  .kpi-card {
-    background: var(--bg2);
-    padding: 20px;
-    transition: background 0.2s;
-  }
-  .kpi-card:hover { background: var(--bg3); }
-
-  .kpi-label {
-    font-size: 9px;
-    letter-spacing: 0.14em;
-    color: var(--text-muted);
-    text-transform: uppercase;
-    margin-bottom: 8px;
-  }
-
-  .kpi-value {
-    font-size: 22px;
-    font-weight: 600;
-    color: var(--text);
-    letter-spacing: -0.02em;
-    line-height: 1;
-    margin-bottom: 4px;
-  }
-
-  .kpi-sub {
-    font-size: 10px;
-    color: var(--text-dim);
-  }
-
-  .kpi-value.green { color: var(--green); }
-  .kpi-value.yellow { color: var(--yellow); }
-
-  /* Portfolio table */
-  .portfolio-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1px;
-    background: var(--border);
-    border: 1px solid var(--border);
-    margin-bottom: 32px;
-  }
-
-  .position-card {
-    background: var(--bg2);
-    padding: 18px 20px;
-    display: grid;
-    grid-template-columns: 36px 1fr auto;
-    gap: 0 14px;
-    align-items: start;
-    transition: background 0.2s;
-    cursor: default;
-    border-left: 3px solid transparent;
-  }
-
-  .position-card:hover { background: var(--bg3); }
-  .position-card.core { border-left-color: var(--blue); }
-  .position-card.growth { border-left-color: var(--purple); }
-  .position-card.satellite { border-left-color: var(--yellow); }
-
-  .pos-num {
-    font-size: 10px;
-    color: var(--text-muted);
-    padding-top: 2px;
-  }
-
-  .pos-ticker {
-    font-size: 15px;
-    font-weight: 600;
-    color: var(--text);
-    letter-spacing: 0.02em;
-    margin-bottom: 2px;
-  }
-
-  .pos-name {
-    font-size: 10px;
-    color: var(--text-dim);
-    margin-bottom: 8px;
-    font-family: 'IBM Plex Sans', sans-serif;
-  }
-
-  .pos-thesis {
-    font-size: 10px;
-    color: var(--text-dim);
-    font-family: 'IBM Plex Sans', sans-serif;
-    line-height: 1.5;
-    border-left: 2px solid var(--border);
-    padding-left: 8px;
-    margin-top: 4px;
-  }
-
-  .pos-tags {
-    display: flex;
-    gap: 4px;
-    flex-wrap: wrap;
-    margin-top: 8px;
-  }
-
-  .tag {
-    font-size: 9px;
-    padding: 2px 6px;
-    letter-spacing: 0.06em;
-    border: 1px solid var(--border);
-    color: var(--text-muted);
-  }
-
-  .tag.ethical { border-color: var(--green-dim); color: var(--green); }
-
-  .pos-right { text-align: right; }
-
-  .pos-weight {
-    font-size: 20px;
-    font-weight: 600;
-    color: var(--text);
-    letter-spacing: -0.02em;
-    line-height: 1;
-    margin-bottom: 4px;
-  }
-
-  .pos-potential {
-    font-size: 11px;
-    color: var(--green);
-    font-weight: 500;
-  }
-
-  .pos-potential.warn { color: var(--yellow); }
-
-  .pos-beta {
-    font-size: 9px;
-    color: var(--text-muted);
-    margin-top: 2px;
-  }
-
-  .weight-bar-wrap {
-    grid-column: 1 / -1;
-    margin-top: 10px;
-  }
-
-  .weight-bar-bg {
-    height: 2px;
-    background: var(--border);
-    position: relative;
-  }
-
-  .weight-bar-fill {
-    height: 100%;
-    background: var(--green);
-    transition: width 0.8s ease;
-  }
-
-  .position-card.core .weight-bar-fill { background: var(--blue); }
-  .position-card.growth .weight-bar-fill { background: var(--purple); }
-  .position-card.satellite .weight-bar-fill { background: var(--yellow); }
-
-  /* Projection table */
-  .proj-section {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 24px;
-    margin-bottom: 32px;
-  }
-
-  .panel {
-    background: var(--bg2);
-    border: 1px solid var(--border);
-    padding: 20px;
-  }
-
-  .panel-title {
-    font-size: 10px;
-    letter-spacing: 0.12em;
-    color: var(--text-muted);
-    text-transform: uppercase;
-    margin-bottom: 16px;
-  }
-
-  .scenario-row {
-    display: grid;
-    grid-template-columns: 1fr repeat(3, auto);
-    gap: 0 24px;
-    padding: 10px 0;
-    border-bottom: 1px solid var(--border);
-    align-items: center;
-  }
-
-  .scenario-row:last-child { border-bottom: none; }
-
-  .scenario-label { font-size: 11px; color: var(--text-dim); }
-  .scenario-val {
-    font-size: 13px;
-    font-weight: 500;
-    text-align: right;
-  }
-
-  .scenario-val.bear { color: var(--red); }
-  .scenario-val.base { color: var(--green); }
-  .scenario-val.bull { color: var(--blue); }
-
-  .scenario-header {
-    display: grid;
-    grid-template-columns: 1fr repeat(3, auto);
-    gap: 0 24px;
-    padding-bottom: 8px;
-    border-bottom: 1px solid var(--border);
-    margin-bottom: 4px;
-  }
-
-  .scenario-header span {
-    font-size: 9px;
-    letter-spacing: 0.1em;
-    color: var(--text-muted);
-    text-align: right;
-  }
-
-  /* Ethics panel */
-  .ethics-list { display: flex; flex-direction: column; gap: 8px; }
-
-  .ethics-item {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 8px 0;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .ethics-item:last-child { border-bottom: none; }
-
-  .ethics-x {
-    font-size: 11px;
-    color: var(--red);
-    font-weight: 600;
-    width: 12px;
-  }
-
-  .ethics-text { font-size: 11px; color: var(--text-dim); font-family: 'IBM Plex Sans', sans-serif; }
-
-  /* Blog section */
-  .blog-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1px;
-    background: var(--border);
-    border: 1px solid var(--border);
-    margin-bottom: 32px;
-  }
-
-  .blog-card {
-    background: var(--bg2);
-    padding: 24px;
-    transition: background 0.2s;
-    cursor: pointer;
-  }
-
-  .blog-card:hover { background: var(--bg3); }
-
-  .blog-date {
-    font-size: 9px;
-    color: var(--text-muted);
-    letter-spacing: 0.1em;
-    margin-bottom: 10px;
-  }
-
-  .blog-title {
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--text);
-    line-height: 1.4;
-    margin-bottom: 10px;
-    font-family: 'IBM Plex Sans', sans-serif;
-  }
-
-  .blog-excerpt {
-    font-size: 11px;
-    color: var(--text-dim);
-    line-height: 1.6;
-    font-family: 'IBM Plex Sans', sans-serif;
-    margin-bottom: 16px;
-  }
-
-  .blog-tag {
-    display: inline-block;
-    font-size: 9px;
-    padding: 3px 8px;
-    border: 1px solid var(--border);
-    color: var(--text-muted);
-    letter-spacing: 0.06em;
-  }
-
-  .blog-tag.green { border-color: var(--green-dim); color: var(--green); }
-  .blog-tag.blue { border-color: #1B2F4B; color: var(--blue); }
-  .blog-tag.yellow { border-color: #3B2E0A; color: var(--yellow); }
-
-  /* Metrics row */
-  .metrics-row {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1px;
-    background: var(--border);
-    border: 1px solid var(--border);
-    margin-bottom: 24px;
-  }
-
-  .metric-cell {
-    background: var(--bg2);
-    padding: 14px 16px;
-  }
-
-  .metric-label {
-    font-size: 9px;
-    color: var(--text-muted);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    margin-bottom: 6px;
-  }
-
-  .metric-val { font-size: 16px; font-weight: 600; color: var(--text); }
-  .metric-sub { font-size: 10px; color: var(--text-dim); margin-top: 2px; }
-
-  /* Legend */
-  .legend {
-    display: flex;
-    gap: 20px;
-    margin-bottom: 16px;
-    align-items: center;
-  }
-
-  .legend-item { display: flex; gap: 6px; align-items: center; font-size: 10px; color: var(--text-dim); }
-  .legend-dot { width: 8px; height: 8px; }
-  .legend-dot.core { background: var(--blue); }
-  .legend-dot.growth { background: var(--purple); }
-  .legend-dot.satellite { background: var(--yellow); }
-
-  /* Footer */
-  footer {
-    border-top: 1px solid var(--border);
-    padding: 20px 32px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  .footer-left { font-size: 10px; color: var(--text-muted); line-height: 1.8; }
-  .footer-right { font-size: 10px; color: var(--text-muted); text-align: right; line-height: 1.8; }
-
-  /* Animations */
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(8px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  .position-card, .kpi-card, .blog-card {
-    animation: fadeIn 0.4s ease both;
-  }
-
-  .position-card:nth-child(1) { animation-delay: 0.05s; }
-  .position-card:nth-child(2) { animation-delay: 0.10s; }
-  .position-card:nth-child(3) { animation-delay: 0.15s; }
-  .position-card:nth-child(4) { animation-delay: 0.20s; }
-  .position-card:nth-child(5) { animation-delay: 0.25s; }
-  .position-card:nth-child(6) { animation-delay: 0.30s; }
-  .position-card:nth-child(7) { animation-delay: 0.35s; }
-  .position-card:nth-child(8) { animation-delay: 0.40s; }
-  .position-card:nth-child(9) { animation-delay: 0.45s; }
-  .position-card:nth-child(10) { animation-delay: 0.50s; }
-
-  /* Highlight box */
-  .highlight-row {
-    background: var(--green-dim);
-    border: 1px solid #2EA043;
-    padding: 10px 16px;
-    margin-bottom: 20px;
-    font-size: 11px;
-    color: var(--green);
-    display: flex;
-    gap: 12px;
-    align-items: center;
-  }
-
-  .highlight-label { color: #2EA043; font-weight: 600; }
-
 </style>
 </head>
 <body>
 
-<!-- Header -->
-<header>
-  <div class="logo">
-    <div class="logo-mark">M</div>
-    <div>
-      <div class="logo-text">MARIO PORTFOLIO</div>
-      <div class="logo-sub">LONG-TERM · ETHICAL · GLOBAL</div>
-    </div>
+<nav class="nav" aria-label="Main">
+  <a class="brand" href="#track-record">Mario<span> Portfolio</span></a>
+  <div>
+    <a href="#track-record">Track record</a>
+    <a href="#portfolio">Holdings</a>
+    <a href="#blog">Diary</a>
+    <a href="#projections">Outlook</a>
   </div>
-  <nav>
-    <a href="#portfolio" class="active">PORTFOLIO</a>
-    <a href="#proyecciones">PROYECTIONS</a>
-    <a href="#blog">DIARY</a>
-  </nav>
-  <div class="header-right">
-    <div class="live-dot"></div>
-    <div class="timestamp" id="clock">MAY 26, 2026 · 09:41 CET</div>
+</nav>
+
+<header class="hero empty" id="track-record">
+  <div class="hero-in">
+    <div class="hero-top">
+      <div>
+        <h1>Picked stock by stock. Measured in the open</h1>
+        <p class="lead">A long-term, ethical and global portfolio. Its returns come from the broker’s own records and are compared with the MSCI World.</p>
+      </div>
+      <div class="figure" id="figure" hidden>
+        <b class="num" id="total"></b>
+        <p id="total-sub"></p>
+      </div>
+    </div>
+    <div class="plot" id="plot" hidden><svg role="img" aria-label="Return of the portfolio and the MSCI World since the start"></svg><div class="tip num" id="tip"></div></div>
+    <div class="hero-foot">
+      <span id="as-of">The track record appears here after the first automatic update from Trading 212.</span>
+      <div class="seg" id="seg" role="group" aria-label="Period" hidden>
+        <i></i><button data-m="0" aria-pressed="true">All</button><button data-m="6" aria-pressed="false">6 months</button><button data-m="3" aria-pressed="false">3 months</button>
+      </div>
+    </div>
   </div>
 </header>
 
-<!-- Ticker -->
-<div class="ticker-bar">
-  <div class="ticker-item"><span class="ticker-sym">MSFT</span><span class="ticker-price">395.20</span><span class="ticker-chg neg">-0.44%</span></div>
-  <div class="ticker-item"><span class="ticker-sym">V</span><span class="ticker-price">312.50</span><span class="ticker-chg pos">+0.21%</span></div>
-  <div class="ticker-item"><span class="ticker-sym">TSM</span><span class="ticker-price">338.10</span><span class="ticker-chg neg">-1.20%</span></div>
-  <div class="ticker-item"><span class="ticker-sym">FER.BME</span><span class="ticker-price">55.94</span><span class="ticker-chg pos">+0.63%</span></div>
-  <div class="ticker-item"><span class="ticker-sym">RACE</span><span class="ticker-price">350.40</span><span class="ticker-chg pos">+0.18%</span></div>
-  <div class="ticker-item"><span class="ticker-sym">ADBE</span><span class="ticker-price">249.00</span><span class="ticker-chg neg">-0.30%</span></div>
-  <div class="ticker-item"><span class="ticker-sym">FIG</span><span class="ticker-price">26.10</span><span class="ticker-chg pos">+13.40%</span></div>
-  <div class="ticker-item"><span class="ticker-sym">VEEV</span><span class="ticker-price">191.30</span><span class="ticker-chg pos">+0.55%</span></div>
-  <div class="ticker-item"><span class="ticker-sym">ELF</span><span class="ticker-price">80.20</span><span class="ticker-chg neg">-0.25%</span></div>
-  <div class="ticker-item"><span class="ticker-sym">RKLB</span><span class="ticker-price">70.40</span><span class="ticker-chg pos">+46.20%</span></div>
-</div>
-
-<!-- Main -->
 <main>
+  <div id="record" hidden>
+    <section>
+      <p class="story" id="story"></p>
+      <dl class="stats" id="stats"></dl>
+      <p class="note" id="method"></p>
+    </section>
 
-  <!-- KPIs -->
-  <div class="kpi-grid">
-    <div class="kpi-card">
-      <div class="kpi-label">Total invested capital</div>
-      <div class="kpi-value">$116</div>
-      <div class="kpi-sub">Start · February 2026</div>
-    </div>
-    <div class="kpi-card">
-      <div class="kpi-label">Monthly contribution</div>
-      <div class="kpi-value">$20</div>
-      <div class="kpi-sub">vía DCA</div>
-    </div>
-    <div class="kpi-card">
-      <div class="kpi-label">Potential 12m</div>
-      <div class="kpi-value green">+38.8%</div>
-      <div class="kpi-sub">Analysts' consensus</div>
-    </div>
-    <div class="kpi-card">
-      <div class="kpi-label">Beta portfolio</div>
-      <div class="kpi-value yellow">1.23</div>
-      <div class="kpi-sub">Slightly offensive</div>
-    </div>
-    <div class="kpi-card">
-      <div class="kpi-label">Positions</div>
-      <div class="kpi-value">10</div>
-      <div class="kpi-sub">8 sectors · 3 blocks</div>
-    </div>
+    <section class="mist">
+      <h2 class="rise">Month by month</h2>
+      <p class="lead rise" id="months-lead"></p>
+      <div class="months" id="months" data-watch></div>
+      <div class="key"><span><i style="background:var(--blue)"></i>Portfolio</span><span><i style="background:#a1a1a6"></i>MSCI World</span></div>
+      <details><summary>See the figures</summary><table class="num" id="months-table"></table></details>
+    </section>
+
+    <section>
+      <h2 class="rise">Where the return came from</h2>
+      <p class="lead rise">What each company added to or took from the total, in percentage points.</p>
+      <ul class="contrib num" id="contrib" data-watch></ul>
+    </section>
   </div>
 
-  <!-- Portfolio -->
-  <div id="portfolio" class="section-header">
-    <span class="section-title">Actual portfolio</span>
-    <div class="section-line"></div>
-  </div>
-
-  <div class="legend">
-    <div class="legend-item"><div class="legend-dot core"></div>Defensive core</div>
-    <div class="legend-item"><div class="legend-dot growth"></div>Growth core</div>
-    <div class="legend-item"><div class="legend-dot satellite"></div>Satellites</div>
-  </div>
-
-  <div class="portfolio-grid">
-
-    <!-- MSFT -->
-    <div class="position-card growth">
-      <div class="pos-num">05</div>
-      <div>
-        <div class="pos-ticker">MSFT</div>
-        <div class="pos-name">Microsoft Corp. · Nasdaq</div>
-        <div class="pos-thesis">Core software. Highest conviction position. In the 14th percentile of annual ranking with Azure AI growing +37% YoY and Copilot with 200M paid seats. The market has punished it for the massive CapEx in AI—fundamentals don't justify it.</div>
-        <div class="pos-tags">
-          <span class="tag">SOFTWARE</span>
-          <span class="tag">CLOUD</span>
-          <span class="tag">AI</span>
-        </div>
-      </div>
-      <div class="pos-right">
-        <div class="pos-weight">25%</div>
-        <div class="pos-potential">+50% obj.</div>
-        <div class="pos-beta">β 0.93</div>
-      </div>
-      <div class="weight-bar-wrap">
-        <div class="weight-bar-bg"><div class="weight-bar-fill" style="width:100%"></div></div>
-      </div>
+  <section class="mist" id="portfolio">
+    <h2 class="rise" id="holdings-title">The companies</h2>
+    <p class="lead rise" id="holdings-lead">Target weights from May 2026. Select a company to read why it is here.</p>
+    <div class="share rise" id="share"></div>
+    <div class="key blocks" id="blocks"></div>
+    <div class="rail" id="rail" tabindex="0" role="region" aria-label="Companies in the portfolio"></div>
+    <div class="arrows">
+      <button id="prev" aria-label="Previous company"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3 5 9l6 6"/></svg></button>
+      <button id="next" aria-label="Next company"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 3 6 6-6 6"/></svg></button>
     </div>
+  </section>
 
-    <!-- VISA -->
-    <div class="position-card growth">
-      <div class="pos-num">04</div>
-      <div>
-        <div class="pos-ticker">V</div>
-        <div class="pos-name">Visa Inc. · NYSE</div>
-        <div class="pos-thesis">Global financial toll. Charges for each transaction without assuming credit risk. A virtually indestructible moat given the network effect of 4.4 billion cards. Low-volatility anchor of the core.</div>
-        <div class="pos-tags">
-          <span class="tag">FINTECH</span>
-          <span class="tag">DIVIDEND</span>
-        </div>
-      </div>
-      <div class="pos-right">
-        <div class="pos-weight">15%</div>
-        <div class="pos-potential">+12% obj.</div>
-        <div class="pos-beta">β 0.87</div>
-      </div>
-      <div class="weight-bar-wrap">
-        <div class="weight-bar-bg"><div class="weight-bar-fill" style="width:60%"></div></div>
-      </div>
-    </div>
+  <section id="decisions" hidden>
+    <h2 class="rise">Decisions, on the record</h2>
+    <ol class="log" id="log"></ol>
+  </section>
 
-    <!-- TSM -->
-    <div class="position-card growth">
-      <div class="pos-num">07</div>
-      <div>
-        <div class="pos-ticker">TSM</div>
-        <div class="pos-name">Taiwan Semiconductor · NYSE</div>
-        <div class="pos-thesis">The physical link in the AI ​​value chain. It manufactures chips for Nvidia, Apple, and Broadcom. Growth +19% YoY at a P/E ratio of 19x—cheap for its quality. Geopolitical risk in Taiwan is actively monitored.</div>
-        <div class="pos-tags">
-          <span class="tag">SEMICONDUCTORS</span>
-          <span class="tag">ASIA</span>
-          <span class="tag">AI HARDWARE</span>
-        </div>
-      </div>
-      <div class="pos-right">
-        <div class="pos-weight">15%</div>
-        <div class="pos-potential">+27% obj.</div>
-        <div class="pos-beta">β 1.12</div>
-      </div>
-      <div class="weight-bar-wrap">
-        <div class="weight-bar-bg"><div class="weight-bar-fill" style="width:60%"></div></div>
-      </div>
+  <section class="mist" id="blog">
+    <h2 class="rise">Investment diary</h2>
+    <div class="diary">
+      <article class="rise">
+        <time datetime="2026-05-26">May 26, 2026 · Earnings</time>
+        <h3>RKLB +46% post-earnings: the commercial space thesis is confirmed</h3>
+        <p>Rocket Lab reported $200 million in revenue (+63% YoY), a $2.2 billion backlog, and Neutron slated for Q4 2026. The market reacted with a 46% surge. We're not selling. The thesis not only holds, it's accelerated.</p>
+      </article>
+      <article class="rise" style="--d:1">
+        <time datetime="2026-05-26">May 26, 2026 · Earnings</time>
+        <h3>Figma Q1 2026: when code is a commodity, design is the advantage</h3>
+        <p>FIG reported a 46% increase in growth, accelerating for the second consecutive quarter, a 139% NDR, and AI monetization exceeding targets. This confirms the thesis that AI is Figma's catalyst, not its threat.</p>
+      </article>
     </div>
+  </section>
 
-    <!-- FER -->
-    <div class="position-card core">
-      <div class="pos-num">03</div>
-      <div>
-        <div class="pos-ticker">FER</div>
-        <div class="pos-name">Ferrovial SE · BME / NYSE</div>
-        <div class="pos-thesis">Long-term international infrastructure. Toll highways, airports, and concessions in the US, Canada, and the UK. Predictable cash flows and euro diversification. Purchased on the BME stock exchange to mitigate currency risk.</div>
-        <div class="pos-tags">
-          <span class="tag">INFRAESTRUCTURE</span>
-          <span class="tag">EUROPE</span>
-          <span class="tag">DIVIDEND</span>
-        </div>
-      </div>
-      <div class="pos-right">
-        <div class="pos-weight">8%</div>
-        <div class="pos-potential warn">+7% obj.</div>
-        <div class="pos-beta">β 0.92</div>
-      </div>
-      <div class="weight-bar-wrap">
-        <div class="weight-bar-bg"><div class="weight-bar-fill" style="width:32%"></div></div>
-      </div>
+  <section id="projections">
+    <h2 class="rise">Three ways it could go</h2>
+    <p class="lead rise">Cumulative growth at a constant yearly rate, before contributions. Scenarios, not forecasts.</p>
+    <div class="cases num">
+      <div class="rise"><h3>Bearish</h3><p>About 5% a year</p><dl><div><dt>1 year</dt><dd>+5%</dd></div><div><dt>3 years</dt><dd>+16%</dd></div><div><dt>5 years</dt><dd>+28%</dd></div></dl></div>
+      <div class="rise" style="--d:1"><h3>Baseline</h3><p>About 15% a year</p><dl><div><dt>1 year</dt><dd>+15%</dd></div><div><dt>3 years</dt><dd>+52%</dd></div><div><dt>5 years</dt><dd>+101%</dd></div></dl></div>
+      <div class="rise" style="--d:2"><h3>Bullish</h3><p>About 25% a year</p><dl><div><dt>1 year</dt><dd>+25%</dd></div><div><dt>3 years</dt><dd>+95%</dd></div><div><dt>5 years</dt><dd>+205%</dd></div></dl></div>
     </div>
-
-    <!-- RACE -->
-    <div class="position-card growth">
-      <div class="pos-num">06</div>
-      <div>
-        <div class="pos-ticker">RACE</div>
-        <div class="pos-name">Ferrari NV · NYSE</div>
-        <div class="pos-thesis">Luxury with software margins. 39% EBITDA, years-long waiting list, unique pricing power. Deliberate exclusivity is the most powerful moat in the consumer sector. Beta of 0.55—more defensive than it looks.</div>
-        <div class="pos-tags">
-          <span class="tag">LUXURY</span>
-          <span class="tag">CYCLICAL CONSUMPTION</span>
-          <span class="tag">EUROPE</span>
-        </div>
-      </div>
-      <div class="pos-right">
-        <div class="pos-weight">8%</div>
-        <div class="pos-potential">+29% obj.</div>
-        <div class="pos-beta">β 0.55</div>
-      </div>
-      <div class="weight-bar-wrap">
-        <div class="weight-bar-bg"><div class="weight-bar-fill" style="width:32%"></div></div>
-      </div>
-    </div>
-
-    <!-- ADBE -->
-    <div class="position-card satellite">
-      <div class="pos-num">10</div>
-      <div>
-        <div class="pos-ticker">ADBE</div>
-        <div class="pos-name">Adobe Inc. · Nasdaq</div>
-        <div class="pos-thesis">Classic turnaround. The market punishes it due to AI fears—its results refute this. Gross margin 89%, record FCF of $2.96 billion. The Firefly integration turns risk into a catalyst. 41% drop from highs with no operational deterioration.</div>
-        <div class="pos-tags">
-          <span class="tag">TURNAROUND</span>
-          <span class="tag">SaaS</span>
-          <span class="tag">AI</span>
-        </div>
-      </div>
-      <div class="pos-right">
-        <div class="pos-weight">8%</div>
-        <div class="pos-potential">+33% obj.</div>
-        <div class="pos-beta">β 1.26</div>
-      </div>
-      <div class="weight-bar-wrap">
-        <div class="weight-bar-bg"><div class="weight-bar-fill" style="width:32%"></div></div>
-      </div>
-    </div>
-
-    <!-- FIG -->
-    <div class="position-card satellite">
-      <div class="pos-num">08</div>
-      <div>
-        <div class="pos-ticker">FIG</div>
-        <div class="pos-name">Figma Inc. · NYSE</div>
-        <div class="pos-thesis">Post-IPO SaaS. The collaborative design platform that's becoming the operating system for product development. Q1 2026: +46% revenue, NDR 139%. AI is its catalyst, not its threat. AI credit monetization exceeded internal targets.</div>
-        <div class="pos-tags">
-          <span class="tag">SaaS</span>
-          <span class="tag">POST-IPO</span>
-          <span class="tag">AI</span>
-        </div>
-      </div>
-      <div class="pos-right">
-        <div class="pos-weight">6%</div>
-        <div class="pos-potential">+78% obj.</div>
-        <div class="pos-beta">β ~1.80</div>
-      </div>
-      <div class="weight-bar-wrap">
-        <div class="weight-bar-bg"><div class="weight-bar-fill" style="width:24%"></div></div>
-      </div>
-    </div>
-
-    <!-- VEEV -->
-    <div class="position-card core">
-      <div class="pos-num">02</div>
-      <div>
-        <div class="pos-ticker">VEEV</div>
-        <div class="pos-name">Veeva Systems · NYSE</div>
-        <div class="pos-thesis">Mission-critical software for the pharmaceutical industry — CRM, clinical trials, regulatory compliance. The moat for switching is almost absolute: no pharmaceutical company migrates from Veeva easily. 27% year-over-year growth with +62% potential.</div>
-        <div class="pos-tags">
-          <span class="tag">HEALTH</span>
-          <span class="tag">SaaS</span>
-        </div>
-      </div>
-      <div class="pos-right">
-        <div class="pos-weight">6%</div>
-        <div class="pos-potential">+62% obj.</div>
-        <div class="pos-beta">β 0.72</div>
-      </div>
-      <div class="weight-bar-wrap">
-        <div class="weight-bar-bg"><div class="weight-bar-fill" style="width:24%"></div></div>
-      </div>
-    </div>
-
-    <!-- ELF -->
-    <div class="position-card core">
-      <div class="pos-num">01</div>
-      <div>
-        <div class="pos-ticker">ELF</div>
-        <div class="pos-name">e.l.f. Beauty · NYSE</div>
-        <div class="pos-thesis">28 consecutive quarters of growth, 22% market share in facial makeup. Reducing dependence on China from 100% to 10% by 2026. The $800M acquisition of Rhode (Hailey Bieber) is the catalyst to watch.</div>
-        <div class="pos-tags">
-          <span class="tag">DEFENSIVE CONSUMPTION</span>
-          <span class="tag ethical">CRUELTY-FREE</span>
-        </div>
-      </div>
-      <div class="pos-right">
-        <div class="pos-weight">6%</div>
-        <div class="pos-potential">+40% obj.</div>
-        <div class="pos-beta">β 1.87</div>
-      </div>
-      <div class="weight-bar-wrap">
-        <div class="weight-bar-bg"><div class="weight-bar-fill" style="width:24%"></div></div>
-      </div>
-    </div>
-
-    <!-- RKLB -->
-    <div class="position-card satellite">
-      <div class="pos-num">09</div>
-      <div>
-        <div class="pos-ticker">RKLB</div>
-        <div class="pos-name">Rocket Lab USA · Nasdaq</div>
-        <div class="pos-thesis">Deep Tech Narrative. The only viable alternative to SpaceX in private launchers. Q1 2026: $200M revenue +63% YoY, $2.2 billion backlog (+108%). Neutron in Q4 2026. Not valued on fundamentals—valued on whether the commercial space is real this decade.</div>
-        <div class="pos-tags">
-          <span class="tag">SPACE</span>
-          <span class="tag">DEEP TECH</span>
-          <span class="tag">NARRATIVE</span>
-        </div>
-      </div>
-      <div class="pos-right">
-        <div class="pos-weight">3%</div>
-        <div class="pos-potential">+29% obj.</div>
-        <div class="pos-beta">β 2.26</div>
-      </div>
-      <div class="weight-bar-wrap">
-        <div class="weight-bar-bg"><div class="weight-bar-fill" style="width:12%"></div></div>
-      </div>
-    </div>
-
-  </div>
-
-  <!-- Proyections -->
-  <div id="proyections" class="section-header">
-    <span class="section-title">Proyections</span>
-    <div class="section-line"></div>
-  </div>
-
-  <div class="proj-section">
-    <div class="panel">
-      <div class="panel-title">DCA possible scenarios</div>
-      <div class="scenario-header">
-        <span>Escenario</span>
-        <span>1 year</span>
-        <span>3 years</span>
-        <span>5 years</span>
-      </div>
-      <div class="scenario-row">
-        <span class="scenario-label">Bearish · ~5% CAGR</span>
-        <span class="scenario-val bear">€290</span>
-        <span class="scenario-val bear">€870</span>
-        <span class="scenario-val bear">€1.560</span>
-      </div>
-      <div class="scenario-row">
-        <span class="scenario-label">Baseline · ~15% CAGR</span>
-        <span class="scenario-val base">€360</span>
-        <span class="scenario-val base">€1.280</span>
-        <span class="scenario-val base">€2.600</span>
-      </div>
-      <div class="scenario-row">
-        <span class="scenario-label">Bullish · ~25% CAGR</span>
-        <span class="scenario-val bull">€400</span>
-        <span class="scenario-val bull">€1.750</span>
-        <span class="scenario-val bull">€4.200</span>
-      </div>
-    </div>
-
-  <!-- Métricas clave -->
-  <div class="metrics-row">
-    <div class="metric-cell">
-      <div class="metric-label">Portfolio potencial 12m</div>
-      <div class="metric-val" style="color:var(--green)">+38.8%</div>
-      <div class="metric-sub">Weighted analysts consensus</div>
-    </div>
-    <div class="metric-cell">
-      <div class="metric-label">Weighted beta</div>
-      <div class="metric-val" style="color:var(--yellow)">1.23</div>
-      <div class="metric-sub">For every -10% of the S&P: -12.3%</div>
-    </div>
-    <div class="metric-cell">
-      <div class="metric-label">Discount rate</div>
-      <div class="metric-val">12%</div>
-      <div class="metric-sub">7-8% en defensive core</div>
-    </div>
-    <div class="metric-cell">
-      <div class="metric-label">Markets</div>
-      <div class="metric-val">3</div>
-      <div class="metric-sub">NYSE/Nasdaq · BME · Taiwán ADR</div>
-    </div>
-  </div>
-
-  <!-- Blog / Diario -->
-  <div id="blog" class="section-header">
-    <span class="section-title">Investment diary</span>
-    <div class="section-line"></div>
-  </div>
-
-  <div class="blog-grid">
-    <div class="blog-card">
-      <div class="blog-date">MAY 26, 2026</div>
-      <div class="blog-title">RKLB +46% post-earnings: the commercial space thesis is confirmed</div>
-      <div class="blog-excerpt">Rocket Lab reported $200 million in revenue (+63% YoY), a $2.2 billion backlog, and Neutron slated for Q4 2026. The market reacted with a 46% surge. We're not selling—the thesis not only holds, it's accelerated.</div>
-      <span class="blog-tag green">EARNINGS</span>
-    </div>
-    <div class="blog-card">
-      <div class="blog-date">MAY 26, 2026</div>
-      <div class="blog-title">Figma Q1 2026: When code is a commodity, design is the advantage</div>
-      <div class="blog-excerpt">FIG reported a 46% increase in growth, accelerating for the second consecutive quarter, a 139% NDR, and AI monetization exceeding targets. This confirms the thesis that AI is Figma's catalyst, not its threat.</div>
-      <span class="blog-tag blue">EARNINGS</span>
-    </div>
-
+    <dl class="stats num">
+      <div class="rise"><dt>12-month potential</dt><dd class="big">+38.8%</dd><dd><small>Weighted analysts’ consensus, May 2026</small></dd></div>
+      <div class="rise" style="--d:1"><dt>Estimated beta</dt><dd class="big">1.35</dd><dd><small>Target weights, August 2026. If the S&amp;P 500 falls 10%, about −13.5%</small></dd></div>
+      <div class="rise" style="--d:2"><dt>Discount rate</dt><dd class="big">12%</dd><dd><small>7–8% in the defensive core</small></dd></div>
+      <div class="rise" style="--d:3"><dt>Markets</dt><dd class="big">2</dd><dd><small>NYSE and Nasdaq, since Ferrovial was sold</small></dd></div>
+    </dl>
+  </section>
 </main>
 
-<!-- Footer -->
 <footer>
-  <div class="footer-left">
-    MARIO PORTFOLIO · ASTURIAS · ESPAÑA<br>
-    Update: Mayo 2026 · Broker: Trading 212 · Contribution vía DCA
-  </div>
-  <div class="footer-right">
-    This site is for informational and personal purposes.<br>
-    This is not financial advice. Past performance is not indicative of future results.
-  </div>
+  <p>Mario Portfolio · Asturias, Spain<br>Broker: Trading 212 · Updated <span id="updated">May 2026</span></p>
+  <p>This site is for informational and personal purposes. It is not financial advice. Past performance is not indicative of future results.</p>
 </footer>
 
 <script>
-  // Live clock
-  function updateClock() {
-    const now = new Date();
-    const opts = { month: 'short', day: '2-digit', year: 'numeric' };
-    const date = now.toLocaleDateString('en-US', opts).toUpperCase();
-    const time = now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
-    document.getElementById('clock').textContent = `${date} · ${time} CET`;
+{
+  // Hand-written part of each holding. Weights and prices are replaced by the broker's when available.
+  const HOLDINGS = [
+    { t: 'MSFT', name: 'Microsoft', where: 'Nasdaq', block: 'growth', w: .25, goal: '+50%', beta: '0.93', tags: 'Software, cloud, AI', why: "Core software, bought near its yearly low after a 29% fall with no damage to the business. Azure AI growing +37% YoY and Copilot with 200M paid seats. The market has punished it for the massive CapEx in AI. Fundamentals don't justify it.", risk: "Massive AI investment with an uncertain return", exit: "A key executive leaves" },
+    { t: 'V', name: 'Visa', where: 'NYSE', block: 'growth', w: .15, goal: '+12%', beta: '0.87', tags: 'Fintech, dividend', why: 'Global financial toll. Charges for each transaction without assuming credit risk. A virtually indestructible moat given the network effect of 4.4 billion cards. Low-volatility anchor of the core.', risk: "Antitrust regulation", exit: "A serious regulatory change, or a key executive leaves" },
+    { t: 'TSM', name: 'Taiwan Semiconductor', where: 'NYSE', block: 'growth', w: .15, goal: '+27%', beta: '1.12', tags: 'Semiconductors, Asia, AI hardware', why: 'The physical link in the AI value chain. It manufactures chips for Nvidia, Apple, and Broadcom. Growth +19% YoY at a P/E ratio of 19x, cheap for its quality. Geopolitical risk in Taiwan is actively monitored.', risk: "A conflict over Taiwan", exit: "Military escalation beyond the usual pattern" },
+    { t: 'FER', name: 'Ferrovial', where: 'BME and NYSE', block: 'core', w: .08, goal: '+7%', beta: '0.92', tags: 'Infrastructure, Europe, dividend', why: 'Long-term international infrastructure. Toll highways, airports, and concessions in the US, Canada, and the UK. Predictable cash flows and euro diversification. Purchased on the BME stock exchange to mitigate currency risk.' },
+    { t: 'RACE', name: 'Ferrari', where: 'NYSE', block: 'growth', w: .08, goal: '+29%', beta: '0.55', tags: 'Luxury, cyclical consumption, Europe', why: 'Luxury with software margins. 39% EBITDA, years-long waiting list, unique pricing power. Deliberate exclusivity is the most powerful moat in the consumer sector. Beta of 0.55, more defensive than it looks.', risk: "Tariffs, China and the electric strategy" },
+    { t: 'ADBE', name: 'Adobe', where: 'Nasdaq', block: 'satellite', w: .08, goal: '+33%', beta: '1.26', tags: 'Turnaround, SaaS, AI', why: 'Classic turnaround. The market punishes it due to AI fears; its results refute this. Gross margin 89%, record FCF of $2.96 billion. The Firefly integration turns risk into a catalyst. 41% drop from highs with no operational deterioration.', risk: "AI really eating into its revenue", exit: "The first quarter in which revenue actually falls" },
+    { t: 'FIG', name: 'Figma', where: 'NYSE', block: 'satellite', w: .06, goal: '+78%', beta: '~1.80', tags: 'SaaS, post-IPO, AI', why: "Post-IPO SaaS. The collaborative design platform that's becoming the operating system for product development. Q1 2026: +46% revenue, NDR 139%. AI is its catalyst, not its threat. AI credit monetization exceeded internal targets.", risk: "AI competition and volatility", exit: "Losing large customers to AI rivals" },
+    { t: 'VEEV', name: 'Veeva Systems', where: 'NYSE', block: 'growth', w: .06, goal: '+62%', beta: '0.72', tags: 'Health, SaaS', why: 'Mission-critical software for the pharmaceutical industry: CRM, clinical trials, regulatory compliance. The moat for switching is almost absolute: no pharmaceutical company migrates from Veeva easily. 27% year-over-year growth with +62% potential.', exit: "A key executive leaves" },
+    { t: 'ELF', name: 'e.l.f. Beauty', where: 'NYSE', block: 'satellite', w: .06, goal: '+40%', beta: '1.87', tags: 'Defensive consumption, cruelty-free', why: '28 consecutive quarters of growth, 22% market share in facial makeup. Reducing dependence on China from 100% to 10% by 2026. The $800M acquisition of Rhode (Hailey Bieber) is the catalyst to watch.', risk: "Tariffs and the integration of Rhode", exit: "Rhode fails to integrate, or it sells in China with animal testing" },
+    { t: 'RKLB', name: 'Rocket Lab', where: 'Nasdaq', block: 'satellite', w: .03, goal: '+29%', beta: '2.26', tags: 'Space, deep tech, narrative', why: 'Deep Tech Narrative. The only viable alternative to SpaceX in private launchers. Q1 2026: $200M revenue +63% YoY, $2.2 billion backlog (+108%). Neutron in Q4 2026. Not valued on fundamentals, but on whether the commercial space is real this decade.', risk: "Losses and Neutron delays. It does not pass the 12% filter", exit: "A significant Neutron delay, or sustained losses with no catalyst" },
+  ];
+  const BLOCKS = { core: 'Defensive core', growth: 'Growth core', satellite: 'Satellite' };
+
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const sign = v => (v > 0 ? '+' : v < 0 ? '−' : '');
+  const pct = (x, d = 1) => { if (x == null) return '–'; const v = +(x * 100).toFixed(d); return sign(v) + Math.abs(v).toFixed(d) + '%'; };
+  const plain = x => Math.abs(x * 100).toFixed(1) + '%';
+  const points = x => pct(x).replace('%', '');
+  const tone = x => (x >= 0 ? 'up' : 'down');
+  const day = (s, o = { month: 'short', day: 'numeric', year: 'numeric' }) => new Date(s + 'T00:00:00').toLocaleDateString('en-US', o);
+  const easeOut = t => 1 - (1 - t) ** 4;
+  const tween = (ms, step, done) => {
+    if (still) { step(1); done?.(); return () => {}; }
+    let id; const t0 = performance.now();
+    const f = now => { const t = Math.min(1, (now - t0) / ms); step(t); if (t < 1) id = requestAnimationFrame(f); else done?.(); };
+    id = requestAnimationFrame(f);
+    return () => cancelAnimationFrame(id);
+  };
+
+  document.documentElement.classList.add('js');
+  const watcher = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('seen'); watcher.unobserve(e.target); }
+  }), { threshold: .15, rootMargin: '0px 0px -6% 0px' });
+  const watch = () => document.querySelectorAll('.rise:not(.seen), [data-watch]:not(.seen)').forEach(e => watcher.observe(e));
+
+  // GitHub Pages does not rebuild when an automated workflow commits, so on the live site
+  // the data is read straight from the repository; the bundled copy is the fallback.
+  const RAW = 'https://raw.githubusercontent.com/mari0gf/portfolio/main/data/';
+  const get = url => fetch(url, { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null);
+  const load = async name => (location.hostname.endsWith('github.io') && await get(RAW + name)) || get('data/' + name);
+
+  function holdings(tr) {
+    const real = tr && new Map(tr.allocation.map(a => [a.ticker, a]));
+    let list = HOLDINGS.map(h => ({ ...h, ...(real ? { w: real.get(h.t)?.weight, q: real.get(h.t) } : {}) })).filter(h => h.w);
+    // A new purchase shows up before its thesis has been written.
+    if (real) for (const a of tr.allocation) if (!HOLDINGS.some(h => h.t === a.ticker)) list.push({ t: a.ticker, name: a.name, w: a.weight, q: a, why: 'Thesis coming soon.' });
+    list.sort((a, b) => b.w - a.w);
+    $('holdings-title').textContent = `${list.length} companies, each with a reason`;
+    if (real) $('holdings-lead').textContent = `Real weights at the close of ${day(tr.as_of)}. Two quarters in a row below estimates trigger a review; losing its competitive edge means selling.`;
+    const colour = h => (h.block ? `var(--${h.block})` : '#6e6e73');
+    $('share').innerHTML = list.map((h, i) => `<button data-i="${i}" style="--w:${h.w};background:${colour(h)}" aria-label="${esc(h.name)}, ${(h.w * 100).toFixed(1)}%">${esc(h.t)}</button>`).join('');
+    $('blocks').innerHTML = Object.keys(BLOCKS).filter(b => list.some(h => h.block === b)).map(b => `<span><i style="background:var(--${b})"></i>${b === 'satellite' ? 'Satellites' : BLOCKS[b]}</span>`).join('');
+    $('rail').innerHTML = list.map(h => `<article class="card num">
+      <p class="block" style="color:${colour(h)}">${BLOCKS[h.block] || 'New position'}</p>
+      <h3>${esc(h.name)}</h3><p class="where">${esc(h.t)}${h.where ? ' · ' + h.where : ''}</p>
+      <p class="w">${(h.w * 100).toFixed(real ? 1 : 0)}<small>%</small></p><p class="where">of the portfolio</p>
+      <p class="thesis">${esc(h.why)}</p>
+      ${h.risk ? `<p class="test"><b>Main risk</b>${esc(h.risk)}</p>` : ''}${h.exit ? `<p class="test"><b>What would end the thesis</b>${esc(h.exit)}</p>` : ''}
+      <dl>${h.q ? `<div><dt>Last close</dt><dd>${h.q.price.toFixed(2)} <span class="${tone(h.q.change)}">${pct(h.q.change)}</span></dd></div>` : ''}
+      ${h.goal ? `<div><dt>Upside, March</dt><dd>${h.goal}</dd></div><div><dt>Beta</dt><dd>${h.beta}</dd></div>` : ''}</dl>
+      ${h.tags ? `<p class="tags">${h.tags}</p>` : ''}</article>`).join('');
+    // Hide tickers that do not fit in their segment.
+    const fit = () => $('share').querySelectorAll('button').forEach(b => { b.style.fontSize = ''; if (b.scrollWidth > b.clientWidth || b.clientWidth < 34) b.style.fontSize = '0'; });
+    fit(); addEventListener('resize', fit);
   }
-  updateClock();
-  setInterval(updateClock, 10000);
 
-  // Smooth scroll nav
-  document.querySelectorAll('nav a').forEach(a => {
-    a.addEventListener('click', e => {
-      e.preventDefault();
-      document.querySelectorAll('nav a').forEach(x => x.classList.remove('active'));
-      a.classList.add('active');
-      const target = document.querySelector(a.getAttribute('href'));
-      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
-  });
+  const rail = $('rail');
+  const slide = left => rail.scrollTo({ left, behavior: still ? 'auto' : 'smooth' });
+  const step = () => rail.children[1].offsetLeft - rail.children[0].offsetLeft;
+  $('prev').onclick = () => slide(rail.scrollLeft - step());
+  $('next').onclick = () => slide(rail.scrollLeft + step());
+  $('share').onclick = e => { const b = e.target.closest('button'); if (b) slide(step() * b.dataset.i); };
+  const arrows = () => { $('prev').disabled = rail.scrollLeft < 8; $('next').disabled = rail.scrollLeft > rail.scrollWidth - rail.clientWidth - 8; };
+  rail.addEventListener('scroll', arrows, { passive: true });
 
-  // Animate weight bars on load
-  window.addEventListener('load', () => {
-    document.querySelectorAll('.weight-bar-fill').forEach(bar => {
-      const w = bar.style.width;
-      bar.style.width = '0';
-      setTimeout(() => { bar.style.width = w; }, 300);
-    });
+  function chart(tr) {
+    const svg = $('plot').querySelector('svg'), N = 240;
+    const lerp = (a, b, t) => a + (b - a) * t;
+    // Every period is drawn with the same number of points, so one can flow into another.
+    const view = months => {
+      let pts = tr.series;
+      if (months) { const cut = new Date(tr.as_of + 'T00:00:00'); cut.setMonth(cut.getMonth() - months); const s = pts.filter(p => new Date(p.date + 'T00:00:00') >= cut); if (s.length > 1) pts = s; }
+      // The whole history starts at 100, before the first day's move.
+      const rebased = k => pts.map(p => p[k] / (pts === tr.series ? 100 : pts[0][k]) - 1);
+      const P = rebased('portfolio'), B = rebased('benchmark');
+      const sample = a => Array.from({ length: N }, (_, i) => { const x = i / (N - 1) * (a.length - 1), j = Math.floor(x); return lerp(a[j], a[Math.min(a.length - 1, j + 1)], x - j); });
+      const all = [...P, ...B, 0], lo = Math.min(...all), hi = Math.max(...all), pad = (hi - lo || .02) * .1;
+      return { pts, P, B, p: sample(P), b: sample(B), lo: lo - pad, hi: hi + pad };
+    };
+    let now = view(0), grow = 0, W = 0, H = 0, busy = true, stop = () => {};
+    const T = 12, FOOT = 32;
+    const left = () => (W > 800 ? (W - Math.min(1120, W - 48)) / 2 : 24);
+    const right = () => W - left() - (W > 800 ? 148 : 8);
+    const X = u => lerp(left(), right(), u), Y = v => T + (H - T - FOOT) * (1 - (v - now.lo) / (now.hi - now.lo));
+
+    svg.innerHTML = `<defs><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2997ff" stop-opacity=".28"/><stop offset="1" stop-color="#2997ff" stop-opacity="0"/></linearGradient>
+      <clipPath id="wipe"><rect x="0" y="0" height="100%"/></clipPath></defs>
+      <g id="grid"></g><g clip-path="url(#wipe)"><path id="area" fill="url(#fade)"/><path id="lb" fill="none" stroke="#98989d" stroke-width="2" stroke-linejoin="round"/><path id="lp" fill="none" stroke="#2997ff" stroke-width="3" stroke-linejoin="round"/></g>
+      <g id="ends"></g><g id="cross" opacity="0"><line stroke="#f5f5f7" stroke-opacity=".35"/><circle r="5" fill="#98989d" stroke="#000" stroke-width="2"/><circle r="6" fill="#2997ff" stroke="#000" stroke-width="2"/></g>`;
+    const q = s => svg.querySelector(s), wipe = q('#wipe rect');
+
+    function draw() {
+      if (!W) return;
+      const path = a => 'M' + a.map((v, i) => X(i / (N - 1)).toFixed(1) + ' ' + Y(v).toFixed(1)).join('L');
+      const base = Y(0);
+      q('#lp').setAttribute('d', path(now.p)); q('#lb').setAttribute('d', path(now.b));
+      q('#area').setAttribute('d', `${path(now.p)}L${X(1)} ${H - FOOT}L${X(0)} ${H - FOOT}Z`);
+      wipe.setAttribute('width', X(grow) + (grow === 1 ? 8 : 0));
+      let g = `<line x1="${X(0)}" x2="${X(1)}" y1="${base}" y2="${base}" stroke="#f5f5f7" stroke-opacity=".22"/>`;
+      const t0 = new Date(now.pts[0].date + 'T00:00:00'), t1 = new Date(now.pts.at(-1).date + 'T00:00:00');
+      const months = []; for (let m = new Date(t0.getFullYear(), t0.getMonth() + 1, 1); m <= t1; m = new Date(m.getFullYear(), m.getMonth() + 1, 1)) months.push(m);
+      const every = Math.ceil(months.length / Math.max(1, Math.floor((X(1) - X(0)) / 80)));
+      if (!now.moving) months.forEach((m, i) => { const u = (m - t0) / (t1 - t0); if (i % every === 0 && u < .97) g += `<text x="${X(u)}" y="${H - 10}" fill="#86868b" text-anchor="${u < .03 ? 'start' : 'middle'}">${m.toLocaleDateString('en-US', { month: 'short' })}</text>`; });
+      q('#grid').innerHTML = g;
+      // The moving tip of both lines, then their names once they arrive.
+      const at = a => a[Math.min(N - 1, Math.round(grow * (N - 1)))];
+      let yp = Y(at(now.p)), yb = Y(at(now.b)), lp = yp, lb = yb;
+      if (Math.abs(lp - lb) < 40) { const mid = (lp + lb) / 2, s = lp <= lb ? -1 : 1; lp = mid + s * 20; lb = mid - s * 20; }
+      const name = (y, a, text, c) => `<text x="${X(1) + 16}" y="${y - 2}" fill="${c}">${text}</text><text x="${X(1) + 16}" y="${y + 15}" fill="#f5f5f7">${pct(a.at(-1))}</text>`;
+      q('#ends').innerHTML = `<circle cx="${X(grow)}" cy="${yb}" r="4" fill="#98989d"/><circle cx="${X(grow)}" cy="${yp}" r="6" fill="#2997ff"/>` +
+        (W > 800 ? `<g opacity="${Math.max(0, grow * 6 - 5)}">${name(lp, now.P, 'Portfolio', '#64b5ff')}${name(lb, now.B, 'MSCI World', '#a1a1a6')}</g>` : '');
+    }
+    const size = new ResizeObserver(() => { W = svg.clientWidth; H = svg.clientHeight; draw(); heroTop(); });
+    size.observe($('plot'));
+
+    const total = v => { $('total').textContent = pct(v); };
+    const last = tr.summary.portfolio_return;
+    total(0);
+    tween(2400, t => {
+      grow = t < .5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;
+      total(grow === 1 ? last : now.p[Math.round(grow * (N - 1))]); draw();
+    }, () => { busy = false; });
+
+    $('seg').onclick = e => {
+      const b = e.target.closest('button'); if (!b) return;
+      const all = [...$('seg').querySelectorAll('button')];
+      all.forEach(x => x.setAttribute('aria-pressed', x === b));
+      $('seg').querySelector('i').style.transform = `translateX(${all.indexOf(b) * 100}%)`;
+      stop(); grow = 1; busy = true; hide();
+      const from = now, to = view(+b.dataset.m);
+      stop = tween(700, t => {
+        const k = easeOut(t), mix = (a, c) => a.map((v, i) => lerp(v, c[i], k));
+        now = { ...to, moving: t < 1, p: mix(from.p, to.p), b: mix(from.b, to.b), lo: lerp(from.lo, to.lo, k), hi: lerp(from.hi, to.hi, k) };
+        draw();
+      }, () => { now = to; busy = false; total(last); draw(); });
+    };
+
+    const tip = $('tip'), cross = q('#cross');
+    const hide = () => { tip.style.opacity = 0; cross.setAttribute('opacity', 0); };
+    $('plot').onpointermove = e => {
+      if (busy) return;
+      const n = now.pts.length, u = (e.clientX - svg.getBoundingClientRect().left - X(0)) / (X(1) - X(0));
+      const i = Math.max(0, Math.min(n - 1, Math.round(u * (n - 1)))), x = X(i / (n - 1));
+      const [line, cb, cp] = cross.children;
+      line.setAttribute('x1', x); line.setAttribute('x2', x); line.setAttribute('y1', T); line.setAttribute('y2', H - FOOT);
+      cp.setAttribute('cx', x); cp.setAttribute('cy', Y(now.P[i])); cb.setAttribute('cx', x); cb.setAttribute('cy', Y(now.B[i]));
+      cross.setAttribute('opacity', 1);
+      tip.innerHTML = `${day(now.pts[i].date)}<span><i style="background:#2997ff"></i>Portfolio<b>${pct(now.P[i])}</b></span><span><i style="background:#98989d"></i>MSCI World<b>${pct(now.B[i])}</b></span>`;
+      const w = tip.offsetWidth;
+      tip.style.transform = `translate(${x + 20 + w > W ? x - w - 20 : x + 20}px, ${T}px)`; tip.style.opacity = 1;
+    };
+    $('plot').onpointerleave = $('plot').onpointercancel = hide;
+  }
+
+  function record(tr) {
+    const s = tr.summary, early = s.days < 365;
+    $('track-record').classList.remove('empty');
+    for (const id of ['figure', 'plot', 'seg', 'record']) $(id).hidden = false;
+    const gap = s.excess_return;
+    $('total-sub').innerHTML = `Since ${day(tr.inception)}, in euros<br><strong>${plain(gap).replace('%', '')} points ${gap >= 0 ? 'ahead of' : 'behind'} the MSCI World</strong>`;
+    $('as-of').textContent = `Close of ${day(tr.as_of)} · Updated every trading day`;
+    $('updated').textContent = day(tr.as_of);
+
+    const did = x => (x >= 0 ? `has returned ${plain(x)}` : `has lost ${plain(x)}`);
+    const text = `Since ${day(tr.inception, { month: 'long', year: 'numeric' })} the portfolio ${did(s.portfolio_return)}. The MSCI World ${did(s.benchmark_return)}. It beat the index in ${s.months_ahead} of ${s.months} months, and its deepest fall was ${plain(s.max_drawdown)}.`;
+    $('story').innerHTML = text.split(' ').map(w => `<span>${esc(w)}</span>`).join(' ');
+
+    const two = x => (x == null ? '–' : sign(x).replace('+', '') + Math.abs(x).toFixed(2)), vol = x => (x == null ? '–' : plain(x));
+    const star = early ? '*' : '';
+    $('stats').className = 'stats num';
+    $('stats').innerHTML = [
+      ['Deepest fall', pct(s.max_drawdown), `MSCI World ${pct(s.benchmark_max_drawdown)}`],
+      ['Volatility', vol(s.volatility), s.volatility == null ? 'Needs 60 trading days' : `A year. MSCI World ${vol(s.benchmark_volatility)}`],
+      ['Sharpe ratio' + star, two(s.sharpe), s.sharpe == null ? 'Needs 60 trading days' : `Return per unit of risk. MSCI World ${two(s.benchmark_sharpe)}`],
+      ['Beta' + star, two(s.beta), s.beta == null ? 'Needs 12 weeks' : `If the index moves 1%, the portfolio moves about ${Math.abs(s.beta).toFixed(1)}%`],
+      ...(s.portfolio_annualised == null ? [] : [['Yearly return', pct(s.portfolio_annualised), `MSCI World ${pct(s.benchmark_annualised)}`]]),
+    ].map(([k, v, d], i) => `<div class="rise" style="--d:${i}"><dt>${k}</dt><dd class="big">${v}</dd><dd><small>${d}</small></dd></div>`).join('');
+    $('method').innerHTML = `${early ? '* With less than a year of history, these figures are statistically weak and returns are not annualised.<br>' : ''}${esc(tr.method)} Benchmark: ${esc(tr.benchmark)}. Risk-free rate ${(s.risk_free * 100).toFixed(0)}%. ${s.trades} trades.${tr.live_since ? ` Data before ${day(tr.live_since)} was rebuilt from the full order history; since then it is recorded every trading day.` : ''}`;
+
+    const M = tr.monthly, vals = M.flatMap(m => [m.portfolio, m.benchmark]), hi = Math.max(.001, ...vals), lo = Math.min(0, ...vals), span = hi - lo;
+    const best = M.reduce((a, m) => (m.portfolio > a.portfolio ? m : a)), worst = M.reduce((a, m) => (m.portfolio < a.portfolio ? m : a));
+    const mon = (m, o = { month: 'long' }) => day(m.month + '-01', o);
+    $('months-lead').textContent = M.length > 1 ? `The best month was ${mon(best)}, at ${pct(best.portfolio)}. The worst was ${mon(worst)}, at ${pct(worst.portfolio)}.` : '';
+    const zero = hi / span * 88;   // the last 12% of the height is for the month names
+    const bar = (v, c) => `<i class="${c}${v < 0 ? ' neg' : ''}" style="top:${v < 0 ? zero : zero - v / span * 88}%;height:${Math.abs(v) / span * 88}%"></i>`;
+    $('months').innerHTML = M.map((m, i) => `<div style="--i:${i}"><u style="top:${zero}%"></u>${bar(m.portfolio, 'p')}${bar(m.benchmark, 'b')}<em>${mon(m, { month: innerWidth < 700 && M.length > 8 ? 'narrow' : 'short' })}</em><span class="num">Portfolio ${pct(m.portfolio)}<br>MSCI World ${pct(m.benchmark)}</span></div>`).join('');
+    $('months-table').innerHTML = `<thead><tr><th>Month</th><th>Portfolio</th><th>MSCI World</th><th>Difference</th></tr></thead><tbody>${[...M].reverse().map(m => `<tr><td>${mon(m, { month: 'short', year: 'numeric' })}</td><td>${pct(m.portfolio)}</td><td>${pct(m.benchmark)}</td><td class="${tone(m.portfolio - m.benchmark)}">${pct(m.portfolio - m.benchmark)}</td></tr>`).join('')}</tbody>`;
+
+    const C = tr.contribution, cHi = Math.max(0, ...C.map(c => c.contribution)), cLo = Math.min(0, ...C.map(c => c.contribution)), cs = cHi - cLo || 1, origin = -cLo / cs * 100;
+    $('contrib').innerHTML = C.map((c, i) => { const w = Math.abs(c.contribution) / cs * 100, neg = c.contribution < 0;
+      return `<li style="--i:${i}"><b>${esc(c.ticker)}${c.held ? '' : `<small>sold ${day(c.last, { month: 'short' })}</small>`}</b><div><i class="${neg ? 'neg' : ''}" style="left:${neg ? origin - w : origin}%;width:${w}%"></i></div><span>${points(c.contribution)}</span></li>`; }).join('');
+    chart(tr);
+  }
+
+  function decisions(dec) {
+    const list = (dec?.entries || []).filter(e => e.status === 'confirmed').sort((a, b) => b.date.localeCompare(a.date));
+    $('decisions').hidden = !list.length;
+    $('log').innerHTML = list.map(e => `<li class="rise"><time datetime="${esc(e.date)}">${day(e.date)}<br>${esc(e.type[0] + e.type.slice(1).toLowerCase())}</time><div><h3>${esc(e.title)}</h3><p>${esc(e.detail)}</p></div></li>`).join('');
+  }
+
+  // Scroll effects: the hero recedes, the summary lights up word by word, the nav follows along.
+  const hero = document.querySelector('.hero'), heroIn = document.querySelector('.hero-in'), nav = document.querySelector('.nav'), main = document.querySelector('main');
+  const heroTop = () => hero.style.setProperty('--hero-top', Math.min(0, innerHeight - hero.offsetHeight) + 'px');
+  const links = [...nav.querySelectorAll('div a')].map(a => [a, document.querySelector(a.getAttribute('href'))]);
+  function onScroll() {
+    const vh = innerHeight, cover = main.getBoundingClientRect().top;
+    nav.classList.toggle('light', cover < 24);
+    const cur = links.filter(([, s], i) => i === 0 || s.getBoundingClientRect().top < vh * .4).at(-1);
+    links.forEach(l => (l === cur ? l[0].setAttribute('aria-current', 'true') : l[0].removeAttribute('aria-current')));
+    if (still) return;
+    const gone = Math.max(0, Math.min(1, 1 - cover / vh));
+    heroIn.style.transform = gone ? `scale(${1 - gone * .08})` : ''; heroIn.style.opacity = 1 - gone * .75;
+    const r = $('story').getBoundingClientRect(), words = $('story').children;
+    if (words.length && r.bottom > -100 && r.top < vh + 100) {
+      const k = (vh * .88 - r.top) / (vh * .3 + r.height);
+      for (let i = 0; i < words.length; i++) words[i].style.setProperty('--o', Math.max(.16, Math.min(1, k * (words.length + 6) - i)).toFixed(2));
+    }
+  }
+  // The hero is pinned, so the browser sees it as already in view and would not scroll up to it.
+  nav.addEventListener('click', e => {
+    if (e.target.closest('a')?.hash === '#track-record') { e.preventDefault(); scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' }); }
   });
+  let queued = false;
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; onScroll(); }); } };
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', () => { heroTop(); queue(); arrows(); });
+
+  Promise.all([load('track_record.json'), load('decisions.json')]).then(([tr, dec]) => {
+    holdings(tr); decisions(dec); if (tr) record(tr);
+    heroTop(); arrows(); watch(); onScroll();
+  });
+}
 </script>
 </body>
 </html>

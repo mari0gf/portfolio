@@ -1,0 +1,70 @@
+{
+  "_readme": "Decision log shown on the website. Only entries with status 'confirmed' are published. Dates must be the real date of the decision; git history makes every edit traceable.",
+  "entries": [
+    {
+      "date": "2026-03-16",
+      "status": "confirmed",
+      "type": "REJECTED",
+      "title": "Kenvue dropped before buying: pending acquisition by Kimberly-Clark",
+      "detail": "A company about to be absorbed cannot be a long-term defensive pillar."
+    },
+    {
+      "date": "2026-03-17",
+      "status": "confirmed",
+      "type": "REJECTED",
+      "title": "Philip Morris and Johnson & Johnson ruled out by the ethical filter",
+      "detail": "The portfolio excludes tobacco and alcohol, animal testing, and weapons and defence. e.l.f. Beauty and Veeva took their places."
+    },
+    {
+      "date": "2026-03-17",
+      "status": "confirmed",
+      "type": "LAUNCH",
+      "title": "Portfolio launched with ten companies at 10% each",
+      "detail": "Built bottom-up with a 12% discount rate, more flexible for the defensive core, and a one-year horizon for each thesis."
+    },
+    {
+      "date": "2026-04-25",
+      "status": "confirmed",
+      "type": "REBALANCE",
+      "title": "From equal weights to conviction: MSFT 25%, Visa and TSM 15% each",
+      "detail": "The other seven target weights went down to between 3% and 8%."
+    },
+    {
+      "date": "2026-05-09",
+      "status": "confirmed",
+      "type": "HOLD",
+      "title": "RKLB +46% after earnings: thesis confirmed, no action",
+      "detail": "Revenue +63% YoY and backlog growth confirmed the commercial-space thesis. Not selling into strength."
+    },
+    {
+      "date": "2026-05-18",
+      "status": "confirmed",
+      "type": "HOLD",
+      "title": "Figma Q1 2026: growth re-accelerating, position confirmed",
+      "detail": "Revenue growth accelerated for a second quarter and AI monetisation beat targets: AI as a catalyst, not a threat."
+    },
+    {
+      "date": "2026-08-06",
+      "status": "confirmed",
+      "type": "REBALANCE",
+      "title": "MSFT cut from 25% to 15% target weight; FIG, RKLB and VEEV raised",
+      "detail": "A more offensive portfolio: the estimated beta goes from 1.23 to 1.35. FIG to 10.5%, RKLB to 9.5% and VEEV to 9%."
+    },
+    {
+      "date": "2026-08-11",
+      "status": "confirmed",
+      "type": "SOLD",
+      "title": "Ferrovial sold, five days after cutting its target weight to 4%",
+      "detail": "It had the lowest estimated upside in the portfolio, about 7% in March.",
+      "confirm": "Mario's own reason for selling, and the target weights since then."
+    },
+    {
+      "date": "2026-08-06",
+      "status": "draft",
+      "type": "ALLOCATION",
+      "title": "Higher monthly contributions to the stock-picking sleeve",
+      "detail": "Proposed on this date.",
+      "confirm": "Whether Mario went ahead."
+    }
+  ]
+}
