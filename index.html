@@ -175,6 +175,7 @@
     .seg { width: 100%; } .seg button, .seg i { flex: 1; min-width: 0; } .seg i { flex: none; width: calc((100% - 6px) / 3); }
     main { border-radius: 24px 24px 0 0; }
     .stats { grid-template-columns: 1fr 1fr; }
+    table { font-size: 13px; } th { font-size: 12px; vertical-align: bottom; } td { white-space: nowrap; }
     .months { height: 240px; gap: 2px; } .months em { font-size: 12px; }
     .contrib li { grid-template-columns: 116px 1fr 56px; gap: 12px; }
     .share { height: 60px; } .share button { font-size: 12px; }
@@ -504,7 +505,7 @@
     const zero = hi / span * 88;   // the last 12% of the height is for the month names
     const bar = (v, c) => `<i class="${c}${v < 0 ? ' neg' : ''}" style="top:${v < 0 ? zero : zero - v / span * 88}%;height:${Math.abs(v) / span * 88}%"></i>`;
     $('months').innerHTML = M.map((m, i) => `<div style="--i:${i}"><u style="top:${zero}%"></u>${bar(m.portfolio, 'p')}${bar(m.benchmark, 'b')}<em>${mon(m, { month: innerWidth < 700 && M.length > 8 ? 'narrow' : 'short' })}</em><span class="num">Portfolio ${pct(m.portfolio)}<br>MSCI World ${pct(m.benchmark)}</span></div>`).join('');
-    $('months-table').innerHTML = `<thead><tr><th>Month</th><th>Portfolio</th><th>MSCI World</th><th>Difference</th>${cx ? `<th>${esc(cx.short)}</th>` : ''}</tr></thead><tbody>${[...M].reverse().map(m => `<tr><td>${mon(m, { month: 'short', year: 'numeric' })}</td><td>${pct(m.portfolio)}</td><td>${pct(m.benchmark)}</td><td class="${tone(m.portfolio - m.benchmark)}">${pct(m.portfolio - m.benchmark)}</td>${cx ? `<td>${pct(m.context)}</td>` : ''}</tr>`).join('')}</tbody>`;
+    $('months-table').innerHTML = `<thead><tr><th>Month</th><th>Portfolio</th><th>MSCI World</th><th>Gap</th>${cx ? `<th>${esc(cx.short)}</th>` : ''}</tr></thead><tbody>${[...M].reverse().map(m => `<tr><td>${mon(m, { month: 'short', year: 'numeric' })}</td><td>${pct(m.portfolio)}</td><td>${pct(m.benchmark)}</td><td class="${tone(m.portfolio - m.benchmark)}">${pct(m.portfolio - m.benchmark)}</td>${cx ? `<td>${pct(m.context)}</td>` : ''}</tr>`).join('')}</tbody>`;
 
     const C = tr.contribution, cHi = Math.max(0, ...C.map(c => c.contribution)), cLo = Math.min(0, ...C.map(c => c.contribution)), cs = cHi - cLo || 1, origin = -cLo / cs * 100;
     $('contrib').innerHTML = C.map((c, i) => { const w = Math.abs(c.contribution) / cs * 100, neg = c.contribution < 0;
