@@ -137,8 +137,8 @@
   .card .w { font-size: 64px; font-weight: 600; letter-spacing: -.05em; line-height: 1; margin: 28px 0 4px; }
   .card .w small { font-size: 30px; letter-spacing: -.02em; }
   .card .thesis { font-size: 15px; line-height: 1.5; margin: 20px 0 24px; }
-  .card .test { font-size: 14px; line-height: 1.45; color: var(--ink-2); margin-bottom: 16px; } .card .test b { display: block; font-weight: 500; color: var(--ink); }
-  .card dl { margin-top: auto; border-top: 1px solid var(--line); padding-top: 16px; display: grid; grid-template-columns: auto auto auto; justify-content: space-between; font-size: 14px; }
+  .test { font-size: 14px; line-height: 1.45; color: var(--ink-2); margin-bottom: 16px; } .test b { display: block; font-weight: 500; color: var(--ink); }
+  .card dl { margin-top: auto; border-top: 1px solid var(--line); padding-top: 16px; display: grid; grid-template-columns: auto auto; justify-content: space-between; font-size: 14px; }
   .card dt { color: var(--ink-2); font-size: 13px; } .card dd { margin: 0; font-weight: 500; }
   .card .tags { color: var(--ink-2); font-size: 13px; margin-top: 16px; }
   .arrows { display: flex; justify-content: flex-end; gap: 12px; }
@@ -151,8 +151,19 @@
   .log time { color: var(--ink-2); font-size: 15px; } .log h3 { font-size: 24px; line-height: 1.2; letter-spacing: -.02em; }
   .log p { color: var(--ink-2); margin-top: 8px; max-width: 640px; }
   .diary { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 56px; }
-  .diary article { background: #fff; border-radius: 28px; padding: 36px; }
+  .diary article { background: var(--mist); border-radius: 28px; padding: 36px; }
   .diary time { font-size: 14px; color: var(--ink-2); } .diary h3 { font-size: 28px; line-height: 1.15; letter-spacing: -.025em; margin: 12px 0; } .diary p { color: var(--ink-2); }
+
+  .diary .test { margin: 16px 0 0; } .diary .update { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--ink); font-size: 15px; }
+
+  /* Plan */
+  .steps { list-style: none; padding: 0; margin-top: 56px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 48px; }
+  .steps li { border-top: 2px solid var(--ink); padding-top: 20px; } .steps li:not(:first-child) { border-top: 2px dashed #a1a1a6; }
+  .when { font-size: 14px; color: var(--ink-2); } .when b { display: block; font-weight: 500; color: var(--ink); }
+  .steps h3 { font-size: 24px; line-height: 1.2; letter-spacing: -.02em; margin: 12px 0 8px; } .steps h3 + p { color: var(--ink-2); }
+  .targets { max-width: none; margin-top: 64px; } .targets caption { text-align: left; color: var(--ink-2); font-size: 14px; padding-bottom: 12px; }
+  .targets th + th, .targets td + td { padding-left: 12px; }
+  .targets td { color: var(--ink-2); } .targets td:first-child { color: var(--ink); } .targets .new { color: var(--ink); font-weight: 600; }
 
   /* Projections */
   .cases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px 48px; margin-top: 56px; }
@@ -179,7 +190,7 @@
     .months { height: 240px; gap: 2px; } .months em { font-size: 12px; }
     .contrib li { grid-template-columns: 116px 1fr 56px; gap: 12px; }
     .share { height: 60px; } .share button { font-size: 12px; }
-    .log li, .diary, .cases { grid-template-columns: 1fr; } .cases { gap: 48px; } .diary article { padding: 28px; }
+    .log li, .diary, .cases, .steps { grid-template-columns: 1fr; } .cases { gap: 48px; } .diary article { padding: 28px; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -195,6 +206,7 @@
   <div>
     <a href="#track-record">Track record</a>
     <a href="#portfolio">Holdings</a>
+    <a href="#plan">Plan</a>
     <a href="#blog">Diary</a>
     <a href="#projections">Outlook</a>
   </div>
@@ -248,7 +260,7 @@
 
   <section class="mist" id="portfolio">
     <h2 class="rise" id="holdings-title">The companies</h2>
-    <p class="lead rise" id="holdings-lead">Target weights from May 2026. Select a company to read why it is here.</p>
+    <p class="lead rise" id="holdings-lead">Target weights from December 28, 2026. Select a company to read why it is here.</p>
     <div class="share rise" id="share"></div>
     <div class="key blocks" id="blocks"></div>
     <div class="rail" id="rail" tabindex="0" role="region" aria-label="Companies in the portfolio"></div>
@@ -258,46 +270,82 @@
     </div>
   </section>
 
-  <section id="decisions" hidden>
+  <section id="plan">
+    <h2 class="rise">What comes next</h2>
+    <p class="lead rise">Two more changes are planned, each tied to a company’s results. This is a plan from December 28, 2026, not a promise: it can change if the results do.</p>
+    <ol class="steps">
+      <li class="rise"><p class="when"><b>Done</b> December 28, 2026</p><h3>Rocket Lab out, Nu Holdings in</h3><p>Rocket Lab was sold in full, Adobe was cut to 5% and Nu Holdings came in at 10%.</p></li>
+      <li class="rise" style="--d:1"><p class="when"><b>Next</b> After Netflix’s results, around January 19–21</p><h3>Netflix in, Ferrari out</h3><p>Ferrari stays until Netflix has reported. Then it makes room for Netflix, at 10%, and for a first half of Adyen, at 6%.</p></li>
+      <li class="rise" style="--d:2"><p class="when"><b>Later</b> After Adyen’s results, in February</p><h3>The second half of Adyen</h3><p>Adyen goes up to 12% only if its outlook for 2027 convinces. If not, it stays at 6% and gets reviewed.</p></li>
+    </ol>
+    <div class="rise"><table class="num targets">
+      <caption>Target weights at each step. Real weights move with prices.</caption>
+      <thead><tr><th>Company</th><th>Now</th><th>After Netflix</th><th>After Adyen</th></tr></thead>
+      <tbody>
+        <tr><td>Microsoft</td><td>15%</td><td class="new">18%</td><td>18%</td></tr>
+        <tr><td>Taiwan Semiconductor</td><td>15.5%</td><td class="new">18%</td><td>18%</td></tr>
+        <tr><td>Adyen</td><td>–</td><td class="new">6%</td><td class="new">12%</td></tr>
+        <tr><td>Nu Holdings</td><td>10%</td><td>10%</td><td>10%</td></tr>
+        <tr><td>Netflix</td><td>–</td><td class="new">10%</td><td>10%</td></tr>
+        <tr><td>Visa</td><td>17.5%</td><td class="new">14%</td><td class="new">8%</td></tr>
+        <tr><td>Veeva Systems</td><td>12%</td><td class="new">8%</td><td>8%</td></tr>
+        <tr><td>e.l.f. Beauty</td><td>5.5%</td><td class="new">6%</td><td>6%</td></tr>
+        <tr><td>Figma</td><td>9%</td><td class="new">5%</td><td>5%</td></tr>
+        <tr><td>Adobe</td><td>5%</td><td>5%</td><td>5%</td></tr>
+        <tr><td>Ferrari</td><td>10.5%</td><td class="new">–</td><td>–</td></tr>
+      </tbody>
+    </table></div>
+    <div class="diary">
+      <article class="rise"><p class="when"><b>Candidate</b> 10% planned</p><h3>Netflix</h3><p>About 40% below its high, while third-quarter revenue grew 12% and the operating margin reached 34.6%.</p>
+        <p class="test"><b>Main risk</b>People watch only slightly more, and it cut its advertising forecast from $3.0 to $2.7 billion</p><p class="test"><b>What would end the thesis</b>Growth below 8% two quarters in a row, or more customers cancelling</p></article>
+      <article class="rise" style="--d:1"><p class="when"><b>Candidate</b> 6%, then up to 12%</p><h3>Adyen</h3><p>Payments platform for large companies. Net revenue grew 23% in the third quarter and it trades at about 20 times earnings.</p>
+        <p class="test"><b>Main risk</b>It lowered its margin guidance, its price swings a lot and it overlaps with Visa, which is why Visa would come down</p><p class="test"><b>What would end the thesis</b>Growth below 15% two quarters in a row, or a margin that keeps falling in 2027</p></article>
+    </div>
+  </section>
+
+  <section class="mist" id="decisions" hidden>
     <h2 class="rise">Decisions, on the record</h2>
     <ol class="log" id="log"></ol>
   </section>
 
-  <section class="mist" id="blog">
+  <section id="blog">
     <h2 class="rise">Investment diary</h2>
     <div class="diary">
       <article class="rise">
         <time datetime="2026-05-26">May 26, 2026 · Earnings</time>
         <h3>RKLB +46% post-earnings: the commercial space thesis is confirmed</h3>
         <p>Rocket Lab reported $200 million in revenue (+63% YoY), a $2.2 billion backlog, and Neutron slated for Q4 2026. The market reacted with a 46% surge. We're not selling. The thesis not only holds, it's accelerated.</p>
+        <p class="update">Update, December 28, 2026: Rocket Lab was sold in full. Neutron slipped to 2027, which was the exit signal, and a missile-defence contract no longer fits the ethical filter.</p>
       </article>
       <article class="rise" style="--d:1">
         <time datetime="2026-05-26">May 26, 2026 · Earnings</time>
         <h3>Figma Q1 2026: when code is a commodity, design is the advantage</h3>
         <p>FIG reported a 46% increase in growth, accelerating for the second consecutive quarter, a 139% NDR, and AI monetization exceeding targets. This confirms the thesis that AI is Figma's catalyst, not its threat.</p>
+        <p class="update">Update, December 28, 2026: growth held at 43% in the third quarter, but retention eased to 131%. Figma is on watch.</p>
       </article>
     </div>
   </section>
 
-  <section id="projections">
+  <section class="mist" id="projections">
     <h2 class="rise">Three ways it could go</h2>
-    <p class="lead rise">Cumulative growth at a constant yearly rate, before contributions. Scenarios, not forecasts.</p>
+    <p class="lead rise">Cumulative growth at a constant yearly rate, before contributions. These are own estimates, not forecasts, and real years will include losses.</p>
     <div class="cases num">
-      <div class="rise"><h3>Bearish</h3><p>About 5% a year</p><dl><div><dt>1 year</dt><dd>+5%</dd></div><div><dt>3 years</dt><dd>+16%</dd></div><div><dt>5 years</dt><dd>+28%</dd></div></dl></div>
-      <div class="rise" style="--d:1"><h3>Baseline</h3><p>About 15% a year</p><dl><div><dt>1 year</dt><dd>+15%</dd></div><div><dt>3 years</dt><dd>+52%</dd></div><div><dt>5 years</dt><dd>+101%</dd></div></dl></div>
-      <div class="rise" style="--d:2"><h3>Bullish</h3><p>About 25% a year</p><dl><div><dt>1 year</dt><dd>+25%</dd></div><div><dt>3 years</dt><dd>+95%</dd></div><div><dt>5 years</dt><dd>+205%</dd></div></dl></div>
+      <div class="rise"><h3>Cautious</h3><p>About 7% a year, if the companies grow half as fast</p><dl><div><dt>1 year</dt><dd>+7%</dd></div><div><dt>3 years</dt><dd>+23%</dd></div><div><dt>5 years</dt><dd>+40%</dd></div></dl></div>
+      <div class="rise" style="--d:1"><h3>Baseline</h3><p>About 15% a year, with the final planned weights</p><dl><div><dt>1 year</dt><dd>+15%</dd></div><div><dt>3 years</dt><dd>+52%</dd></div><div><dt>5 years</dt><dd>+101%</dd></div></dl></div>
+      <div class="rise" style="--d:2"><h3>Optimistic</h3><p>About 20% a year, if almost everything goes well</p><dl><div><dt>1 year</dt><dd>+20%</dd></div><div><dt>3 years</dt><dd>+73%</dd></div><div><dt>5 years</dt><dd>+149%</dd></div></dl></div>
     </div>
     <dl class="stats num">
-      <div class="rise"><dt>12-month potential</dt><dd class="big">+38.8%</dd><dd><small>Weighted analysts’ consensus, May 2026</small></dd></div>
-      <div class="rise" style="--d:1"><dt>Estimated beta</dt><dd class="big">1.35</dd><dd><small>Target weights, August 2026. If the S&amp;P 500 falls 10%, about −13.5%</small></dd></div>
-      <div class="rise" style="--d:2"><dt>Discount rate</dt><dd class="big">12%</dd><dd><small>7–8% for defensive companies</small></dd></div>
-      <div class="rise" style="--d:3"><dt>Markets</dt><dd class="big">2</dd><dd><small>NYSE and Nasdaq</small></dd></div>
+      <div class="rise"><dt>Estimated beta</dt><dd class="big">~1.3</dd><dd><small>Final planned weights. If the market falls 10%, about −13%. So far the portfolio has moved more than that</small></dd></div>
+      <div class="rise" style="--d:1"><dt>If AI disappoints</dt><dd class="big">−14</dd><dd><small>Points lost if Microsoft and TSMC, 36% of the planned portfolio, fell 40%</small></dd></div>
+      <div class="rise" style="--d:2"><dt>Largest position</dt><dd class="big">20%</dd><dd><small>Above that for long, a company is diluted or trimmed</small></dd></div>
+      <div class="rise" style="--d:3"><dt>Next full review</dt><dd class="big">March</dd><dd><small>2027, one year after the start. The estimates stay fixed until then</small></dd></div>
     </dl>
+    <p class="note">How the estimate is made, equally for every company and over four years: earnings grow at the lower of the analysts’ forecasts for profit and revenue, 20% a year at most. Valuations never rise, and those above 20 times earnings move halfway back to 20. Dividends are added. Set on December 28, 2026.</p>
   </section>
 </main>
 
 <footer>
-  <p>Mario Portfolio · Asturias, Spain<br>Broker: Trading 212 · Updated <span id="updated">May 2026</span></p>
+  <p>Mario Portfolio · Asturias, Spain<br>Broker: Trading 212 · Updated <span id="updated">December 2026</span></p>
   <p>This site is for informational and personal purposes. It is not financial advice. Past performance is not indicative of future results.</p>
 </footer>
 
@@ -305,15 +353,17 @@
 {
   // Hand-written part of each holding. Weights and prices are replaced by the broker's when available.
   const HOLDINGS = [
-    { t: 'MSFT', name: 'Microsoft', where: 'Nasdaq', block: 'growth', w: .25, goal: '+50%', beta: '0.93', tags: 'Software, cloud, AI', why: "Core software, bought near its yearly low after a 29% fall with no damage to the business. Azure AI growing +37% YoY and Copilot with 200M paid seats. The market has punished it for the massive CapEx in AI. Fundamentals don't justify it.", risk: "Massive AI investment with an uncertain return", exit: "A key executive leaves" },
-    { t: 'V', name: 'Visa', where: 'NYSE', block: 'growth', w: .15, goal: '+12%', beta: '0.87', tags: 'Fintech, dividend', why: 'Global financial toll. Charges for each transaction without assuming credit risk. A virtually indestructible moat given the network effect of 4.4 billion cards. Low-volatility anchor of the core.', risk: "Antitrust regulation", exit: "A serious regulatory change, or a key executive leaves" },
-    { t: 'TSM', name: 'Taiwan Semiconductor', where: 'NYSE', block: 'growth', w: .15, goal: '+27%', beta: '1.12', tags: 'Semiconductors, Asia, AI hardware', why: 'The physical link in the AI value chain. It manufactures chips for Nvidia, Apple, and Broadcom. Growth +19% YoY at a P/E ratio of 19x, cheap for its quality. Geopolitical risk in Taiwan is actively monitored.', risk: "A conflict over Taiwan", exit: "Military escalation beyond the usual pattern" },
-    { t: 'RACE', name: 'Ferrari', where: 'NYSE', block: 'growth', w: .08, goal: '+29%', beta: '0.55', tags: 'Luxury, cyclical consumption, Europe', why: 'Luxury with software margins. 39% EBITDA, years-long waiting list, unique pricing power. Deliberate exclusivity is the most powerful moat in the consumer sector. Beta of 0.55, more defensive than it looks.', risk: "Tariffs, China and the electric strategy" },
-    { t: 'ADBE', name: 'Adobe', where: 'Nasdaq', block: 'satellite', w: .08, goal: '+33%', beta: '1.26', tags: 'Turnaround, SaaS, AI', why: 'Classic turnaround. The market punishes it due to AI fears; its results refute this. Gross margin 89%, record FCF of $2.96 billion. The Firefly integration turns risk into a catalyst. 41% drop from highs with no operational deterioration.', risk: "AI really eating into its revenue", exit: "The first quarter in which revenue actually falls" },
-    { t: 'FIG', name: 'Figma', where: 'NYSE', block: 'satellite', w: .06, goal: '+78%', beta: '~1.80', tags: 'SaaS, post-IPO, AI', why: "Post-IPO SaaS. The collaborative design platform that's becoming the operating system for product development. Q1 2026: +46% revenue, NDR 139%. AI is its catalyst, not its threat. AI credit monetization exceeded internal targets.", risk: "AI competition and volatility", exit: "Losing large customers to AI rivals" },
-    { t: 'VEEV', name: 'Veeva Systems', where: 'NYSE', block: 'growth', w: .06, goal: '+62%', beta: '0.72', tags: 'Health, SaaS', why: 'Mission-critical software for the pharmaceutical industry: CRM, clinical trials, regulatory compliance. The moat for switching is almost absolute: no pharmaceutical company migrates from Veeva easily. 27% year-over-year growth with +62% potential.', exit: "A key executive leaves" },
-    { t: 'ELF', name: 'e.l.f. Beauty', where: 'NYSE', block: 'satellite', w: .06, goal: '+40%', beta: '1.87', tags: 'Defensive consumption, cruelty-free', why: '28 consecutive quarters of growth, 22% market share in facial makeup. Reducing dependence on China from 100% to 10% by 2026. The $800M acquisition of Rhode (Hailey Bieber) is the catalyst to watch.', risk: "Tariffs and the integration of Rhode", exit: "Rhode fails to integrate, or it sells in China with animal testing" },
-    { t: 'RKLB', name: 'Rocket Lab', where: 'Nasdaq', block: 'satellite', w: .03, goal: '+29%', beta: '2.26', tags: 'Space, deep tech, narrative', why: 'Deep Tech Narrative. The only viable alternative to SpaceX in private launchers. Q1 2026: $200M revenue +63% YoY, $2.2 billion backlog (+108%). Neutron in Q4 2026. Not valued on fundamentals, but on whether the commercial space is real this decade.', risk: "Losses and Neutron delays. It does not pass the 12% filter", exit: "A significant Neutron delay, or sustained losses with no catalyst" },
+    { t: 'MSFT', name: "Microsoft", where: 'Nasdaq', block: 'growth', w: .15, goal: '19%', tags: "Software, cloud, AI", why: "Core software and cloud. Revenue is growing 19% and the cloud 30%, both faster than in March. It trades at about 22 times earnings because the market doubts its heavy spending on AI. The fundamentals don't justify those doubts so far.", risk: "Massive AI investment with an uncertain return", exit: "A key executive leaves" },
+    { t: 'V', name: "Visa", where: 'NYSE', block: 'growth', w: .175, goal: '7%', tags: "Fintech, dividend", why: "A toll on the world's payments. It charges for each transaction without taking credit risk, on a network that is very hard to copy. Earnings per share rose 16% in its last fiscal year. At about 30 times earnings the price already reflects much of that, so its weight is planned to come down.", risk: "Antitrust regulation, with a US lawsuit still open", exit: "A serious regulatory change, or a key executive leaves" },
+    { t: 'TSM', name: "Taiwan Semiconductor", where: 'NYSE', block: 'growth', w: .155, goal: '21%', tags: "Semiconductors, Asia, AI hardware", why: "The physical link in the AI value chain: it makes the chips for Nvidia, Apple and Broadcom. Revenue is on course to grow about 44% in 2026, against the 19% expected in March, and it trades at about 17 times forward earnings.", risk: "A conflict over Taiwan, and tighter US limits on chip sales to China", exit: "Military escalation beyond the usual pattern" },
+    { t: 'RACE', name: "Ferrari", where: 'NYSE', block: 'growth', w: .105, goal: '1%', tags: "Luxury, cyclical consumption, Europe", why: "Luxury with software-like margins: 39.7% EBITDA and orders until 2028. The business is doing what was expected. The price is the problem: at about 39 times earnings it leaves little room, so Ferrari is planned to leave after Netflix's January results.", risk: "A demanding price, China and the electric model" },
+    { t: 'ADBE', name: "Adobe", where: 'Nasdaq', block: 'satellite', w: .05, goal: '5%', tags: "Turnaround, SaaS, AI", why: "A smaller bet on a recovery. Revenue still grows 11%, but the company guides for about 3% in 2027 as AI takes ground. At about 7 times expected earnings the price already assumes a lot of bad news, so a 5% position stays.", risk: "AI really eating into its revenue", exit: "The first quarter in which revenue actually falls" },
+    { t: 'FIG', name: "Figma", where: 'NYSE', block: 'satellite', w: .09, goal: '7%', tags: "SaaS, post-IPO, AI", why: "The collaborative design platform behind many digital products. Revenue grew 43% in the third quarter. It is on watch: net retention has eased from 139% to 131% in two quarters, and the share price has not followed the business.", risk: "AI competition and volatility", exit: "Losing large customers to AI rivals" },
+    { t: 'VEEV', name: "Veeva Systems", where: 'NYSE', block: 'growth', w: .12, goal: '8%', tags: "Health, SaaS", why: "Mission-critical software for the pharmaceutical industry, very hard to replace once it is installed. Revenue is growing 18% with a 45.7% adjusted operating margin, and the company raised its guidance in August and December.", exit: "A key executive leaves" },
+    { t: 'ELF', name: "e.l.f. Beauty", where: 'NYSE', block: 'satellite', w: .055, goal: '8%', tags: "Consumer, cruelty-free", why: "31 quarters of growth in a row. Sales rose 51% in the latest one, or about 35% without Rhode, the brand it acquired. The company expects a much slower second half of its fiscal year, between 7% and 10%.", risk: "Tariffs, the slowdown and the integration of Rhode", exit: "Rhode fails to integrate, or it sells in China with animal testing" },
+    { t: 'NU', name: "Nu Holdings", where: 'NYSE', block: 'satellite', w: .1, goal: '20%', tags: "Digital bank, Latin America", why: "The largest digital bank in Latin America, with 143 million customers. In the third quarter profit rose 39% and return on equity was 32%, at about 14 times earnings. It adds a region and a sector the portfolio did not have.", risk: "Unpaid loans: 7.3% are more than 90 days late and provisions are up 71%. Also Brazilian bank taxes, the currency and its move into the US", exit: "More than 8.5% of loans over 90 days late, or return on equity below 25% two quarters in a row" },
+    // No target weight: only shows while the broker's data still includes it.
+    { t: 'RKLB', name: 'Rocket Lab', where: 'Nasdaq', block: 'satellite', tags: 'Space, deep tech', why: "Sold in full on December 28, 2026. It leaves this list with the next update. The reasons are in the decisions below." },
   ];
   const BLOCKS = { core: 'Defensive core', growth: 'Growth core', satellite: 'Satellite' };
 
@@ -347,14 +397,15 @@
   const get = url => fetch(url, { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null);
   const load = async name => (location.hostname.endsWith('github.io') && await get(RAW + name)) || get('data/' + name);
 
-  function holdings(tr) {
+  function holdings(tr, dec) {
     const real = tr && new Map(tr.allocation.map(a => [a.ticker, a]));
     let list = HOLDINGS.map(h => ({ ...h, ...(real ? { w: real.get(h.t)?.weight, q: real.get(h.t) } : {}) })).filter(h => h.w);
     // A new purchase shows up before its thesis has been written.
     if (real) for (const a of tr.allocation) if (!HOLDINGS.some(h => h.t === a.ticker)) list.push({ t: a.ticker, name: a.name, w: a.weight, q: a, why: 'Thesis coming soon.' });
     list.sort((a, b) => b.w - a.w);
     $('holdings-title').textContent = `${list.length} companies, each with a reason`;
-    if (real) $('holdings-lead').textContent = `Real weights at the close of ${day(tr.as_of)}. Two quarters in a row below estimates trigger a review; losing its competitive edge means selling.`;
+    const pending = real && (dec?.entries || []).filter(e => ['SOLD', 'BOUGHT'].includes(e.type) && e.date > tr.as_of).map(e => e.date).sort().at(-1);
+    if (real) $('holdings-lead').textContent = `Real weights at the close of ${day(tr.as_of)}. Two quarters in a row below estimates trigger a review; losing its competitive edge means selling.${pending ? ` The trades of ${day(pending)} arrive with the next update.` : ''}`;
     const colour = h => (h.block ? `var(--${h.block})` : '#6e6e73');
     $('share').innerHTML = list.map((h, i) => `<button data-i="${i}" style="--w:${h.w};background:${colour(h)}" aria-label="${esc(h.name)}, ${(h.w * 100).toFixed(1)}%">${esc(h.t)}</button>`).join('');
     $('blocks').innerHTML = Object.keys(BLOCKS).filter(b => list.some(h => h.block === b)).map(b => `<span><i style="background:var(--${b})"></i>${b === 'satellite' ? 'Satellites' : BLOCKS[b]}</span>`).join('');
@@ -365,7 +416,7 @@
       <p class="thesis">${esc(h.why)}</p>
       ${h.risk ? `<p class="test"><b>Main risk</b>${esc(h.risk)}</p>` : ''}${h.exit ? `<p class="test"><b>What would end the thesis</b>${esc(h.exit)}</p>` : ''}
       <dl>${h.q ? `<div><dt>Last close</dt><dd>${h.q.price.toFixed(2)} <span class="${tone(h.q.change)}">${pct(h.q.change)}</span></dd></div>` : ''}
-      ${h.goal ? `<div><dt>Upside, March</dt><dd>${h.goal}</dd></div><div><dt>Beta</dt><dd>${h.beta}</dd></div>` : ''}</dl>
+      ${h.goal ? `<div><dt>Yearly return, own estimate</dt><dd>~${h.goal}</dd></div>` : ''}</dl>
       ${h.tags ? `<p class="tags">${h.tags}</p>` : ''}</article>`).join('');
     // Hide tickers that do not fit in their segment.
     const fit = () => $('share').querySelectorAll('button').forEach(b => { b.style.fontSize = ''; if (b.scrollWidth > b.clientWidth || b.clientWidth < 34) b.style.fontSize = '0'; });
@@ -547,7 +598,7 @@
   addEventListener('resize', () => { heroTop(); queue(); arrows(); });
 
   Promise.all([load('track_record.json'), load('decisions.json')]).then(([tr, dec]) => {
-    holdings(tr); decisions(dec); if (tr) record(tr);
+    holdings(tr, dec); decisions(dec); if (tr) record(tr);
     heroTop(); arrows(); watch(); onScroll();
   });
 }

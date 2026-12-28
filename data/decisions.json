@@ -57,6 +57,27 @@
       "title": "Higher monthly contributions to the stock-picking sleeve",
       "detail": "Proposed on this date.",
       "confirm": "Whether Mario went ahead."
+    },
+    {
+      "date": "2026-12-28",
+      "status": "confirmed",
+      "type": "SOLD",
+      "title": "Rocket Lab sold in full",
+      "detail": "Its Neutron rocket slipped to 2027, and a significant delay was the exit signal set from the start. A large missile-defence contract also conflicts with the ethical filter, and new shares have diluted the position."
+    },
+    {
+      "date": "2026-12-28",
+      "status": "confirmed",
+      "type": "BOUGHT",
+      "title": "Nu Holdings enters at 10%",
+      "detail": "A profitable digital bank with 143 million customers, in a region and a sector the portfolio did not have. The main thing to watch is unpaid loans."
+    },
+    {
+      "date": "2026-12-28",
+      "status": "confirmed",
+      "type": "REBALANCE",
+      "title": "Adobe cut to 5%",
+      "detail": "The company guides for about 3% growth in 2027. Revenue has not fallen, so the exit signal is not active and a smaller position stays."
     }
   ]
 }
