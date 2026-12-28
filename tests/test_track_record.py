@@ -168,3 +168,14 @@ def test_sharpe_and_volatility():
     r = px.pct_change().dropna()
     assert out["volatility"] == pytest.approx(r.std() * 252 ** 0.5, abs=1e-3)
     assert out["sharpe"] == pytest.approx(r.mean() * 252 / (r.std() * 252 ** 0.5), abs=0.01)
+
+
+def test_dividend_paid_in_shares_adds_them_at_no_cost():
+    # 10 shares, one more for free, then everything is sold: a 10% gain and nothing left.
+    px = {"AAA": pd.Series(100.0, index=DAYS), "BBB": pd.Series(100.0, index=DAYS)}
+    aaa = [order(DAYS[0].date(), "AAA_US_EQ", "BUY", 10, 1000.0),
+           order(DAYS[20].date(), "AAA_US_EQ", "BUY", 1, 0.0, ftype="SCRIP_STOCK_DIVIDENDS"),
+           order(DAYS[40].date(), "AAA_US_EQ", "SELL", 11, 1100.0)]
+    out = run(aaa, px, positions=[])
+    assert out["summary"]["portfolio_return"] == pytest.approx(0.10, abs=1e-5)
+    assert out["summary"]["trades"] == 2 and out["summary"]["positions"] == 0

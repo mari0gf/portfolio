@@ -62,6 +62,10 @@ T212_EXCHANGE_TO_YAHOO = {
 ETF_NAME_HINTS = ("ETF", "UCITS", "ISHARES", "VANGUARD", "SPDR", "XTRACKERS", "AMUNDI", "INVESCO",
                   "S&P 500")
 
+# Corporate actions that add shares of the same company, usually for free.
+SHARE_DIVIDENDS = {"SCRIP_STOCK_DIVIDENDS", "STOCK_DIVIDENDS", "STOCK_DISTRIBUTION",
+                   "CUSTOM_STOCK_DISTRIBUTION"}
+
 US_CLOSE_UTC = (21, 15)   # after the US close (20:00 or 21:00 UTC, depending on DST)
 TRADING_DAYS = 252
 MIN_DAYS_FOR_RISK = 60    # volatility and Sharpe need at least this many daily returns
@@ -245,7 +249,7 @@ def parse_trades(orders: List[dict], cfg: dict, warnings: List[str],
         name = instrument.get("name", ticker)
         if is_excluded(ticker, name, cfg, etfs):
             continue
-        if ftype != "TRADE":
+        if ftype != "TRADE" and ftype not in SHARE_DIVIDENDS:
             # Splits are handled through split-adjusted prices; other corporate
             # actions are rare and must be checked by hand.
             if ftype != "STOCK_SPLIT":
@@ -256,6 +260,8 @@ def parse_trades(orders: List[dict], cfg: dict, warnings: List[str],
             continue
         wallet = fill.get("walletImpact") or {}
         eur = wallet.get("netValue")
+        if eur is None and ftype in SHARE_DIVIDENDS:
+            eur = 0.0
         if eur is None:
             raise SystemExit(f"Order {order.get('id')} has no walletImpact; cannot value it in EUR.")
         if wallet.get("currency", "EUR") != "EUR":
@@ -591,7 +597,7 @@ def build(
             "months_ahead": sum(m["portfolio"] > m["benchmark"] for m in monthly),
             "months": len(monthly),
             "positions": len(allocation),
-            "trades": len(trades),
+            "trades": sum(t.eur_value > 0 for t in trades),
             "days": int(days),
         },
         "allocation": allocation,
