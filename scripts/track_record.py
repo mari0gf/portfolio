@@ -512,6 +512,12 @@ def build(
     b = on_calendar(bench)
     bench_idx = 100 * b / b.iloc[0]
 
+    # A second index for context only; every comparison is made against the benchmark.
+    context_idx = None
+    if cfg.get("context"):
+        c = on_calendar(prices(cfg["context"]["yahoo"], start.date()))
+        context_idx = 100 * c / c.iloc[0]
+
     # ---- metrics ----
     days = (calendar[-1] - calendar[0]).days
     port_cum = port_idx.iloc[-1] / 100 - 1
@@ -546,6 +552,9 @@ def build(
     monthly_p = port_idx.resample("ME").last()
     monthly_b = bench_idx.resample("ME").last()
     first_p = pd.Series([100.0], index=[calendar[0] - pd.Timedelta(days=1)])
+    monthly_c = None
+    if context_idx is not None:
+        monthly_c = pd.concat([first_p, context_idx.resample("ME").last()]).pct_change().dropna()
     monthly_p = pd.concat([first_p, monthly_p]).pct_change().dropna()
     monthly_b = pd.concat([first_p, monthly_b]).pct_change().dropna()
     monthly = [
@@ -553,6 +562,7 @@ def build(
             "month": idx.strftime("%Y-%m"),
             "portfolio": round(float(monthly_p[idx]), 5),
             "benchmark": round(float(monthly_b[idx]), 5),
+            **({} if monthly_c is None else {"context": round(float(monthly_c[idx]), 5)}),
         }
         for idx in monthly_p.index
     ]
@@ -579,6 +589,19 @@ def build(
         {"date": d.strftime("%Y-%m-%d"), "portfolio": round(float(p), 2), "benchmark": round(float(bm), 2)}
         for d, p, bm in zip(calendar, port_idx, bench_idx)
     ]
+    context = None
+    if context_idx is not None:
+        for point, level_c in zip(series, context_idx):
+            point["context"] = round(float(level_c), 2)
+        context_vol, context_sharpe = risk(context_idx.pct_change().fillna(0.0))
+        context = {
+            "name": cfg["context"]["name"],
+            "short": cfg["context"]["short"],
+            "return": round(float(context_idx.iloc[-1] / 100 - 1), 5),
+            "max_drawdown": round(max_drawdown(context_idx), 5),
+            "volatility": context_vol,
+            "sharpe": context_sharpe,
+        }
 
     payload = {
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -588,6 +611,7 @@ def build(
         "method": "Daily time-weighted return in EUR, net of fees, dividends included; "
                   "contributions do not affect the return.",
         "benchmark": cfg["benchmark"]["name"],
+        "context": context,
         "summary": {
             "portfolio_return": round(float(port_cum), 5),
             "benchmark_return": round(float(bench_cum), 5),
@@ -620,7 +644,7 @@ def build(
 def check_prices(cfg: dict) -> None:
     """Confirm the price source answers for the benchmark, the FX rate and the listed tickers."""
     since = last_complete_day(datetime.now(timezone.utc)) - timedelta(days=30)
-    for sym in [cfg["benchmark"]["yahoo"], "EURUSD=X", *cfg.get("check_tickers", [])]:
+    for sym in [cfg["benchmark"]["yahoo"], *([cfg["context"]["yahoo"]] if cfg.get("context") else []), "EURUSD=X", *cfg.get("check_tickers", [])]:
         s = yahoo_prices(sym, since)
         print(f"{sym}: {len(s)} closes, last {s.index[-1].date()} at {s.iloc[-1]:.2f}")
 
