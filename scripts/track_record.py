@@ -199,7 +199,7 @@ def to_yahoo(t212_ticker: str, overrides: Dict[str, str]) -> str:
     if t212_ticker in overrides:
         return overrides[t212_ticker]
     base = t212_ticker
-    if base.endswith("_US_EQ"):
+    if base.endswith(("_US_EQ", "_EQ_US")):   # the API uses both orders
         return base[: -len("_US_EQ")].replace("_", "-")   # BRK_B -> BRK-B
     if base.endswith("_EQ"):
         core = base[: -len("_EQ")]
@@ -364,6 +364,15 @@ def build(
 
     tickers = sorted({t.ticker for t in trades})
     meta = {t.ticker: (t.name, t.currency) for t in trades}
+
+    unmapped = []
+    for tk in tickers:
+        try:
+            to_yahoo(tk, overrides)
+        except SystemExit:
+            unmapped.append(tk)
+    if unmapped:   # name them all at once, instead of failing one run at a time
+        raise SystemExit("Add these to yahoo_map in data/track_record_config.json: " + ", ".join(unmapped))
 
     # FX: Yahoo "EURUSD=X" = USD per 1 EUR, so EUR value = local / rate.
     currencies = sorted({meta[t][1] for t in tickers} - {"EUR"})

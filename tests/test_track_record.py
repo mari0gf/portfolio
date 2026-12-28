@@ -83,6 +83,7 @@ def test_etf_excluded_and_dividends_count():
 
 def test_ticker_mapping():
     assert tr.to_yahoo("MSFT_US_EQ", {}) == "MSFT"
+    assert tr.to_yahoo("ELF_EQ_US", {}) == "ELF"
     assert tr.to_yahoo("FERe_EQ", {}) == "FER.MC"
     assert tr.to_yahoo("XYZ_EQ", {"XYZ_EQ": "XYZ.PA"}) == "XYZ.PA"
     with pytest.raises(SystemExit):
