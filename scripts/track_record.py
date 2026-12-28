@@ -610,6 +610,15 @@ def main() -> None:
     s = result.payload["summary"]
     print(f"Track record updated to {result.payload['as_of']}: "
           f"portfolio {s['portfolio_return']:+.2%} vs benchmark {s['benchmark_return']:+.2%}")
+    # Tickers only: this log is public.
+    measured = {c["ticker"] for c in result.payload["contribution"]}
+    seen = {(o.get("order") or {}).get("ticker") for o in dump["orders"] if o.get("fill")} - {None}
+    etfs = None if dump.get("etfs") is None else set(dump["etfs"])
+    names = {(o["order"].get("ticker")): (o["order"].get("instrument") or {}).get("name", "")
+             for o in dump["orders"] if o.get("order")}
+    left_out = sorted(t for t in seen if is_excluded(t, names.get(t, ""), cfg, etfs))
+    print("Measured:", ", ".join(sorted(measured)))
+    print("Left out:", ", ".join(left_out) or "nothing")
     print(f"Sanity check: trades are worth {result.cost_ratio:.4f}x their cost at that day's close (median).")
     for w in result.warnings:
         print("WARNING:", w, file=sys.stderr)
