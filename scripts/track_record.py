@@ -463,6 +463,12 @@ def build(
         trades, lambda t: t.quantity * factor(t) * float(unit_eur[t.ticker][t.day]))
     if dump.get("positions") is not None:
         reconcile(all_trades, dump["positions"], cfg, etfs, factor, dump["orders"])
+        broker = sum(float((p.get("walletImpact") or {}).get("currentValue") or 0)
+                     for p in dump["positions"]
+                     if not is_excluded((p.get("instrument") or {}).get("ticker"),
+                                        (p.get("instrument") or {}).get("name", ""), cfg, etfs))
+        if broker:   # last close against live prices, so a few percent apart is normal
+            print(f"Rebuilt value is {value.iloc[-1].sum() / broker:.2%} of what Trading 212 shows now.")
 
     total = value.sum(axis=1)
 
@@ -562,7 +568,9 @@ def build(
 
     contributions = [
         {"ticker": to_yahoo(tk, overrides).split(".")[0], "name": meta[tk][0],
-         "contribution": round(float(contribution[tk]), 5), "held": bool(latest[tk] > 0)}
+         "contribution": round(float(contribution[tk]), 5), "held": bool(latest[tk] > 0),
+         "first": min(t.day for t in trades if t.ticker == tk).strftime("%Y-%m-%d"),
+         "last": max(t.day for t in trades if t.ticker == tk).strftime("%Y-%m-%d")}
         for tk in tickers
     ]
     contributions.sort(key=lambda c: c["contribution"], reverse=True)
@@ -639,7 +647,8 @@ def main() -> None:
         if args.save_dump:
             Path(args.save_dump).write_text(json.dumps(dump))
 
-    first_live_run = not cfg.get("live_since") and not args.offline
+    # The live record starts with the first run on the published branch, not with a trial.
+    first_live_run = not cfg.get("live_since") and os.environ.get("GITHUB_REF_NAME") == "main"
     if first_live_run:
         cfg["live_since"] = last_complete_day(datetime.now(timezone.utc)).isoformat()
 
