@@ -1,0 +1,1216 @@
+{
+  "generated_at": "2026-12-28T18:56:29Z",
+  "as_of": "2026-12-23",
+  "inception": "2026-03-17",
+  "live_since": "2026-12-27",
+  "method": "Daily time-weighted return in EUR, net of fees, dividends included; contributions do not affect the return.",
+  "benchmark": "MSCI World (iShares Core MSCI World UCITS ETF Acc, EUR)",
+  "summary": {
+    "portfolio_return": 0.12567,
+    "benchmark_return": 0.1672,
+    "excess_return": -0.04153,
+    "portfolio_annualised": null,
+    "benchmark_annualised": null,
+    "volatility": 0.2529,
+    "benchmark_volatility": 0.1384,
+    "sharpe": 0.64,
+    "benchmark_sharpe": 1.35,
+    "risk_free": 0.02,
+    "max_drawdown": -0.1272,
+    "benchmark_max_drawdown": -0.07569,
+    "beta": 1.47,
+    "months_ahead": 4,
+    "months": 10,
+    "positions": 9,
+    "trades": 78,
+    "days": 281
+  },
+  "allocation": [
+    {
+      "ticker": "V",
+      "name": "Visa",
+      "weight": 0.1734,
+      "price": 447.41,
+      "change": 0.0151
+    },
+    {
+      "ticker": "MSFT",
+      "name": "Microsoft",
+      "weight": 0.1489,
+      "price": 466.63,
+      "change": 0.014
+    },
+    {
+      "ticker": "TSM",
+      "name": "Taiwan Semiconductor Manufacturing",
+      "weight": 0.1425,
+      "price": 348.11,
+      "change": -0.005
+    },
+    {
+      "ticker": "VEEV",
+      "name": "Veeva Systems",
+      "weight": 0.1187,
+      "price": 274.38,
+      "change": 0.0077
+    },
+    {
+      "ticker": "RACE",
+      "name": "Ferrari",
+      "weight": 0.1046,
+      "price": 416.49,
+      "change": 0.0075
+    },
+    {
+      "ticker": "RKLB",
+      "name": "Rocket Lab",
+      "weight": 0.0922,
+      "price": 56.44,
+      "change": -0.0166
+    },
+    {
+      "ticker": "FIG",
+      "name": "Figma",
+      "weight": 0.0879,
+      "price": 14.13,
+      "change": 0.0014
+    },
+    {
+      "ticker": "ADBE",
+      "name": "Adobe",
+      "weight": 0.0756,
+      "price": 209.3,
+      "change": 0.0207
+    },
+    {
+      "ticker": "ELF",
+      "name": "elf Beauty",
+      "weight": 0.0562,
+      "price": 96.14,
+      "change": -0.0115
+    }
+  ],
+  "contribution": [
+    {
+      "ticker": "V",
+      "name": "Visa",
+      "contribution": 0.07733,
+      "held": true
+    },
+    {
+      "ticker": "MSFT",
+      "name": "Microsoft",
+      "contribution": 0.05359,
+      "held": true
+    },
+    {
+      "ticker": "VEEV",
+      "name": "Veeva Systems",
+      "contribution": 0.04647,
+      "held": true
+    },
+    {
+      "ticker": "RACE",
+      "name": "Ferrari",
+      "contribution": 0.0274,
+      "held": true
+    },
+    {
+      "ticker": "ELF",
+      "name": "elf Beauty",
+      "contribution": 0.01631,
+      "held": true
+    },
+    {
+      "ticker": "SBUX",
+      "name": "Starbucks",
+      "contribution": 0.00147,
+      "held": false
+    },
+    {
+      "ticker": "FER",
+      "name": "Ferrovial",
+      "contribution": 0.00113,
+      "held": false
+    },
+    {
+      "ticker": "O",
+      "name": "Realty Income",
+      "contribution": -0.0004,
+      "held": false
+    },
+    {
+      "ticker": "TSM",
+      "name": "Taiwan Semiconductor Manufacturing",
+      "contribution": -0.00586,
+      "held": true
+    },
+    {
+      "ticker": "ADBE",
+      "name": "Adobe",
+      "contribution": -0.01367,
+      "held": true
+    },
+    {
+      "ticker": "RKLB",
+      "name": "Rocket Lab",
+      "contribution": -0.01689,
+      "held": true
+    },
+    {
+      "ticker": "FIG",
+      "name": "Figma",
+      "contribution": -0.06123,
+      "held": true
+    }
+  ],
+  "monthly": [
+    {
+      "month": "2026-03",
+      "portfolio": -0.07658,
+      "benchmark": -0.039
+    },
+    {
+      "month": "2026-04",
+      "portfolio": 0.01075,
+      "benchmark": 0.08311
+    },
+    {
+      "month": "2026-05",
+      "portfolio": 0.09118,
+      "benchmark": 0.05456
+    },
+    {
+      "month": "2026-06",
+      "portfolio": -0.03036,
+      "benchmark": 0.01309
+    },
+    {
+      "month": "2026-07",
+      "portfolio": 0.08094,
+      "benchmark": -0.00596
+    },
+    {
+      "month": "2026-08",
+      "portfolio": 0.10083,
+      "benchmark": 0.01991
+    },
+    {
+      "month": "2026-09",
+      "portfolio": -0.01565,
+      "benchmark": 0.0187
+    },
+    {
+      "month": "2026-10",
+      "portfolio": 0.02811,
+      "benchmark": 0.00426
+    },
+    {
+      "month": "2026-11",
+      "portfolio": -0.04112,
+      "benchmark": -0.0076
+    },
+    {
+      "month": "2026-12",
+      "portfolio": -0.01284,
+      "benchmark": 0.01974
+    }
+  ],
+  "series": [
+    {
+      "date": "2026-03-17",
+      "portfolio": 100.12,
+      "benchmark": 100.0
+    },
+    {
+      "date": "2026-03-18",
+      "portfolio": 96.15,
+      "benchmark": 99.36
+    },
+    {
+      "date": "2026-03-19",
+      "portfolio": 96.48,
+      "benchmark": 97.7
+    },
+    {
+      "date": "2026-03-20",
+      "portfolio": 94.24,
+      "benchmark": 96.7
+    },
+    {
+      "date": "2026-03-23",
+      "portfolio": 95.12,
+      "benchmark": 97.08
+    },
+    {
+      "date": "2026-03-24",
+      "portfolio": 92.09,
+      "benchmark": 97.05
+    },
+    {
+      "date": "2026-03-25",
+      "portfolio": 92.66,
+      "benchmark": 97.99
+    },
+    {
+      "date": "2026-03-26",
+      "portfolio": 92.22,
+      "benchmark": 96.96
+    },
+    {
+      "date": "2026-03-27",
+      "portfolio": 88.93,
+      "benchmark": 95.58
+    },
+    {
+      "date": "2026-03-30",
+      "portfolio": 89.67,
+      "benchmark": 96.23
+    },
+    {
+      "date": "2026-03-31",
+      "portfolio": 92.34,
+      "benchmark": 96.1
+    },
+    {
+      "date": "2026-04-01",
+      "portfolio": 91.69,
+      "benchmark": 98.15
+    },
+    {
+      "date": "2026-04-02",
+      "portfolio": 92.08,
+      "benchmark": 98.17
+    },
+    {
+      "date": "2026-04-06",
+      "portfolio": 92.92,
+      "benchmark": 98.17
+    },
+    {
+      "date": "2026-04-07",
+      "portfolio": 91.61,
+      "benchmark": 97.59
+    },
+    {
+      "date": "2026-04-08",
+      "portfolio": 91.48,
+      "benchmark": 100.04
+    },
+    {
+      "date": "2026-04-09",
+      "portfolio": 90.37,
+      "benchmark": 100.22
+    },
+    {
+      "date": "2026-04-10",
+      "portfolio": 89.36,
+      "benchmark": 100.45
+    },
+    {
+      "date": "2026-04-13",
+      "portfolio": 92.02,
+      "benchmark": 100.45
+    },
+    {
+      "date": "2026-04-14",
+      "portfolio": 92.19,
+      "benchmark": 101.57
+    },
+    {
+      "date": "2026-04-15",
+      "portfolio": 94.48,
+      "benchmark": 101.95
+    },
+    {
+      "date": "2026-04-16",
+      "portfolio": 95.35,
+      "benchmark": 102.56
+    },
+    {
+      "date": "2026-04-17",
+      "portfolio": 95.49,
+      "benchmark": 103.79
+    },
+    {
+      "date": "2026-04-20",
+      "portfolio": 96.4,
+      "benchmark": 103.34
+    },
+    {
+      "date": "2026-04-21",
+      "portfolio": 94.95,
+      "benchmark": 103.21
+    },
+    {
+      "date": "2026-04-22",
+      "portfolio": 96.2,
+      "benchmark": 103.67
+    },
+    {
+      "date": "2026-04-23",
+      "portfolio": 93.24,
+      "benchmark": 104.02
+    },
+    {
+      "date": "2026-04-24",
+      "portfolio": 94.04,
+      "benchmark": 103.81
+    },
+    {
+      "date": "2026-04-27",
+      "portfolio": 93.21,
+      "benchmark": 103.73
+    },
+    {
+      "date": "2026-04-28",
+      "portfolio": 92.65,
+      "benchmark": 103.39
+    },
+    {
+      "date": "2026-04-29",
+      "portfolio": 93.16,
+      "benchmark": 103.47
+    },
+    {
+      "date": "2026-04-30",
+      "portfolio": 93.33,
+      "benchmark": 104.09
+    },
+    {
+      "date": "2026-05-04",
+      "portfolio": 94.65,
+      "benchmark": 104.41
+    },
+    {
+      "date": "2026-05-05",
+      "portfolio": 93.85,
+      "benchmark": 105.16
+    },
+    {
+      "date": "2026-05-06",
+      "portfolio": 94.77,
+      "benchmark": 106.34
+    },
+    {
+      "date": "2026-05-07",
+      "portfolio": 95.29,
+      "benchmark": 106.36
+    },
+    {
+      "date": "2026-05-08",
+      "portfolio": 95.67,
+      "benchmark": 106.32
+    },
+    {
+      "date": "2026-05-11",
+      "portfolio": 94.29,
+      "benchmark": 106.66
+    },
+    {
+      "date": "2026-05-12",
+      "portfolio": 93.29,
+      "benchmark": 105.97
+    },
+    {
+      "date": "2026-05-13",
+      "portfolio": 92.93,
+      "benchmark": 107.1
+    },
+    {
+      "date": "2026-05-14",
+      "portfolio": 94.96,
+      "benchmark": 108.5
+    },
+    {
+      "date": "2026-05-15",
+      "portfolio": 96.69,
+      "benchmark": 107.67
+    },
+    {
+      "date": "2026-05-18",
+      "portfolio": 98.34,
+      "benchmark": 107.09
+    },
+    {
+      "date": "2026-05-19",
+      "portfolio": 96.73,
+      "benchmark": 106.98
+    },
+    {
+      "date": "2026-05-20",
+      "portfolio": 97.95,
+      "benchmark": 107.93
+    },
+    {
+      "date": "2026-05-21",
+      "portfolio": 96.97,
+      "benchmark": 108.08
+    },
+    {
+      "date": "2026-05-22",
+      "portfolio": 97.64,
+      "benchmark": 109.26
+    },
+    {
+      "date": "2026-05-25",
+      "portfolio": 97.6,
+      "benchmark": 109.84
+    },
+    {
+      "date": "2026-05-26",
+      "portfolio": 97.04,
+      "benchmark": 109.49
+    },
+    {
+      "date": "2026-05-27",
+      "portfolio": 97.52,
+      "benchmark": 109.23
+    },
+    {
+      "date": "2026-05-28",
+      "portfolio": 99.49,
+      "benchmark": 109.55
+    },
+    {
+      "date": "2026-05-29",
+      "portfolio": 101.85,
+      "benchmark": 109.77
+    },
+    {
+      "date": "2026-06-01",
+      "portfolio": 103.77,
+      "benchmark": 110.08
+    },
+    {
+      "date": "2026-06-02",
+      "portfolio": 101.32,
+      "benchmark": 110.55
+    },
+    {
+      "date": "2026-06-03",
+      "portfolio": 98.69,
+      "benchmark": 110.18
+    },
+    {
+      "date": "2026-06-04",
+      "portfolio": 99.65,
+      "benchmark": 110.2
+    },
+    {
+      "date": "2026-06-05",
+      "portfolio": 97.09,
+      "benchmark": 109.69
+    },
+    {
+      "date": "2026-06-08",
+      "portfolio": 97.28,
+      "benchmark": 109.05
+    },
+    {
+      "date": "2026-06-09",
+      "portfolio": 96.75,
+      "benchmark": 107.55
+    },
+    {
+      "date": "2026-06-10",
+      "portfolio": 94.96,
+      "benchmark": 107.34
+    },
+    {
+      "date": "2026-06-11",
+      "portfolio": 95.01,
+      "benchmark": 107.51
+    },
+    {
+      "date": "2026-06-12",
+      "portfolio": 93.65,
+      "benchmark": 109.3
+    },
+    {
+      "date": "2026-06-15",
+      "portfolio": 95.61,
+      "benchmark": 110.52
+    },
+    {
+      "date": "2026-06-16",
+      "portfolio": 95.29,
+      "benchmark": 110.39
+    },
+    {
+      "date": "2026-06-17",
+      "portfolio": 93.37,
+      "benchmark": 110.47
+    },
+    {
+      "date": "2026-06-18",
+      "portfolio": 95.25,
+      "benchmark": 110.85
+    },
+    {
+      "date": "2026-06-19",
+      "portfolio": 95.6,
+      "benchmark": 111.0
+    },
+    {
+      "date": "2026-06-22",
+      "portfolio": 94.59,
+      "benchmark": 111.22
+    },
+    {
+      "date": "2026-06-23",
+      "portfolio": 94.52,
+      "benchmark": 110.26
+    },
+    {
+      "date": "2026-06-24",
+      "portfolio": 94.53,
+      "benchmark": 110.98
+    },
+    {
+      "date": "2026-06-25",
+      "portfolio": 92.78,
+      "benchmark": 110.37
+    },
+    {
+      "date": "2026-06-26",
+      "portfolio": 96.26,
+      "benchmark": 110.06
+    },
+    {
+      "date": "2026-06-29",
+      "portfolio": 97.82,
+      "benchmark": 110.18
+    },
+    {
+      "date": "2026-06-30",
+      "portfolio": 98.75,
+      "benchmark": 111.2
+    },
+    {
+      "date": "2026-07-01",
+      "portfolio": 100.11,
+      "benchmark": 111.95
+    },
+    {
+      "date": "2026-07-02",
+      "portfolio": 102.48,
+      "benchmark": 111.44
+    },
+    {
+      "date": "2026-07-03",
+      "portfolio": 102.16,
+      "benchmark": 111.85
+    },
+    {
+      "date": "2026-07-06",
+      "portfolio": 101.55,
+      "benchmark": 112.37
+    },
+    {
+      "date": "2026-07-07",
+      "portfolio": 100.88,
+      "benchmark": 111.53
+    },
+    {
+      "date": "2026-07-08",
+      "portfolio": 99.87,
+      "benchmark": 110.73
+    },
+    {
+      "date": "2026-07-09",
+      "portfolio": 100.29,
+      "benchmark": 111.8
+    },
+    {
+      "date": "2026-07-10",
+      "portfolio": 99.94,
+      "benchmark": 112.19
+    },
+    {
+      "date": "2026-07-13",
+      "portfolio": 101.56,
+      "benchmark": 112.33
+    },
+    {
+      "date": "2026-07-14",
+      "portfolio": 100.54,
+      "benchmark": 112.11
+    },
+    {
+      "date": "2026-07-15",
+      "portfolio": 101.02,
+      "benchmark": 112.33
+    },
+    {
+      "date": "2026-07-16",
+      "portfolio": 101.55,
+      "benchmark": 112.29
+    },
+    {
+      "date": "2026-07-17",
+      "portfolio": 100.65,
+      "benchmark": 111.06
+    },
+    {
+      "date": "2026-07-20",
+      "portfolio": 101.8,
+      "benchmark": 111.38
+    },
+    {
+      "date": "2026-07-21",
+      "portfolio": 100.8,
+      "benchmark": 111.82
+    },
+    {
+      "date": "2026-07-22",
+      "portfolio": 99.6,
+      "benchmark": 112.06
+    },
+    {
+      "date": "2026-07-23",
+      "portfolio": 97.23,
+      "benchmark": 110.68
+    },
+    {
+      "date": "2026-07-24",
+      "portfolio": 98.45,
+      "benchmark": 111.45
+    },
+    {
+      "date": "2026-07-27",
+      "portfolio": 101.37,
+      "benchmark": 110.91
+    },
+    {
+      "date": "2026-07-28",
+      "portfolio": 103.11,
+      "benchmark": 111.35
+    },
+    {
+      "date": "2026-07-29",
+      "portfolio": 102.93,
+      "benchmark": 110.6
+    },
+    {
+      "date": "2026-07-30",
+      "portfolio": 106.03,
+      "benchmark": 109.97
+    },
+    {
+      "date": "2026-07-31",
+      "portfolio": 106.75,
+      "benchmark": 110.54
+    },
+    {
+      "date": "2026-08-03",
+      "portfolio": 108.66,
+      "benchmark": 112.22
+    },
+    {
+      "date": "2026-08-04",
+      "portfolio": 111.64,
+      "benchmark": 113.65
+    },
+    {
+      "date": "2026-08-05",
+      "portfolio": 111.45,
+      "benchmark": 114.05
+    },
+    {
+      "date": "2026-08-06",
+      "portfolio": 111.4,
+      "benchmark": 113.97
+    },
+    {
+      "date": "2026-08-07",
+      "portfolio": 112.79,
+      "benchmark": 114.42
+    },
+    {
+      "date": "2026-08-10",
+      "portfolio": 113.46,
+      "benchmark": 114.51
+    },
+    {
+      "date": "2026-08-11",
+      "portfolio": 113.46,
+      "benchmark": 114.47
+    },
+    {
+      "date": "2026-08-12",
+      "portfolio": 112.72,
+      "benchmark": 114.55
+    },
+    {
+      "date": "2026-08-13",
+      "portfolio": 115.5,
+      "benchmark": 115.08
+    },
+    {
+      "date": "2026-08-14",
+      "portfolio": 114.09,
+      "benchmark": 114.61
+    },
+    {
+      "date": "2026-08-17",
+      "portfolio": 112.8,
+      "benchmark": 114.46
+    },
+    {
+      "date": "2026-08-18",
+      "portfolio": 112.69,
+      "benchmark": 113.33
+    },
+    {
+      "date": "2026-08-19",
+      "portfolio": 114.32,
+      "benchmark": 112.93
+    },
+    {
+      "date": "2026-08-20",
+      "portfolio": 113.27,
+      "benchmark": 112.19
+    },
+    {
+      "date": "2026-08-21",
+      "portfolio": 113.84,
+      "benchmark": 112.51
+    },
+    {
+      "date": "2026-08-24",
+      "portfolio": 113.77,
+      "benchmark": 112.26
+    },
+    {
+      "date": "2026-08-25",
+      "portfolio": 113.9,
+      "benchmark": 112.54
+    },
+    {
+      "date": "2026-08-26",
+      "portfolio": 113.5,
+      "benchmark": 112.66
+    },
+    {
+      "date": "2026-08-27",
+      "portfolio": 118.49,
+      "benchmark": 113.06
+    },
+    {
+      "date": "2026-08-28",
+      "portfolio": 117.0,
+      "benchmark": 114.03
+    },
+    {
+      "date": "2026-08-31",
+      "portfolio": 117.51,
+      "benchmark": 112.74
+    },
+    {
+      "date": "2026-09-01",
+      "portfolio": 115.19,
+      "benchmark": 112.58
+    },
+    {
+      "date": "2026-09-02",
+      "portfolio": 115.06,
+      "benchmark": 112.78
+    },
+    {
+      "date": "2026-09-03",
+      "portfolio": 116.07,
+      "benchmark": 113.71
+    },
+    {
+      "date": "2026-09-04",
+      "portfolio": 114.08,
+      "benchmark": 113.35
+    },
+    {
+      "date": "2026-09-07",
+      "portfolio": 114.22,
+      "benchmark": 113.24
+    },
+    {
+      "date": "2026-09-08",
+      "portfolio": 112.27,
+      "benchmark": 113.08
+    },
+    {
+      "date": "2026-09-09",
+      "portfolio": 110.56,
+      "benchmark": 112.08
+    },
+    {
+      "date": "2026-09-10",
+      "portfolio": 109.83,
+      "benchmark": 111.57
+    },
+    {
+      "date": "2026-09-11",
+      "portfolio": 111.58,
+      "benchmark": 112.62
+    },
+    {
+      "date": "2026-09-14",
+      "portfolio": 112.42,
+      "benchmark": 112.41
+    },
+    {
+      "date": "2026-09-15",
+      "portfolio": 112.19,
+      "benchmark": 111.88
+    },
+    {
+      "date": "2026-09-16",
+      "portfolio": 111.32,
+      "benchmark": 112.44
+    },
+    {
+      "date": "2026-09-17",
+      "portfolio": 113.47,
+      "benchmark": 113.3
+    },
+    {
+      "date": "2026-09-18",
+      "portfolio": 112.31,
+      "benchmark": 112.98
+    },
+    {
+      "date": "2026-09-21",
+      "portfolio": 114.09,
+      "benchmark": 114.35
+    },
+    {
+      "date": "2026-09-22",
+      "portfolio": 113.9,
+      "benchmark": 115.05
+    },
+    {
+      "date": "2026-09-23",
+      "portfolio": 114.14,
+      "benchmark": 114.83
+    },
+    {
+      "date": "2026-09-24",
+      "portfolio": 115.6,
+      "benchmark": 114.15
+    },
+    {
+      "date": "2026-09-25",
+      "portfolio": 116.16,
+      "benchmark": 114.63
+    },
+    {
+      "date": "2026-09-28",
+      "portfolio": 115.04,
+      "benchmark": 114.34
+    },
+    {
+      "date": "2026-09-29",
+      "portfolio": 115.13,
+      "benchmark": 114.47
+    },
+    {
+      "date": "2026-09-30",
+      "portfolio": 115.67,
+      "benchmark": 114.85
+    },
+    {
+      "date": "2026-10-01",
+      "portfolio": 116.26,
+      "benchmark": 114.56
+    },
+    {
+      "date": "2026-10-02",
+      "portfolio": 117.73,
+      "benchmark": 115.66
+    },
+    {
+      "date": "2026-10-05",
+      "portfolio": 119.48,
+      "benchmark": 116.68
+    },
+    {
+      "date": "2026-10-06",
+      "portfolio": 120.19,
+      "benchmark": 117.25
+    },
+    {
+      "date": "2026-10-07",
+      "portfolio": 118.76,
+      "benchmark": 116.94
+    },
+    {
+      "date": "2026-10-08",
+      "portfolio": 119.15,
+      "benchmark": 116.48
+    },
+    {
+      "date": "2026-10-09",
+      "portfolio": 120.59,
+      "benchmark": 117.08
+    },
+    {
+      "date": "2026-10-12",
+      "portfolio": 119.93,
+      "benchmark": 117.62
+    },
+    {
+      "date": "2026-10-13",
+      "portfolio": 120.72,
+      "benchmark": 117.16
+    },
+    {
+      "date": "2026-10-14",
+      "portfolio": 117.95,
+      "benchmark": 117.21
+    },
+    {
+      "date": "2026-10-15",
+      "portfolio": 120.57,
+      "benchmark": 116.32
+    },
+    {
+      "date": "2026-10-16",
+      "portfolio": 117.79,
+      "benchmark": 116.1
+    },
+    {
+      "date": "2026-10-19",
+      "portfolio": 118.56,
+      "benchmark": 116.26
+    },
+    {
+      "date": "2026-10-20",
+      "portfolio": 120.18,
+      "benchmark": 116.0
+    },
+    {
+      "date": "2026-10-21",
+      "portfolio": 120.88,
+      "benchmark": 116.71
+    },
+    {
+      "date": "2026-10-22",
+      "portfolio": 120.8,
+      "benchmark": 115.56
+    },
+    {
+      "date": "2026-10-23",
+      "portfolio": 121.1,
+      "benchmark": 115.47
+    },
+    {
+      "date": "2026-10-26",
+      "portfolio": 120.58,
+      "benchmark": 116.04
+    },
+    {
+      "date": "2026-10-27",
+      "portfolio": 121.15,
+      "benchmark": 117.04
+    },
+    {
+      "date": "2026-10-28",
+      "portfolio": 122.38,
+      "benchmark": 117.15
+    },
+    {
+      "date": "2026-10-29",
+      "portfolio": 121.4,
+      "benchmark": 116.92
+    },
+    {
+      "date": "2026-10-30",
+      "portfolio": 118.92,
+      "benchmark": 115.34
+    },
+    {
+      "date": "2026-11-02",
+      "portfolio": 118.67,
+      "benchmark": 115.55
+    },
+    {
+      "date": "2026-11-03",
+      "portfolio": 118.58,
+      "benchmark": 114.71
+    },
+    {
+      "date": "2026-11-04",
+      "portfolio": 121.4,
+      "benchmark": 116.04
+    },
+    {
+      "date": "2026-11-05",
+      "portfolio": 114.54,
+      "benchmark": 113.65
+    },
+    {
+      "date": "2026-11-06",
+      "portfolio": 116.28,
+      "benchmark": 113.23
+    },
+    {
+      "date": "2026-11-09",
+      "portfolio": 119.72,
+      "benchmark": 114.23
+    },
+    {
+      "date": "2026-11-10",
+      "portfolio": 118.85,
+      "benchmark": 114.42
+    },
+    {
+      "date": "2026-11-11",
+      "portfolio": 120.51,
+      "benchmark": 116.47
+    },
+    {
+      "date": "2026-11-12",
+      "portfolio": 119.7,
+      "benchmark": 117.07
+    },
+    {
+      "date": "2026-11-13",
+      "portfolio": 120.67,
+      "benchmark": 116.01
+    },
+    {
+      "date": "2026-11-16",
+      "portfolio": 118.69,
+      "benchmark": 115.59
+    },
+    {
+      "date": "2026-11-17",
+      "portfolio": 115.06,
+      "benchmark": 113.02
+    },
+    {
+      "date": "2026-11-18",
+      "portfolio": 114.1,
+      "benchmark": 113.04
+    },
+    {
+      "date": "2026-11-19",
+      "portfolio": 110.56,
+      "benchmark": 112.76
+    },
+    {
+      "date": "2026-11-20",
+      "portfolio": 106.81,
+      "benchmark": 109.14
+    },
+    {
+      "date": "2026-11-23",
+      "portfolio": 111.54,
+      "benchmark": 112.63
+    },
+    {
+      "date": "2026-11-24",
+      "portfolio": 111.97,
+      "benchmark": 110.78
+    },
+    {
+      "date": "2026-11-25",
+      "portfolio": 111.86,
+      "benchmark": 108.72
+    },
+    {
+      "date": "2026-11-26",
+      "portfolio": 111.78,
+      "benchmark": 111.9
+    },
+    {
+      "date": "2026-11-27",
+      "portfolio": 113.97,
+      "benchmark": 113.13
+    },
+    {
+      "date": "2026-11-30",
+      "portfolio": 114.03,
+      "benchmark": 114.46
+    },
+    {
+      "date": "2026-12-01",
+      "portfolio": 115.41,
+      "benchmark": 115.59
+    },
+    {
+      "date": "2026-12-02",
+      "portfolio": 116.55,
+      "benchmark": 116.08
+    },
+    {
+      "date": "2026-12-03",
+      "portfolio": 116.85,
+      "benchmark": 116.48
+    },
+    {
+      "date": "2026-12-04",
+      "portfolio": 115.36,
+      "benchmark": 115.33
+    },
+    {
+      "date": "2026-12-07",
+      "portfolio": 114.4,
+      "benchmark": 113.62
+    },
+    {
+      "date": "2026-12-08",
+      "portfolio": 115.64,
+      "benchmark": 113.47
+    },
+    {
+      "date": "2026-12-09",
+      "portfolio": 114.44,
+      "benchmark": 114.13
+    },
+    {
+      "date": "2026-12-10",
+      "portfolio": 109.75,
+      "benchmark": 112.9
+    },
+    {
+      "date": "2026-12-11",
+      "portfolio": 111.36,
+      "benchmark": 112.62
+    },
+    {
+      "date": "2026-12-14",
+      "portfolio": 109.44,
+      "benchmark": 112.3
+    },
+    {
+      "date": "2026-12-15",
+      "portfolio": 107.95,
+      "benchmark": 110.57
+    },
+    {
+      "date": "2026-12-16",
+      "portfolio": 108.37,
+      "benchmark": 110.32
+    },
+    {
+      "date": "2026-12-17",
+      "portfolio": 111.95,
+      "benchmark": 113.58
+    },
+    {
+      "date": "2026-12-21",
+      "portfolio": 113.44,
+      "benchmark": 116.16
+    },
+    {
+      "date": "2026-12-22",
+      "portfolio": 112.07,
+      "benchmark": 115.86
+    },
+    {
+      "date": "2026-12-23",
+      "portfolio": 112.57,
+      "benchmark": 116.72
+    }
+  ]
+}

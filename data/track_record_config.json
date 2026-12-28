@@ -6,7 +6,20 @@
   "risk_free_annual": 0.02,
   "exclude_etfs": true,
   "exclude_tickers": [],
-  "yahoo_map": {"VACQ_US_EQ": "RKLB"},
-  "check_tickers": ["MSFT", "TSM", "V", "VEEV", "FIG", "RACE", "RKLB", "ADBE", "ELF", "FER.MC"],
-  "live_since": null
+  "yahoo_map": {
+    "VACQ_US_EQ": "RKLB"
+  },
+  "check_tickers": [
+    "MSFT",
+    "TSM",
+    "V",
+    "VEEV",
+    "FIG",
+    "RACE",
+    "RKLB",
+    "ADBE",
+    "ELF",
+    "FER.MC"
+  ],
+  "live_since": "2026-12-27"
 }
