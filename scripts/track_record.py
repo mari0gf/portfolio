@@ -302,8 +302,22 @@ def check_trade_values(trades: List[Trade], value_at_close: Callable[[Trade], fl
     return float(pd.Series(ratios).median())
 
 
+def print_history(ticker: str, orders: List[dict], rebuilt: float, actual: float) -> None:
+    """Every fill of one ticker as a percentage of all shares bought, as the log is public."""
+    fills = []
+    for item in orders:
+        order, fill = item.get("order") or {}, item.get("fill") or {}
+        if fill and order.get("ticker") == ticker:
+            fills.append((fill.get("filledAt", "")[:10], fill.get("type"), order.get("side"),
+                          order.get("status"), float(fill.get("quantity") or 0)))
+    bought = sum(abs(f[4]) for f in fills if f[1] == "TRADE" and f[2] == "BUY") or 1.0
+    print(f"{ticker}: rebuilt {rebuilt / bought:.2%}, Trading 212 {actual / bought:.2%} of all shares bought")
+    for when, kind, side, status, qty in sorted(fills):
+        print(f"  {when} {kind} {side} {status} {qty / bought:+.2%}")
+
+
 def reconcile(trades: List[Trade], positions, cfg: dict, etfs: Optional[Set[str]],
-              factor: Callable[[Trade], float]) -> None:
+              factor: Callable[[Trade], float], orders: List[dict]) -> None:
     """Stop if the rebuilt holdings differ from what Trading 212 reports today."""
     if isinstance(positions, dict):
         positions = positions.get("items", [])
@@ -321,6 +335,8 @@ def reconcile(trades: List[Trade], positions, cfg: dict, etfs: Optional[Set[str]
            if abs(rebuilt.get(tk, 0.0) - actual.get(tk, 0.0))
            > max(0.01 * abs(actual.get(tk, 0.0)), 1e-4)]
     if bad:
+        for tk in bad:
+            print_history(tk, orders, rebuilt.get(tk, 0.0), actual.get(tk, 0.0))
         raise SystemExit("Rebuilt holdings do not match Trading 212 for: " + ", ".join(bad)
                          + ". Nothing was published; check corporate actions.")
 
@@ -440,7 +456,7 @@ def build(
     cost_ratio = check_trade_values(
         trades, lambda t: t.quantity * factor(t) * float(unit_eur[t.ticker][t.day]))
     if dump.get("positions") is not None:
-        reconcile(all_trades, dump["positions"], cfg, etfs, factor)
+        reconcile(all_trades, dump["positions"], cfg, etfs, factor, dump["orders"])
 
     total = value.sum(axis=1)
 
