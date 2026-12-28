@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-28T18:56:29Z",
+  "generated_at": "2026-12-28T18:58:30Z",
   "as_of": "2026-12-23",
   "inception": "2026-03-17",
-  "live_since": "2026-12-27",
+  "live_since": null,
   "method": "Daily time-weighted return in EUR, net of fees, dividends included; contributions do not affect the return.",
   "benchmark": "MSCI World (iShares Core MSCI World UCITS ETF Acc, EUR)",
   "summary": {
@@ -95,73 +95,97 @@
       "ticker": "V",
       "name": "Visa",
       "contribution": 0.07733,
-      "held": true
+      "held": true,
+      "first": "2026-03-17",
+      "last": "2026-09-04"
     },
     {
       "ticker": "MSFT",
       "name": "Microsoft",
       "contribution": 0.05359,
-      "held": true
+      "held": true,
+      "first": "2026-03-17",
+      "last": "2026-12-03"
     },
     {
       "ticker": "VEEV",
       "name": "Veeva Systems",
       "contribution": 0.04647,
-      "held": true
+      "held": true,
+      "first": "2026-03-17",
+      "last": "2026-09-04"
     },
     {
       "ticker": "RACE",
       "name": "Ferrari",
       "contribution": 0.0274,
-      "held": true
+      "held": true,
+      "first": "2026-03-17",
+      "last": "2026-12-03"
     },
     {
       "ticker": "ELF",
       "name": "elf Beauty",
       "contribution": 0.01631,
-      "held": true
+      "held": true,
+      "first": "2026-03-17",
+      "last": "2026-09-04"
     },
     {
       "ticker": "SBUX",
       "name": "Starbucks",
       "contribution": 0.00147,
-      "held": false
+      "held": false,
+      "first": "2026-04-06",
+      "last": "2026-04-06"
     },
     {
       "ticker": "FER",
       "name": "Ferrovial",
       "contribution": 0.00113,
-      "held": false
+      "held": false,
+      "first": "2026-03-17",
+      "last": "2026-08-11"
     },
     {
       "ticker": "O",
       "name": "Realty Income",
       "contribution": -0.0004,
-      "held": false
+      "held": false,
+      "first": "2026-06-10",
+      "last": "2026-06-10"
     },
     {
       "ticker": "TSM",
       "name": "Taiwan Semiconductor Manufacturing",
       "contribution": -0.00586,
-      "held": true
+      "held": true,
+      "first": "2026-03-17",
+      "last": "2026-12-03"
     },
     {
       "ticker": "ADBE",
       "name": "Adobe",
       "contribution": -0.01367,
-      "held": true
+      "held": true,
+      "first": "2026-03-17",
+      "last": "2026-12-03"
     },
     {
       "ticker": "RKLB",
       "name": "Rocket Lab",
       "contribution": -0.01689,
-      "held": true
+      "held": true,
+      "first": "2026-03-17",
+      "last": "2026-12-03"
     },
     {
       "ticker": "FIG",
       "name": "Figma",
       "contribution": -0.06123,
-      "held": true
+      "held": true,
+      "first": "2026-03-17",
+      "last": "2026-12-03"
     }
   ],
   "monthly": [
