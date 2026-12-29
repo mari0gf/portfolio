@@ -493,11 +493,15 @@ def build(
             divs.iloc[pos, tickers.index(tk)] += float(amount)
 
     # Daily time-weighted return in EUR. Buys count at the start of the day and
-    # sales at the end:  r_t = (V_t + S_t + D_t) / (V_{t-1} + B_t) - 1
+    # sales at the end:  r_t = (V_t + S_t + D_t - V_{t-1} - B_t) / (V_{t-1} + max(B_t - S_t, 0))
+    # Only the net purchase is new capital: when a sale pays for a purchase, it is the
+    # same money, and counting it twice would shrink that day's return.
     # A contribution that is large next to a small portfolio then cannot distort
     # the return, which it would if it were only divided by yesterday's value.
     prev = value.shift(1).fillna(0.0)
-    capital = prev.sum(axis=1) + buys.sum(axis=1)
+    bought, sold = buys.sum(axis=1), sells.sum(axis=1)
+    capital = prev.sum(axis=1) + (bought - sold).clip(lower=0)
+    capital = capital.where(capital > 1e-9, bought)   # first purchase sold on the same day
     gain = value + sells + divs - prev - buys
     active = capital > 1e-9
     daily = gain[active].div(capital[active], axis=0).reindex(calendar).fillna(0.0)
