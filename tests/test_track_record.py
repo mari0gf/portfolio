@@ -127,6 +127,16 @@ def run(orders, px_map, **dump):
                     today=DAYS[-1].date()).payload
 
 
+def test_switching_companies_does_not_dilute_that_day():
+    # AAA jumps 10% and is swapped for BBB at the close: the day's return is 10%, not 5%.
+    aaa = pd.Series([100.0 if d < DAYS[40] else 110.0 for d in DAYS], index=DAYS)
+    bbb = pd.Series(50.0, index=DAYS)
+    out = run([order(DAYS[0].date(), "AAA_US_EQ", "BUY", 1, 100.0),
+               order(DAYS[40].date(), "AAA_US_EQ", "SELL", 1, 110.0),
+               order(DAYS[40].date(), "BBB_US_EQ", "BUY", 2.2, 110.0)], {"AAA": aaa, "BBB": bbb})
+    assert out["summary"]["portfolio_return"] == pytest.approx(0.10, abs=1e-6)
+
+
 def test_large_contribution_does_not_magnify_intraday_move():
     # 100 EUR invested, then 900 EUR bought 1% above that day's close.
     px = pd.Series(100.0, index=DAYS)
