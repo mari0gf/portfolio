@@ -609,7 +609,8 @@ def build(
         "inception": calendar[0].strftime("%Y-%m-%d"),
         "live_since": cfg.get("live_since"),
         "method": "Daily time-weighted return in EUR, net of fees, dividends included; "
-                  "contributions do not affect the return.",
+                  "contributions do not affect the return."
+                  + (" Free shares given by the broker are left out." if cfg.get("exclude_tickers") else ""),
         "benchmark": cfg["benchmark"]["name"],
         "context": context,
         "summary": {

@@ -10,7 +10,10 @@
   },
   "risk_free_annual": 0.02,
   "exclude_etfs": true,
-  "exclude_tickers": [],
+  "exclude_tickers": [
+    "SBUX_US_EQ",
+    "SBUX_EQ_US"
+  ],
   "yahoo_map": {
     "VACQ_US_EQ": "RKLB"
   },
