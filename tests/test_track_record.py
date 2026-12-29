@@ -81,6 +81,23 @@ def test_etf_excluded_and_dividends_count():
     assert out["summary"]["portfolio_return"] == pytest.approx(0.02, abs=1e-6)
 
 
+def test_excluded_ticker_leaves_no_trace():
+    px, gift = linear(100, 110), linear(10, 30)
+    fx = pd.Series(1.0, index=DAYS)
+    own = [order(DAYS[0].date(), "AAA_US_EQ", "BUY", 1, 100.0)]
+    given = [order(DAYS[5].date(), "GIFT_US_EQ", "BUY", 4, 4 * gift[DAYS[5]], name="Gift Inc"),
+             order(DAYS[20].date(), "GIFT_US_EQ", "SELL", 4, 4 * gift[DAYS[20]], name="Gift Inc")]
+    divs = [{"ticker": "GIFT_US_EQ", "paidOn": f"{DAYS[10].date()}T00:00:00Z", "amountInEuro": 2.0,
+             "instrument": {"name": "Gift Inc"}}]
+    prices, splits = make({"AAA": px, "GIFT": gift, "EURUSD=X": fx, "BENCH": linear(10, 10)})
+    cfg = {**CFG, "exclude_tickers": ["GIFT_US_EQ"]}
+    with_gift = tr.build({"orders": own + given, "dividends": divs}, cfg, prices, splits,
+                         today=DAYS[-1].date()).payload
+    without = tr.build({"orders": own, "dividends": []}, cfg, prices, splits,
+                       today=DAYS[-1].date()).payload
+    assert {**with_gift, "generated_at": ""} == {**without, "generated_at": ""}
+
+
 def test_ticker_mapping():
     assert tr.to_yahoo("MSFT_US_EQ", {}) == "MSFT"
     assert tr.to_yahoo("ELF_EQ_US", {}) == "ELF"
