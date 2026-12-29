@@ -16,7 +16,7 @@ The **Track Record** section is rebuilt automatically every weekday, after the U
 - Risk figures: 252 trading days, 2% risk-free rate (`risk_free_annual` in `data/track_record_config.json`), beta from weekly returns.
 - `data/decisions.json` is the decision log. Only entries marked `confirmed` appear on the site.
 - The index ETF core is excluded: the record measures the stock-picking sleeve only.
-- `exclude_tickers` in the config leaves out shares that were never a portfolio decision, such as the Starbucks shares given for free by the broker. The money from selling them counts as a contribution.
+- `exclude_tickers` in the config leaves out shares that were never a portfolio decision, such as the Starbucks and Realty Income shares given for free by the broker. The money from selling them counts as a contribution.
 
 Tests: `pip install -r scripts/requirements.txt pytest && pytest tests`
 

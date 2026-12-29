@@ -12,7 +12,9 @@
   "exclude_etfs": true,
   "exclude_tickers": [
     "SBUX_US_EQ",
-    "SBUX_EQ_US"
+    "SBUX_EQ_US",
+    "O_US_EQ",
+    "O_EQ_US"
   ],
   "yahoo_map": {
     "VACQ_US_EQ": "RKLB"
