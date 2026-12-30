@@ -98,6 +98,18 @@ def test_excluded_ticker_leaves_no_trace():
     assert {**with_gift, "generated_at": ""} == {**without, "generated_at": ""}
 
 
+def test_last_close_missing_overnight():
+    idx = pd.DatetimeIndex(["2026-12-28", "2026-12-29"], tz="Europe/Berlin")
+    closes = pd.Series([132.3, float("nan")], index=idx)
+    at = lambda day: int(pd.Timestamp(f"{day} 16:36", tz="UTC").timestamp())
+    fill = lambda **meta: tr.fill_last_close(closes, meta).iloc[-1]
+    assert fill(regularMarketPrice=131.5, regularMarketTime=at("2026-12-29")) == 131.5
+    assert pd.isna(fill(regularMarketPrice=132.3, regularMarketTime=at("2026-12-28")))   # another day's price
+    assert pd.isna(fill())
+    done = pd.Series([132.3, 131.0], index=idx)
+    assert tr.fill_last_close(done, {"regularMarketPrice": 9, "regularMarketTime": at("2026-12-29")}).iloc[-1] == 131.0
+
+
 def test_ticker_mapping():
     assert tr.to_yahoo("MSFT_US_EQ", {}) == "MSFT"
     assert tr.to_yahoo("ELF_EQ_US", {}) == "ELF"

@@ -149,6 +149,18 @@ def with_retries(fetch: Callable, attempts: int = 4):
             time.sleep(10 * 2 ** attempt)
 
 
+def fill_last_close(closes: pd.Series, meta: dict) -> pd.Series:
+    """Overnight, Yahoo leaves the last European close empty but still gives it as the last price."""
+    price, when = meta.get("regularMarketPrice"), meta.get("regularMarketTime")
+    if closes.empty or not pd.isna(closes.iloc[-1]) or price is None or when is None:
+        return closes
+    when = pd.Timestamp(when, unit="s", tz="UTC") if isinstance(when, (int, float)) else pd.Timestamp(when)
+    if when.tz_convert(closes.index.tz).date() == closes.index[-1].date():
+        closes = closes.copy()
+        closes.iloc[-1] = float(price)
+    return closes
+
+
 def yahoo_prices(ticker: str, start: date) -> pd.Series:
     import yfinance as yf
 
@@ -156,8 +168,10 @@ def yahoo_prices(ticker: str, start: date) -> pd.Series:
     since = (start - timedelta(days=7)).isoformat()
 
     def fetch() -> pd.Series:
-        df = yf.Ticker(ticker).history(start=since, auto_adjust=False, actions=False)
-        closes = df["Close"].dropna() if "Close" in df else pd.Series(dtype=float)
+        source = yf.Ticker(ticker)
+        df = source.history(start=since, auto_adjust=False, actions=False)
+        closes = df["Close"] if "Close" in df else pd.Series(dtype=float)
+        closes = fill_last_close(closes, source.history_metadata or {}).dropna()
         if closes.empty:
             raise RuntimeError(f"No Yahoo prices for {ticker}. Add it to yahoo_map in the config.")
         return closes
