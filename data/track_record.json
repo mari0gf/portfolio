@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-30T06:49:37Z",
-  "as_of": "2026-12-29",
+  "generated_at": "2026-12-31T02:59:13Z",
+  "as_of": "2026-12-30",
   "inception": "2026-03-17",
   "live_since": "2026-12-28",
   "method": "Daily time-weighted return in EUR, net of fees, dividends included; contributions do not affect the return. Free shares given by the broker are left out.",
@@ -8,101 +8,101 @@
   "context": {
     "name": "Nasdaq 100 (iShares Nasdaq 100 UCITS ETF Acc, EUR)",
     "short": "Nasdaq 100",
-    "return": 0.21965,
+    "return": 0.22743,
     "max_drawdown": -0.17735,
-    "volatility": 0.2336,
-    "sharpe": 1.1
+    "volatility": 0.2331,
+    "sharpe": 1.13
   },
   "summary": {
-    "portfolio_return": 0.11994,
-    "benchmark_return": 0.17983,
-    "excess_return": -0.05989,
+    "portfolio_return": 0.11666,
+    "benchmark_return": 0.18628,
+    "excess_return": -0.06961,
     "portfolio_annualised": null,
     "benchmark_annualised": null,
-    "volatility": 0.2518,
-    "benchmark_volatility": 0.138,
-    "sharpe": 0.61,
-    "benchmark_sharpe": 1.43,
+    "volatility": 0.2512,
+    "benchmark_volatility": 0.1378,
+    "sharpe": 0.59,
+    "benchmark_sharpe": 1.48,
     "risk_free": 0.02,
     "max_drawdown": -0.1272,
     "benchmark_max_drawdown": -0.07569,
-    "beta": 1.46,
+    "beta": 1.44,
     "months_ahead": 4,
     "months": 10,
     "positions": 9,
     "trades": 83,
-    "days": 287
+    "days": 288
   },
   "allocation": [
     {
       "ticker": "V",
       "name": "Visa",
-      "weight": 0.1766,
-      "price": 446.89,
-      "change": -0.0004
+      "weight": 0.1763,
+      "price": 443.11,
+      "change": -0.0085
     },
     {
       "ticker": "TSM",
       "name": "Taiwan Semiconductor Manufacturing",
-      "weight": 0.1554,
-      "price": 342.59,
-      "change": -0.0156
+      "weight": 0.156,
+      "price": 341.38,
+      "change": -0.0035
     },
     {
       "ticker": "MSFT",
       "name": "Microsoft",
-      "weight": 0.1495,
-      "price": 461.84,
-      "change": -0.0041
+      "weight": 0.1507,
+      "price": 462.17,
+      "change": 0.0007
     },
     {
       "ticker": "VEEV",
       "name": "Veeva Systems",
-      "weight": 0.1202,
-      "price": 277.2,
-      "change": -0.0017
+      "weight": 0.1214,
+      "price": 277.95,
+      "change": 0.0027
     },
     {
       "ticker": "RACE",
       "name": "Ferrari",
-      "weight": 0.1032,
-      "price": 411.94,
-      "change": -0.0048
+      "weight": 0.1039,
+      "price": 411.61,
+      "change": -0.0008
     },
     {
       "ticker": "NU",
       "name": "NU Holdings",
-      "weight": 0.0999,
-      "price": 13.02,
-      "change": -0.0159
+      "weight": 0.099,
+      "price": 12.81,
+      "change": -0.0161
     },
     {
       "ticker": "FIG",
       "name": "Figma",
-      "weight": 0.0902,
-      "price": 14.11,
-      "change": -0.0035
+      "weight": 0.0894,
+      "price": 13.89,
+      "change": -0.0156
     },
     {
       "ticker": "ELF",
       "name": "elf Beauty",
-      "weight": 0.055,
-      "price": 99.47,
-      "change": 0.0311
+      "weight": 0.0536,
+      "price": 96.26,
+      "change": -0.0323
     },
     {
       "ticker": "ADBE",
       "name": "Adobe",
-      "weight": 0.0501,
-      "price": 205.01,
-      "change": -0.0108
+      "weight": 0.0497,
+      "price": 201.79,
+      "change": -0.0157
     }
   ],
   "contribution": [
     {
       "ticker": "V",
       "name": "Visa",
-      "contribution": 0.08045,
+      "contribution": 0.07963,
       "held": true,
       "first": "2026-03-17",
       "last": "2026-12-28"
@@ -110,7 +110,7 @@
     {
       "ticker": "MSFT",
       "name": "Microsoft",
-      "contribution": 0.05422,
+      "contribution": 0.05508,
       "held": true,
       "first": "2026-03-17",
       "last": "2026-12-28"
@@ -118,7 +118,7 @@
     {
       "ticker": "VEEV",
       "name": "Veeva Systems",
-      "contribution": 0.04889,
+      "contribution": 0.04985,
       "held": true,
       "first": "2026-03-17",
       "last": "2026-12-28"
@@ -126,7 +126,7 @@
     {
       "ticker": "RACE",
       "name": "Ferrari",
-      "contribution": 0.02681,
+      "contribution": 0.02723,
       "held": true,
       "first": "2026-03-17",
       "last": "2026-12-28"
@@ -134,7 +134,7 @@
     {
       "ticker": "ELF",
       "name": "elf Beauty",
-      "contribution": 0.01757,
+      "contribution": 0.01585,
       "held": true,
       "first": "2026-03-17",
       "last": "2026-12-28"
@@ -150,7 +150,7 @@
     {
       "ticker": "NU",
       "name": "NU Holdings",
-      "contribution": -0.00193,
+      "contribution": -0.00325,
       "held": true,
       "first": "2026-12-28",
       "last": "2026-12-28"
@@ -158,7 +158,7 @@
     {
       "ticker": "TSM",
       "name": "Taiwan Semiconductor Manufacturing",
-      "contribution": -0.00944,
+      "contribution": -0.0093,
       "held": true,
       "first": "2026-03-17",
       "last": "2026-12-28"
@@ -166,7 +166,7 @@
     {
       "ticker": "ADBE",
       "name": "Adobe",
-      "contribution": -0.0141,
+      "contribution": -0.01474,
       "held": true,
       "first": "2026-03-17",
       "last": "2026-12-28"
@@ -182,7 +182,7 @@
     {
       "ticker": "FIG",
       "name": "Figma",
-      "contribution": -0.06136,
+      "contribution": -0.06249,
       "held": true,
       "first": "2026-03-17",
       "last": "2026-12-03"
@@ -245,9 +245,9 @@
     },
     {
       "month": "2026-12",
-      "portfolio": -0.01414,
-      "benchmark": 0.03077,
-      "context": 0.05408
+      "portfolio": -0.01703,
+      "benchmark": 0.0364,
+      "context": 0.0608
     }
   ],
   "series": [
@@ -1456,6 +1456,12 @@
       "portfolio": 111.99,
       "benchmark": 117.98,
       "context": 121.96
+    },
+    {
+      "date": "2026-12-30",
+      "portfolio": 111.67,
+      "benchmark": 118.63,
+      "context": 122.74
     }
   ]
 }
